@@ -3,6 +3,7 @@ import XCTest
 @testable import ToothBrushHero
 
 /// Audio-session lifecycle tests using the injectable session wrapper (#15).
+@MainActor
 final class AudioCoordinatorTests: XCTestCase {
 
     private func makeCoordinator() -> (AudioCoordinator, FakeAudioSession, FakeAudioSessionEvents) {

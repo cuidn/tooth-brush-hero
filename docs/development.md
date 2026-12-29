@@ -134,6 +134,15 @@ Expectations for every change:
   container.
 - **Zero warnings:** app and test targets set `SWIFT_TREAT_WARNINGS_AS_ERRORS: YES` in `project.yml`,
   so a compiler warning fails the build. Discard unused results explicitly (`_ = call()`).
+- **Swift 6 language mode:** the app, unit-test and UI-test targets use `SWIFT_VERSION: "6.0"` with
+  complete strict concurrency (guarded by `scripts/check_build_config.py`). UI-facing services
+  (`SystemHaptics`, `SpeechCoach`, `AudioCoordinator`, their protocols) are `@MainActor`; the one
+  piece that must run elsewhere, `SpeechAnnouncing.voiceAvailable` (a lookup that can block for
+  seconds), is `nonisolated`. Unit-test classes and the UI-test base class are `@MainActor`, so test
+  doubles may hold plain mutable state. Notification observers that run on `.main` use
+  `MainActor.assumeIsolated`.
+- **Fresh clone:** `Config/Local.xcconfig` (signing) is an optional include, so a clean checkout
+  builds and tests on the Simulator without editing any tracked file; CI does exactly that.
 - **Shell and Python:** `scripts/*.sh` pass ShellCheck (install with `brew install shellcheck`;
   CI requires it) and `scripts/*.py` compile.
 - **Docs:** required docs/agent files (including `AGENTS.md`, `CLAUDE.md` and
@@ -243,8 +252,10 @@ release. Breaking changes to saved data need a migration and a MINOR bump.
 
 Release steps:
 
-1. `bash scripts/bump_version.sh 0.2.0` (edits `project.yml`, increments the build number and
-   regenerates the project with XcodeGen).
+1. `bash scripts/bump_version.sh 0.2.0` (edits `project.yml` and the version line of
+   `docs/requirements.md`, increments the build number and regenerates the project with XcodeGen).
+   `scripts/check_build_config.py` (part of the static checks) fails CI when `project.yml`, the docs
+   or `CHANGELOG.md` disagree on the version.
 2. Move the `## [Unreleased]` entries of `CHANGELOG.md` under a new `## [0.2.0]` heading.
 3. Open a PR `chore/<issue>-release-0.2.0`; wait for the required `ci-required` check; squash-merge.
 4. Tag the merge commit and publish the GitHub Release with the changelog section as notes:

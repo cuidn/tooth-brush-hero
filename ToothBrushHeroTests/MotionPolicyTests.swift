@@ -3,6 +3,7 @@ import XCTest
 @testable import ToothBrushHero
 
 /// Reduce Motion resolution and the progress-ring schedule (#20).
+@MainActor
 final class MotionPolicyTests: XCTestCase {
     func testSystemReduceMotionAlwaysApplies() {
         XCTAssertTrue(MotionPolicy.shouldReduceMotion(system: true, forced: false))

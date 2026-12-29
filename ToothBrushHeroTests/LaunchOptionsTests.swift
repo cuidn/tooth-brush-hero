@@ -5,6 +5,7 @@ import XCTest
 /// `LaunchOptions` parsing. The `ZP_UI_TEST_*` hooks exist in Debug builds only
 /// (#22); unit tests run in Debug, so the Release branch is covered by
 /// `scripts/ci_release_checks.sh` instead.
+@MainActor
 final class LaunchOptionsTests: XCTestCase {
     func testEmptyEnvironmentKeepsEveryOverrideOff() {
         XCTAssertEqual(LaunchOptions.current(processInfo: StubProcessInfo([:])), LaunchOptions())

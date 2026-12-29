@@ -3,10 +3,12 @@ import Foundation
 
 /// Abstraction over the German voice coach (#17) so orchestration can be
 /// unit-tested with a fake.
-protocol SpeechAnnouncing: AnyObject {
+@MainActor
+protocol SpeechAnnouncing: AnyObject, Sendable {
     var enabled: Bool { get set }
     /// Whether a German TTS voice is available on this device (#15).
-    var voiceAvailable: Bool { get }
+    /// `nonisolated`: the lookup can block, so callers run it off the main actor.
+    nonisolated var voiceAvailable: Bool { get }
     /// Called on the main thread when speech starts/ends (used to duck music).
     var onSpeechActivityChanged: ((Bool) -> Void)? { get set }
 
@@ -20,6 +22,7 @@ protocol SpeechAnnouncing: AnyObject {
 
 /// Abstraction over effects, the looping march and the audio session (#15,
 /// #17) so AppModel/SessionOrchestrator can run against a fake in tests.
+@MainActor
 protocol AudioPlaying: AnyObject {
     /// Short effects (horn, triumph, coin) on/off.
     var enabled: Bool { get set }
@@ -41,5 +44,5 @@ protocol AudioPlaying: AnyObject {
 
 extension SpeechAnnouncing {
     /// Fakes and non-system implementations are assumed to have a voice.
-    var voiceAvailable: Bool { true }
+    nonisolated var voiceAvailable: Bool { true }
 }

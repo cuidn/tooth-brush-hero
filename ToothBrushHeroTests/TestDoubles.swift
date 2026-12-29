@@ -66,9 +66,11 @@ final class FakeStore: ProgressStore {
 }
 
 /// Records every voice-coach call.
+@MainActor
 final class FakeSpeech: SpeechAnnouncing {
     var enabled = true
-    var voiceAvailable = true
+    /// Read off the main actor by `AppModel.refreshVoiceAvailability()`; tests only mutate it on the main actor.
+    nonisolated(unsafe) var voiceAvailable = true
     var onSpeechActivityChanged: ((Bool) -> Void)?
     private(set) var calls: [String] = []
     private(set) var spokenTexts: [String] = []
@@ -104,6 +106,7 @@ final class FakeSpeech: SpeechAnnouncing {
 }
 
 /// Records every audio/effects call.
+@MainActor
 final class FakeAudio: AudioPlaying {
     var enabled = true
     var musicEnabled = true
@@ -131,6 +134,7 @@ final class FakeAudio: AudioPlaying {
 }
 
 /// Counts haptic events.
+@MainActor
 final class FakeHaptics: HapticFeedback {
     private(set) var buttonCount = 0
     private(set) var zoneChangeCount = 0
@@ -142,6 +146,7 @@ final class FakeHaptics: HapticFeedback {
 }
 
 /// Fake AVAudioSession wrapper for `AudioCoordinator` lifecycle tests.
+@MainActor
 final class FakeAudioSession: AudioSessionProviding {
     private(set) var configureCount = 0
     private(set) var setActiveCalls: [(active: Bool, notifyOthers: Bool)] = []
@@ -158,6 +163,7 @@ final class FakeAudioSession: AudioSessionProviding {
 }
 
 /// Fake notification source for `AudioCoordinator` interruption tests.
+@MainActor
 final class FakeAudioSessionEvents: AudioSessionEventProviding {
     var onInterruptionBegan: (() -> Void)?
     var onInterruptionEnded: ((Bool) -> Void)?

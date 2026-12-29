@@ -7,6 +7,7 @@ import XCTest
 /// WCAG AA contrast checks for the design tokens used for text (#9).
 ///
 /// Thresholds: 4.5:1 for normal text, 3:1 for large text / meaningful icons.
+@MainActor
 final class ContrastTests: XCTestCase {
 
     private struct RGBA {

@@ -18,7 +18,7 @@ struct LiveProgressRing: View {
     @Environment(\.appReduceMotion) private var reduceMotion
 
     /// Whether the 30 fps timeline should be paused.
-    static func isTimelinePaused(isPaused: Bool, reduceMotion: Bool) -> Bool {
+    nonisolated static func isTimelinePaused(isPaused: Bool, reduceMotion: Bool) -> Bool {
         isPaused || reduceMotion
     }
 

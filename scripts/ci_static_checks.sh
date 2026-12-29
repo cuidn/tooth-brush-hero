@@ -97,6 +97,11 @@ done
 rm -rf "$PYC_DIR"
 if [ "$PYC_FAIL" -ne 0 ]; then FAIL=1; else echo "OK: Python scripts compile"; fi
 
+echo "== Build config (version sync, Swift 6 mode) =="
+if ! python3 scripts/check_build_config.py; then
+  FAIL=1
+fi
+
 echo "== Required docs and Markdown links =="
 if ! python3 scripts/check_docs_links.py; then
   FAIL=1

@@ -7,6 +7,7 @@ import XCTest
 /// Tests for the extracted session orchestration (#14, #15, #17): timer
 /// monotonicity, zone announcements, pause/resume/background audio lifecycle,
 /// completion exactly once and quit/dismiss.
+@MainActor
 final class SessionOrchestratorTests: XCTestCase {
 
     private struct Harness {
@@ -21,7 +22,6 @@ final class SessionOrchestratorTests: XCTestCase {
         let schedule: BrushSchedule
     }
 
-    @MainActor
     private func makeHarness(
         totalSecondsPerZone: TimeInterval = 10,
         restoring: ActiveSessionRecord? = nil
@@ -60,7 +60,6 @@ final class SessionOrchestratorTests: XCTestCase {
 
     // MARK: - Start
 
-    @MainActor
     func testStartActivatesAudioAndAnnouncesFirstZone() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -80,7 +79,6 @@ final class SessionOrchestratorTests: XCTestCase {
 
     // MARK: - Timing (#14)
 
-    @MainActor
     func testTickAdvancesElapsedUsingMonotonicUptime() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -99,7 +97,6 @@ final class SessionOrchestratorTests: XCTestCase {
 
     // MARK: - Publish only on visible change (#11)
 
-    @MainActor
     func testSnapshotPublishesOnlyWhenDisplayedSecondChanges() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -122,7 +119,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.orchestrator.snapshot.elapsed, 1.0, accuracy: 0.0001)
     }
 
-    @MainActor
     func testProgressNowTracksTheLiveSessionWithoutPublishing() {
         XCTAssertEqual(
             makeHarness().orchestrator.progressNow(),
@@ -138,7 +134,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.orchestrator.snapshot, posted, "The published snapshot must stay on the displayed second")
     }
 
-    @MainActor
     func testLiveElapsedTracksTheRunningSession() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -147,7 +142,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.orchestrator.liveElapsed, 3.4, accuracy: 0.0001)
     }
 
-    @MainActor
     func testWallClockJumpDoesNotAffectTheSessionTimer() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -168,7 +162,6 @@ final class SessionOrchestratorTests: XCTestCase {
 
     // MARK: - Zones
 
-    @MainActor
     func testZoneChangeAnnouncesConqueredGateAndPlaysHorn() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -186,7 +179,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.orchestrator.banner?.text, Strings.gateConquered(1))
     }
 
-    @MainActor
     func testLastZoneAnnouncementMarksTheFinalGate() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -203,7 +195,6 @@ final class SessionOrchestratorTests: XCTestCase {
 
     // MARK: - Pause / resume
 
-    @MainActor
     func testPauseFreezesElapsedAndStopsSpeechAndMarch() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -233,7 +224,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.orchestrator.snapshot.elapsed, 3, accuracy: 0.0001)
     }
 
-    @MainActor
     func testPauseAndResumeAreIgnoredInTheWrongState() {
         let h = makeHarness()
         h.orchestrator.resume()  // not paused yet
@@ -250,7 +240,6 @@ final class SessionOrchestratorTests: XCTestCase {
 
     // MARK: - Background / stop / quit (#15)
 
-    @MainActor
     func testBackgroundPausesAndReleasesTheAudioSession() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -268,7 +257,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertLessThan(pauseIndex!, deactivateIndex!)
     }
 
-    @MainActor
     func testStopStopsSpeechAndMarchAndIsSafeToRepeat() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -283,7 +271,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.orchestrator.snapshot.state, .running)
     }
 
-    @MainActor
     func testQuitStopsEverythingAndCallsOnDismiss() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -299,7 +286,6 @@ final class SessionOrchestratorTests: XCTestCase {
 
     // MARK: - Completion
 
-    @MainActor
     func testFinishAwardsOnceAndPlaysTriumph() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -324,7 +310,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.audio.calls.filter { $0 == "triumph" }.count, 1)
     }
 
-    @MainActor
     func testCoinPlaysAfterTheFinishDelay() async throws {
         let h = makeHarness()
         h.orchestrator.start()
@@ -336,7 +321,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertTrue(h.audio.calls.contains("coin"))
     }
 
-    @MainActor
     func testFinishDateUsesWallClockAtCompletion() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -348,7 +332,6 @@ final class SessionOrchestratorTests: XCTestCase {
 
     // MARK: - Session in progress (#8)
 
-    @MainActor
     func testPauseAndBackgroundPersistTheActiveSession() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -371,7 +354,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(background?.savedAt, h.clock.now)
     }
 
-    @MainActor
     func testZoneChangeAndPeriodicTickSaveTheActiveSession() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -392,7 +374,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.activeSessions.records.count, savesBefore)
     }
 
-    @MainActor
     func testQuitClearsTheActiveSession() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -405,7 +386,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.activeSessions.clearCount, 1)
     }
 
-    @MainActor
     func testFinishClearsTheActiveSessionAndDoesNotSaveAfterwards() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -423,7 +403,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.activeSessions.records.count, countAfterFinish)
     }
 
-    @MainActor
     func testRestoredSessionWaitsPausedAndContinuesOnResume() {
         let record = ActiveSessionRecord(
             schedule: BrushSchedule(mode: .threeMinutes, zoneDuration: 10),
@@ -454,7 +433,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.activeSessions.lastRecord?.elapsed ?? -1, 25, accuracy: 0.0001)
     }
 
-    @MainActor
     func testRestoredSessionFinishesOnlyOnce() {
         let record = ActiveSessionRecord(
             schedule: BrushSchedule(mode: .threeMinutes, zoneDuration: 10),
@@ -476,7 +454,6 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.recorder.dates.count, 1)
     }
 
-    @MainActor
     func testInvalidRestoreRecordFallsBackToAFreshSession() {
         let record = ActiveSessionRecord(
             schedule: BrushSchedule(mode: .threeMinutes, zoneDuration: 10),
@@ -490,7 +467,6 @@ final class SessionOrchestratorTests: XCTestCase {
 
     // MARK: - VoiceOver announcements (#9)
 
-    @MainActor
     func testStartZoneChangeAndFinishPostAccessibilityAnnouncements() {
         let h = makeHarness()
         h.orchestrator.start()
@@ -518,7 +494,6 @@ final class SessionOrchestratorTests: XCTestCase {
         )
     }
 
-    @MainActor
     func testPauseAndResumePostAccessibilityAnnouncements() {
         let h = makeHarness()
         h.orchestrator.start()

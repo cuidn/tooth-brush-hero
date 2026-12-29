@@ -3,6 +3,7 @@ import BrushCore
 import Foundation
 
 /// Voice guidance using the system TTS voice in the app's current language.
+@MainActor
 final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing {
     var enabled = true
 
@@ -11,7 +12,7 @@ final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing
     var onSpeechActivityChanged: ((Bool) -> Void)?
 
     /// Whether a TTS voice for the current app language is installed (#15).
-    var voiceAvailable: Bool { Self.preferredVoice(for: .current) != nil }
+    nonisolated var voiceAvailable: Bool { Self.preferredVoice(for: .current) != nil }
 
     private let synthesizer = AVSpeechSynthesizer()
 
@@ -24,7 +25,7 @@ final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing
     /// first, then an exact region match, then any voice of the language, and
     /// finally the system voice for the exact locale. Returns `nil` when no
     /// voice for that language is available at all.
-    static func preferredVoice(for language: SpeechLanguage) -> AVSpeechSynthesisVoice? {
+    nonisolated static func preferredVoice(for language: SpeechLanguage) -> AVSpeechSynthesisVoice? {
         let languageCode = language.rawValue
         let candidates = AVSpeechSynthesisVoice.speechVoices().filter {
             $0.language.hasPrefix(language.baseCode)
@@ -37,7 +38,7 @@ final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing
         return AVSpeechSynthesisVoice(language: languageCode)
     }
 
-    private static func score(_ voice: AVSpeechSynthesisVoice, preferredCode: String) -> Int {
+    private nonisolated static func score(_ voice: AVSpeechSynthesisVoice, preferredCode: String) -> Int {
         let quality: Int
         switch voice.quality {
         case .premium:
@@ -105,20 +106,20 @@ final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing
 
     // MARK: - AVSpeechSynthesizerDelegate
 
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
         notifySpeechActivity(true)
     }
 
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         notifySpeechActivity(false)
     }
 
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
         notifySpeechActivity(false)
     }
 
-    private func notifySpeechActivity(_ speaking: Bool) {
-        DispatchQueue.main.async { [weak self] in
+    private nonisolated func notifySpeechActivity(_ speaking: Bool) {
+        Task { @MainActor [weak self] in
             self?.onSpeechActivityChanged?(speaking)
         }
     }

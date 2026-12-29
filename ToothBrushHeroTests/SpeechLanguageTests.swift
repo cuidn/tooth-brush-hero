@@ -2,6 +2,7 @@ import XCTest
 
 @testable import ToothBrushHero
 
+@MainActor
 final class SpeechLanguageTests: XCTestCase {
     func testPreferredLocalizationMapsToSupportedVoices() {
         XCTAssertEqual(SpeechLanguage.forPreferredLocalization("de"), .german)

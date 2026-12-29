@@ -3,6 +3,7 @@ import XCTest
 @testable import ToothBrushHero
 
 /// Pure interruption state machine (#15).
+@MainActor
 final class AudioInterruptionPolicyTests: XCTestCase {
 
     func testInterruptionBeganWhilePlayingPausesAndResumesAfterEnd() {

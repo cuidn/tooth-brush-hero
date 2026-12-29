@@ -3,11 +3,13 @@ import Foundation
 
 /// Thin wrapper around `AVAudioSession` so `AudioCoordinator` can be tested
 /// with a fake (#15, #17).
+@MainActor
 protocol AudioSessionProviding: AnyObject {
     func configureForPlayback()
     func setActive(_ active: Bool, notifyOthersOnDeactivation: Bool) throws
 }
 
+@MainActor
 final class SystemAudioSession: AudioSessionProviding {
     func configureForPlayback() {
         let session = AVAudioSession.sharedInstance()
@@ -29,18 +31,21 @@ final class SystemAudioSession: AudioSessionProviding {
 
 /// Decouples AVAudioSession notifications from the coordinator so tests can
 /// simulate interruptions and route changes (#15).
+@MainActor
 protocol AudioSessionEventProviding: AnyObject {
     var onInterruptionBegan: (() -> Void)? { get set }
     var onInterruptionEnded: ((Bool) -> Void)? { get set }
     var onOldDeviceUnavailable: (() -> Void)? { get set }
 }
 
+@MainActor
 final class SystemAudioSessionEvents: AudioSessionEventProviding {
     var onInterruptionBegan: (() -> Void)?
     var onInterruptionEnded: ((Bool) -> Void)?
     var onOldDeviceUnavailable: (() -> Void)?
 
-    private var observers: [NSObjectProtocol] = []
+    /// Only touched in `init` and `deinit`, which never run concurrently.
+    private nonisolated(unsafe) var observers: [NSObjectProtocol] = []
 
     init() {
         let center = NotificationCenter.default
@@ -54,15 +59,19 @@ final class SystemAudioSessionEvents: AudioSessionEventProviding {
                     let rawType = info[AVAudioSessionInterruptionTypeKey] as? UInt,
                     let type = AVAudioSession.InterruptionType(rawValue: rawType)
                 else { return }
-                switch type {
-                case .began:
-                    self?.onInterruptionBegan?()
-                case .ended:
-                    let rawOptions = info[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
-                    let options = AVAudioSession.InterruptionOptions(rawValue: rawOptions)
-                    self?.onInterruptionEnded?(options.contains(.shouldResume))
-                @unknown default:
-                    break
+                let rawOptions = info[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+                let shouldResume = AVAudioSession.InterruptionOptions(rawValue: rawOptions)
+                    .contains(.shouldResume)
+                // Delivered on the main queue (see `queue: .main`).
+                MainActor.assumeIsolated {
+                    switch type {
+                    case .began:
+                        self?.onInterruptionBegan?()
+                    case .ended:
+                        self?.onInterruptionEnded?(shouldResume)
+                    @unknown default:
+                        break
+                    }
                 }
             }
         )
@@ -77,7 +86,7 @@ final class SystemAudioSessionEvents: AudioSessionEventProviding {
                     let reason = AVAudioSession.RouteChangeReason(rawValue: rawReason)
                 else { return }
                 if reason == .oldDeviceUnavailable {
-                    self?.onOldDeviceUnavailable?()
+                    MainActor.assumeIsolated { self?.onOldDeviceUnavailable?() }
                 }
             }
         )
@@ -98,6 +107,7 @@ final class SystemAudioSessionEvents: AudioSessionEventProviding {
 /// app goes to the background (so other apps' audio is not ducked forever),
 /// and interruption/route-change notifications are handled by activating or
 /// pausing the march again.
+@MainActor
 final class AudioCoordinator: AudioPlaying {
     /// Short effects on/off.
     var enabled = true

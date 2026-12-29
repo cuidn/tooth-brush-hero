@@ -32,6 +32,7 @@ extension XCUIElement {
 /// Flake policy (docs/testing.md): wait on conditions (`appears`,
 /// `waitForHittable`, `app.wait(for:)`), never on fixed sleeps. Use
 /// `element.appears(timeout:)` rather than `waitForExistence(timeout:)`.
+@MainActor
 class UITestCase: XCTestCase {
 
     override func setUpWithError() throws {

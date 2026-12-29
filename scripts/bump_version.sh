@@ -5,7 +5,9 @@
 #
 # Pre-1.0 rules (docs/development.md#releases-and-versioning): features bump MINOR,
 # fixes bump PATCH. The build number defaults to the current one plus 1.
-# This script only edits files; commit, tag (vX.Y.Z) and release by hand.
+# It updates project.yml, the generated project and docs/requirements.md. Add the
+# `## [X.Y.Z]` section to CHANGELOG.md yourself (scripts/check_build_config.py, run
+# by the static checks, fails until it exists). Commit, tag (vX.Y.Z) and release by hand.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -28,6 +30,9 @@ sed -E -i.bak \
   -e "s/^( *CURRENT_PROJECT_VERSION: )\"[^\"]*\"/\1\"$build\"/" \
   project.yml
 rm -f project.yml.bak
+
+sed -E -i.bak "s/^Version [0-9]+\.[0-9]+\.[0-9]+\./Version $version./" docs/requirements.md
+rm -f docs/requirements.md.bak
 
 if command -v xcodegen >/dev/null 2>&1; then
   xcodegen generate --spec project.yml

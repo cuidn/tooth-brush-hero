@@ -2,6 +2,7 @@ import UIKit
 
 /// Abstraction over haptic feedback (#17) so session orchestration can be
 /// verified without UIKit feedback generators.
+@MainActor
 protocol HapticFeedback: AnyObject {
     func button()
     func zoneChange()
@@ -9,6 +10,7 @@ protocol HapticFeedback: AnyObject {
 }
 
 /// Production implementation backed by UIKit feedback generators.
+@MainActor
 final class SystemHaptics: HapticFeedback {
     func button() {
         let generator = UIImpactFeedbackGenerator(style: .light)

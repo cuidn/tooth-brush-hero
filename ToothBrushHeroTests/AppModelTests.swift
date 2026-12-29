@@ -5,6 +5,7 @@ import XCTest
 
 /// App-layer tests for `AppModel`: dependency injection, settings, reward
 /// persistence, midnight/time-zone refresh and the parent-gate guard (#17).
+@MainActor
 final class AppModelTests: XCTestCase {
 
     @MainActor
