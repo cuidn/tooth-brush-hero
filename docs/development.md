@@ -207,15 +207,28 @@ host; `ci_device_checks.sh` writes and removes its own placeholder there. Report
 
 ## Continuous integration
 
-GitHub Actions (`.github/workflows/ci.yml`) runs on pushes to `main`, pull requests and manual
-dispatches:
+GitHub Actions (`.github/workflows/ci.yml`) runs on pushes to `main`, pull requests, a nightly
+schedule and manual dispatches. The macOS job runs in one of two **tiers**:
+
+| Tier | When | macOS work |
+| --- | --- | --- |
+| `fast` | every push to `main` | XcodeGen drift, simulator build, all app unit tests, the UI smoke list ([`scripts/ui_smoke_tests.txt`](../scripts/ui_smoke_tests.txt)), app coverage floor |
+| `full` | pull requests, nightly (03:17 UTC on `main`), manual dispatch (default) | everything in `fast` plus every UI test, the device-SDK build, `xcodebuild analyze` and the Release checks |
+
+A push to `main` is verified after the fact (the maintainer's admin bypass skips the pull-request
+gate), so it gets the quick tier; a pull request is where `ci-required` really blocks a merge, so it
+gets the full one. The trade-off: a UI-only regression that the smoke list does not cover can sit on
+`main` until the next nightly or manual run. Run the **CI** workflow with `tier: full` before tagging
+a release (Actions -> CI -> Run workflow), and run `bash scripts/ci_ios_test.sh` locally (it defaults
+to the full tier; `ZP_TEST_TIER=fast` selects the smoke tier) after changing anything under
+`ToothBrushHero/Views/`. The Linux jobs always run everything.
 
 | Job | Runner | What it runs |
 | --- | --- | --- |
 | `core-tests` | ubuntu-24.04, pinned `swift:6.2-noble` container | `swift-format` strict lint, BrushCore tests + coverage floor |
 | `static-checks` | ubuntu-24.04 | Swift parse, shell syntax + ShellCheck, Python compile, Markdown links, signing isolation, privacy/DEBUG checks, localization |
 | `changes` | ubuntu-24.04 | Classifies changed files (`scripts/ci_ios_needed.sh`); decides whether `ios-tests` runs |
-| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1), placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then Simulator build, 133 app unit tests, 15 UI tests, app coverage, Release checks |
+| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1); `full` tier only: placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`; then Simulator build, 133 app unit tests, 15 UI tests (smoke list only in the `fast` tier), app coverage; `full` tier only: Release checks |
 | `ci-required` | ubuntu-24.04 | Aggregate of all jobs; `skipped` counts as success, `failure`/`cancelled` do not |
 
 macOS hosted runners are scarce and queue for minutes, so CI uses a single macOS job (one queue wait

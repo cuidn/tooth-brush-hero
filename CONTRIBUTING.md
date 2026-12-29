@@ -92,7 +92,7 @@ All checks must pass:
 4. **Open a pull request** using the template; link the issue (`Closes #42`), describe how you
    tested it and add screenshots for UI changes.
 5. **CI**: the `ci-required` check must be green (it aggregates the Linux and macOS jobs; docs-only
-   changes skip the macOS job). Conversations must be resolved. Dependabot PRs follow the same rule.
+   changes skip the macOS job). Pull requests run the full test tier. Conversations must be resolved. Dependabot PRs follow the same rule.
 6. **Squash-merge** (the only merge method). The head branch is deleted on merge.
 
 `main` is protected by repository rulesets: force-pushes and deletion are blocked, and changes

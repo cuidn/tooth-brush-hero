@@ -76,6 +76,30 @@ if [ -z "$SIM_UDID" ]; then
 fi
 echo "Simulator UDID: ${SIM_UDID}"
 
+# Test tier (#12 follow-up). `full` (default, also used locally) runs every unit
+# and UI test. `fast` runs all unit tests plus the UI smoke list in
+# scripts/ui_smoke_tests.txt; CI uses it for pushes to main.
+TIER="${ZP_TEST_TIER:-full}"
+ONLY_TESTING_ARGS=()
+case "$TIER" in
+  full) ;;
+  fast)
+    ONLY_TESTING_ARGS+=("-only-testing:ToothBrushHeroTests")
+    while IFS= read -r line; do
+      line="${line%%#*}"
+      line="$(printf '%s' "$line" | tr -d '[:space:]')"
+      if [ -n "$line" ]; then
+        ONLY_TESTING_ARGS+=("-only-testing:ToothBrushHeroUITests/${line}")
+      fi
+    done < scripts/ui_smoke_tests.txt
+    ;;
+  *)
+    echo "FAIL: ZP_TEST_TIER must be 'fast' or 'full', got '${TIER}'" >&2
+    exit 2
+    ;;
+esac
+echo "Test tier: ${TIER}"
+
 TIMINGS="build/ci-timings.txt"
 : > "$TIMINGS"
 record_phase() { echo "$1 $((SECONDS - $2))" >> "$TIMINGS"; }
@@ -105,7 +129,9 @@ record_phase "build-for-testing" "$phase_start"
 
 # Phase 3: run unit + UI tests.
 phase_start=$SECONDS
+# `${arr[@]+...}`: an empty array must not trip `set -u` on macOS bash 3.2.
 xcodebuild test-without-building "${XCODEBUILD_ARGS[@]}" \
+  ${ONLY_TESTING_ARGS[@]+"${ONLY_TESTING_ARGS[@]}"} \
   -resultBundlePath build/TestResults.xcresult \
   2>&1 | tee -a build/xcodebuild.log
 record_phase "tests" "$phase_start"

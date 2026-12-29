@@ -1,13 +1,29 @@
 name: CI
 
+# Two test tiers share this workflow (see docs/development.md, "Continuous integration"):
+#   fast - every push to main: unit tests + the UI smoke list (scripts/ui_smoke_tests.txt)
+#   full - pull requests, the nightly run and manual dispatch: every UI test plus the
+#          device-SDK build, static analysis and Release checks
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Nightly full run on main (03:17 UTC; off the hour to avoid the scheduler rush).
+    - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      tier:
+        description: "Test tier (use full before a release)"
+        type: choice
+        default: full
+        options:
+          - full
+          - fast
 
+# The nightly run has its own group so a push to main cannot cancel it.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name == 'schedule' && 'nightly' || 'run' }}
   cancel-in-progress: true
 
 # Least privilege: neither job writes to the repository (#24).
@@ -98,15 +114,24 @@ jobs:
     if: needs.changes.outputs.ios == 'true'
     runs-on: macos-15
     timeout-minutes: 45
+    env:
+      # push -> fast; manual dispatch -> the chosen input; everything else -> full.
+      ZP_TEST_TIER: ${{ (github.event_name == 'push' && 'fast') || (github.event_name == 'workflow_dispatch' && inputs.tier) || 'full' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Show test tier
+        run: |
+          echo "Test tier: ${ZP_TEST_TIER}"
+          echo "### Test tier: \`${ZP_TEST_TIER}\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Verify XcodeGen project is in sync with project.yml
         run: bash scripts/ci_xcodegen_drift.sh
       - name: Verify device signing config and build for iOS device SDK
+        if: env.ZP_TEST_TIER == 'full'
         run: bash scripts/ci_device_checks.sh
       - name: Static analysis (xcodebuild analyze)
+        if: env.ZP_TEST_TIER == 'full'
         run: bash scripts/ci_analyze.sh
       - name: Show simulator runtimes
         run: xcrun simctl list runtimes
@@ -115,6 +140,7 @@ jobs:
       - name: Check app logic coverage
         run: bash scripts/ci_coverage_ios.sh
       - name: Release hooks + privacy manifest checks
+        if: env.ZP_TEST_TIER == 'full'
         run: bash scripts/ci_release_checks.sh
       - name: Upload xcodebuild logs and test results
         if: always()

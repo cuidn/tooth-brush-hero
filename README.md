@@ -144,11 +144,14 @@ GitHub Actions (`.github/workflows/ci.yml`) runs:
   `swift:6.2-noble` container.
 - `static-checks`: Swift syntax parse (when Swift is available), shell syntax + ShellCheck, Python
   compile, Markdown links, privacy manifest, DEBUG-only test hooks, and the localization catalog check.
-- `ios-tests` (one macOS job, because each macOS job waits separately for a scarce hosted runner):
+- `ios-tests` (one macOS job, because each macOS job waits separately for a scarce hosted runner),
+  in two tiers. Pull requests, the nightly run and manual dispatches run the **full** tier:
   XcodeGen drift check (pinned version), signing-configuration check with a placeholder Team ID,
   a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then the simulator build, 133 app
-  unit tests, 15 UI tests, app logic coverage and the Release hook/privacy checks. It is skipped
-  for documentation-only changes (`scripts/ci_ios_needed.sh`).
+  unit tests, 15 UI tests, app logic coverage and the Release hook/privacy checks. Pushes to `main`
+  run the **fast** tier: drift check, simulator build, all unit tests, three UI smoke tests and the
+  coverage floor. It is skipped for documentation-only changes (`scripts/ci_ios_needed.sh`). See
+  [docs/development.md](docs/development.md#continuous-integration).
 - `ci-required`: aggregate result of the jobs above; a skipped `ios-tests` counts as success.
 
 The same steps can run locally without GitHub Actions:

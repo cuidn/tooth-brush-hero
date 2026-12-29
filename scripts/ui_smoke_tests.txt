@@ -1,0 +1,8 @@
+# UI tests that run in the fast CI tier (ZP_TEST_TIER=fast): every push to main.
+# The full suite (all UI tests, device build, analyze, Release checks) runs on
+# pull requests, nightly and on demand. One test per line as Class/testName;
+# '#' starts a comment. scripts/check_ui_smoke_tests.py fails the static checks
+# when a listed test no longer exists, so the smoke tier cannot silently shrink.
+SessionFlowUITests/testCompleteSessionAwardsCoinStreakAndSticker
+HomeAndSettingsUITests/testParentGateOpensSettingsAndModePersists
+GuidanceUITests/testOnboardingWalkThroughIsShownOnce

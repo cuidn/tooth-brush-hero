@@ -4,8 +4,8 @@ How the tests are organised, what they cover, what they cost, and the rules that
 stable: strategy and layers, the UI-test fast mode, timings and the flake policy, the test inventory
 and the manual device checklist.
 
-- [Strategy](#strategy) · [Timing](#timing) · [Test inventory](#test-inventory) ·
-  [Manual device checklist](#manual-device-checklist-iphone-12-pro-max)
+- [Strategy](#strategy) · [CI test tiers](#ci-test-tiers) · [Timing](#timing) ·
+  [Test inventory](#test-inventory) · [Manual device checklist](#manual-device-checklist-iphone-12-pro-max)
 
 ## Strategy
 
@@ -22,6 +22,24 @@ needs the real view hierarchy. App logic coverage (`scripts/ci_coverage_ios.sh`)
 `SettingsStore`, `WorkshopStore`, `WardrobeStore`, `SessionRecoveryStore`,
 `SessionOrchestrator`, `AudioInterruptionPolicy`, `SpeechLanguage`, `LaunchOptions` and
 `MotionPolicy` (views and AVFoundation/UIKit wrappers are excluded).
+
+## CI test tiers
+
+`scripts/ci_ios_test.sh` takes `ZP_TEST_TIER` (`full` by default, so local runs are unchanged):
+
+| Tier | Runs | Used by |
+| --- | --- | --- |
+| `full` | all app unit tests and every UI test | pull requests, nightly, manual dispatch, local default |
+| `fast` | all app unit tests and the UI tests listed in [`scripts/ui_smoke_tests.txt`](../scripts/ui_smoke_tests.txt) | every push to `main` |
+
+The smoke list covers the three flows whose breakage would make the app unusable: a complete
+session with its reward, the parent gate into settings, and the first-run introduction. Everything
+else is exercised by the unit tests and by the `full` tier. `scripts/check_ui_smoke_tests.py` (part
+of the static checks) fails when a listed test is renamed or removed, so the list cannot silently
+shrink. To add a flow to the fast tier, append `Class/testName` to the list; keep the whole list
+under about 90 s.
+
+Measured fast-tier numbers are in [Timing](#timing).
 
 ## UI test fast mode (`ZP_UI_TEST_FAST=1`)
 

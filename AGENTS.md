@@ -60,7 +60,7 @@ bash scripts/ci_coverage_core.sh    # tests + >= 90 % line coverage
 macOS only (Xcode is required; Linux cannot run these):
 
 ```bash
-bash scripts/ci_ios_test.sh         # build + app unit tests + UI tests on a simulator
+bash scripts/ci_ios_test.sh         # build + app unit tests + UI tests on a simulator (ZP_TEST_TIER=fast: smoke UI tests only)
 bash scripts/ci_coverage_ios.sh     # app logic coverage floor >= 90 %
 bash scripts/ci_release_checks.sh   # Release build: privacy manifest and DEBUG-hook checks
 bash scripts/ci_device_checks.sh    # placeholder Team ID + generic/platform=iOS device-SDK build
@@ -82,6 +82,8 @@ bash scripts/ci_screenshots.sh de|en|zh-Hans  # opt-in screenshot capture (macOS
 
 The optional `ci_local.sh` macOS stage requires an online Mac with Xcode and SSH access; on Linux
 it is reported as SKIP. GitHub Actions (`ci-required`) is the authoritative gate for macOS work.
+Pushes to `main` run the **fast** macOS tier (unit tests + UI smoke list); pull requests, the nightly
+run and manual dispatches run the **full** tier (see [docs/testing.md](docs/testing.md#ci-test-tiers)).
 
 ## Non-negotiables
 

@@ -102,6 +102,11 @@ if ! python3 scripts/check_build_config.py; then
   FAIL=1
 fi
 
+echo "== Fast-tier UI smoke list =="
+if ! python3 scripts/check_ui_smoke_tests.py; then
+  FAIL=1
+fi
+
 echo "== Required docs and Markdown links =="
 if ! python3 scripts/check_docs.py; then
   FAIL=1

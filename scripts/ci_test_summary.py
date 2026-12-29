@@ -40,7 +40,8 @@ def phase_rows(path):
 
 def main():
     result, timings = sys.argv[1], sys.argv[2]
-    lines = ["### iOS tests", ""]
+    tier = os.environ.get("ZP_TEST_TIER", "full")
+    lines = [f"### iOS tests ({tier} tier)", ""]
     try:
         counts = test_counts(result)
         lines.append(

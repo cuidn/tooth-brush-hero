@@ -23,6 +23,9 @@ All notable changes are documented here. The format follows
   `SettingsStore`, `WorkshopStore`, `WardrobeStore`, `SessionRecoveryStore`) with a
   `ProgressRepository` persistence layer, `AppDateContext`, and a thin composition root; views now
   update only for the observable state they read (#8).
+- CI runs the macOS job in two tiers: pushes to `main` run the unit tests and a three-test UI smoke
+  list; pull requests, a nightly run and manual dispatches run the full suite, device build, analysis
+  and Release checks (`ZP_TEST_TIER`, `scripts/ui_smoke_tests.txt`).
 
 ### Fixed
 - Resetting progress also removes any saved recovery copies.
