@@ -111,7 +111,7 @@ bash scripts/ci_coverage_core.sh      # tests + >= 90 % line coverage
 
 ```bash
 bash scripts/ci_ios_test.sh
-bash scripts/ci_coverage_ios.sh       # app logic coverage floor >= 80 %
+bash scripts/ci_coverage_ios.sh       # app logic coverage floor >= 90 %
 bash scripts/ci_release_checks.sh     # Release privacy manifest and DEBUG-hook checks
 ```
 
@@ -174,7 +174,7 @@ dispatches:
 | `core-tests` | ubuntu-24.04, pinned `swift:6.2-noble` container | `swift-format` strict lint, BrushCore tests + coverage floor |
 | `static-checks` | ubuntu-24.04 | Swift parse, shell syntax + ShellCheck, Python compile, Markdown links, signing isolation, privacy/DEBUG checks, localization |
 | `changes` | ubuntu-24.04 | Classifies changed files (`scripts/ci_ios_needed.sh`); decides whether `ios-tests` runs |
-| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1), placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then Simulator build, 77 app unit tests, 10 UI tests, app coverage, Release checks |
+| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1), placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then Simulator build, 87 app unit tests, 11 UI tests, app coverage, Release checks |
 | `ci-required` | ubuntu-24.04 | Aggregate of all jobs; `skipped` counts as success, `failure`/`cancelled` do not |
 
 macOS hosted runners are scarce and queue for minutes, so CI uses a single macOS job (one queue wait

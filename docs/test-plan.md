@@ -34,12 +34,12 @@ Coverage groups:
 - Coverage floor: **90 % lines** (`bash scripts/ci_coverage_core.sh`); current run is recorded in
   CI job summary.
 
-## 3. App unit tests (`ToothBrushHeroTests`, 77 tests)
+## 3. App unit tests (`ToothBrushHeroTests`, 87 tests)
 
 Using fakes (`TestDoubles.swift`: clock, store, speech, audio, haptics, audio session/events,
 announcement and active-session recorders):
 
-- `AppModelTests` (31): dependency injection/settings, voice/audio forwarding, ducking, voice
+- `AppModelTests` (33): dependency injection/settings, voice/audio forwarding, ducking, voice
   availability, completion/persistence, save/load warnings, workshop/wardrobe mutations, reset,
   clock-derived streak/today state, midnight/timezone notifications, parent-gate persistence and
   lockout across relaunch, active-session lifecycle/expiry, and morning/evening slots, daily cap
@@ -51,8 +51,15 @@ announcement and active-session recorders):
   session activation/deactivation, retries, effects/music toggles, route loss.
 - `ContrastTests` (6): WCAG AA checks for text/alert/background contrast tokens.
 - `SpeechLanguageTests` (2): preferred localization → TTS language mapping and identifiers.
+- `MotionPolicyTests` (5): Reduce Motion resolution (system or UI-test fast mode) and when the
+  progress ring's 30 fps timeline is paused (#20).
+- `LaunchOptionsTests` (3): `ZP_UI_TEST_*` parsing, including `ZP_UI_TEST_FAST` (Debug only).
 
-## 4. UI tests (`ToothBrushHeroUITests`, 10 tests)
+## 4. UI tests (`ToothBrushHeroUITests`, 11 tests)
+
+Split across `SessionFlowUITests` (session lifecycle, 6 tests) and `HomeAndSettingsUITests`
+(5 tests) on a shared `UITestCase` base. Strategy, timings and the flake policy are in
+[testing.md](testing.md).
 
 All tests pin German via `-AppleLanguages (de)` and `-AppleLocale de_DE` where they assert German
 copy, except the localization smoke test.
@@ -75,9 +82,12 @@ copy, except the localization smoke test.
   no coin, Home shows 2 coins / 2 sessions today; slot elements exist.
 - `testEnglishAndChineseLocalization`: launch in English and Simplified Chinese; start button,
   parents button and today status show localized copy.
+- `testNormalAnimationsSmoke`: the only test without fast mode; real animations and the full 3 s
+  celebration delay still lead from a finished session back to Home.
 
 UI tests use the `ZP_UI_TEST_*` environment shortcuts (Debug builds only; compiled out of Release
-and checked by `scripts/ci_release_checks.sh`).
+and checked by `scripts/ci_release_checks.sh`). `ZP_UI_TEST_FAST=1` forces Reduce Motion and
+shortens the celebration delay to 0.25 s.
 
 ## 5. Static, localization and CI gates
 
@@ -93,7 +103,7 @@ and checked by `scripts/ci_release_checks.sh`).
   zh-Hans values; InfoPlist display name localizations exist; Info.plist declares en/de/zh-Hans;
   literal source keys used in Swift/SwiftUI exist in the catalog.
 - GitHub Actions: `core-tests` (Swift container + coverage), `static-checks` (static/localization),
-  `ios-tests` (build, 77 unit tests, 10 UI tests, app coverage ≥ 80 % for the selected app logic
+  `ios-tests` (build, 87 unit tests, 11 UI tests, app coverage ≥ 90 % for the selected app logic
   files, Release hooks/privacy checks).
 - Local pipeline: `bash scripts/ci_local.sh` (core + static), optional `--core-remote HOST`
   (pinned Swift container) and `--mac-host HOST` for the iOS stages; report in
@@ -123,6 +133,10 @@ for the device SDK; the steps below are the owner acceptance pass on the iPhone.
 - [ ] Zone changes: banner, horn, haptic, spoken announcement; last zone uses "Final round".
 - [ ] Complete: celebration, triumph horn, coins/streak/badge; "Continue" returns Home with updated
       values.
+- [ ] Normal animations (no Reduce Motion): mascot bobbing, ring animation and confetti play; the
+      "Continue" button appears after about 3 s on the celebration screen.
+- [ ] Reduce Motion on (iOS Settings → Accessibility → Motion): no mascot bobbing/confetti, the
+      ring advances once per second and "Continue" still appears.
 - [ ] Pause/stop: overlay, quit confirmation shows already-brushed progress; no reward on quit.
 - [ ] Background/lock screen pauses; returning shows pause overlay; `.inactive` does not pause.
 - [ ] Session recovery: brush ~1 min → Home → swipe app away → relaunch within 2 h →

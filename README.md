@@ -110,14 +110,15 @@ lockout, outfits, workshop, and time-zone/DST/midnight edge cases. Coverage floo
 bash scripts/ci_ios_test.sh
 ```
 
-This builds the app, runs 77 unit tests in `ToothBrushHeroTests` (AppModel, SessionOrchestrator,
-audio policy/coordinator, speech language, contrast) and 10 XCUITests (session flow, rewards
-caps, wardrobe persistence, session recovery, parent-gate lockout, accessibility size,
-localization smoke).
+This builds the app, runs 87 unit tests in `ToothBrushHeroTests` (AppModel, SessionOrchestrator,
+audio policy/coordinator, speech language, launch options, motion policy, contrast) and 11
+XCUITests (session flow, rewards caps, wardrobe persistence, session recovery, parent-gate
+lockout, accessibility size, localization smoke, normal-animation smoke). The UI tests run in a
+fast mode (see [docs/testing.md](docs/testing.md)).
 
 App logic coverage is read from the xcresult by `scripts/ci_coverage_ios.sh` and must stay at
-**≥ 80 %** for `AppModel`, `SessionOrchestrator` and `AudioInterruptionPolicy` (views and
-AVFoundation/UIKit/time wrappers are excluded).
+**≥ 90 %** for `AppModel`, `SessionOrchestrator`, `AudioInterruptionPolicy`, `SpeechLanguage`,
+`LaunchOptions` and `MotionPolicy` (views and AVFoundation/UIKit/time wrappers are excluded).
 
 ### Real-device build and signing checks (macOS)
 
@@ -140,8 +141,8 @@ GitHub Actions (`.github/workflows/ci.yml`) runs:
   compile, Markdown links, privacy manifest, DEBUG-only test hooks, and the localization catalog check.
 - `ios-tests` (one macOS job, because each macOS job waits separately for a scarce hosted runner):
   XcodeGen drift check (pinned version), signing-configuration check with a placeholder Team ID,
-  a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then the simulator build, 77 app
-  unit tests, 10 UI tests, app logic coverage and the Release hook/privacy checks. It is skipped
+  a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then the simulator build, 87 app
+  unit tests, 11 UI tests, app logic coverage and the Release hook/privacy checks. It is skipped
   for documentation-only changes (`scripts/ci_ios_needed.sh`).
 - `ci-required`: aggregate result of the jobs above; a skipped `ios-tests` counts as success.
 
@@ -201,7 +202,7 @@ tooth-brush-hero/
 - [Architecture](docs/architecture.md)
 - [Requirements](docs/requirements.md)
 - [Development guide](docs/development.md) — setup, signing, real-device install, CI
-- [Test plan](docs/test-plan.md)
+- [Test plan](docs/test-plan.md) and [Testing strategy, timing and flake policy](docs/testing.md)
 - [Privacy](docs/privacy.md)
 - [Localization](docs/localization.md)
 - [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
