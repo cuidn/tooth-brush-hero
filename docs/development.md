@@ -222,9 +222,11 @@ UI tests (about 600 s) remain the dominant cost; see the test-quality ticket (#2
 
 Configured on GitHub (not in the repository, so they are documented here):
 
-- Ruleset `protect-main` on the default branch: deletion and force-push blocked; changes need a
-  pull request (0 approvals, conversations resolved, squash merge only) and the `ci-required`
-  check. The repository admin (the maintainer) is a bypass actor for trivial maintenance pushes.
+- Ruleset `protect-main` (no bypass): deletion and force-push of the default branch are blocked
+  for everyone.
+- Ruleset `main-requires-pr-and-ci`: changes need a pull request (0 approvals, conversations
+  resolved, squash merge only) and the `ci-required` check. The repository admin (the maintainer)
+  is a bypass actor and may push trivial maintenance changes directly.
 - Repository: squash-merge only, head branches deleted on merge, auto-merge allowed.
 - Security: secret scanning with push protection, Dependabot alerts and security updates, private
   vulnerability reporting (see [SECURITY.md](../SECURITY.md)); fork PR workflows from outside

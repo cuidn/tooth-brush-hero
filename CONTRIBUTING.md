@@ -92,7 +92,7 @@ All checks must pass:
    changes skip the macOS job). Conversations must be resolved. Dependabot PRs follow the same rule.
 6. **Squash-merge** (the only merge method). The head branch is deleted on merge.
 
-`main` is protected by a repository ruleset: force-pushes and deletion are blocked, and changes
+`main` is protected by repository rulesets: force-pushes and deletion are blocked, and changes
 arrive through pull requests with the `ci-required` check. The maintainer is the only person with
 write access and may bypass the PR requirement for trivial maintenance; everyone else contributes
 from a fork or branch via PR (first-time fork workflows need maintainer approval).
