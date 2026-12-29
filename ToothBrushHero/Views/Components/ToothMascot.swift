@@ -57,7 +57,7 @@ struct ToothMascot: View {
     /// Wardrobe thumbnails pass `false` to disable the idle bobbing.
     var animated: Bool = true
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.appReduceMotion) private var reduceMotion
     @State private var bobbing = false
 
     var body: some View {

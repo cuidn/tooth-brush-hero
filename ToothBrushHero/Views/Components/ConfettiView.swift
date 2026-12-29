@@ -49,7 +49,7 @@ struct ConfettiView: View {
     var duration: TimeInterval = 8
     private let pieces: [ConfettiPiece] = ConfettiPiece.makePieces(count: 64)
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.appReduceMotion) private var reduceMotion
     @State private var isFinished = false
 
     var body: some View {

@@ -63,7 +63,7 @@ private struct ZoneTile: View {
     let completed: Bool
     let activeProgress: Double
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.appReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: 6) {

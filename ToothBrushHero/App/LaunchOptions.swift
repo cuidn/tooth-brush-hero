@@ -4,11 +4,15 @@ import Foundation
 ///
 /// Everything here is compiled into **Debug builds only** (#22): a Release
 /// build ignores `ZP_UI_TEST_*` environment variables completely and cannot
-/// be made to reset progress, grant rewards or shorten zones.
+/// be made to reset progress, grant rewards, shorten zones or skip animations.
 struct LaunchOptions: Equatable {
     var resetProgress: Bool = false
     var seedWardrobe: Bool = false
     var zoneSecondsOverride: Double?
+    /// UI-test fast mode (`ZP_UI_TEST_FAST=1`): forces Reduce Motion so XCTest
+    /// does not wait for animations to go idle, and shortens the celebration
+    /// delay. Normal-animation behavior is covered by a dedicated smoke test.
+    var fastMode: Bool = false
 
     static func current(processInfo: ProcessInfo = .processInfo) -> LaunchOptions {
         #if DEBUG
@@ -16,7 +20,8 @@ struct LaunchOptions: Equatable {
             return LaunchOptions(
                 resetProgress: environment["ZP_UI_TEST_RESET"] == "1",
                 seedWardrobe: environment["ZP_UI_TEST_SEED_WARDROBE"] == "1",
-                zoneSecondsOverride: environment["ZP_UI_TEST_ZONE_SECONDS"].flatMap { Double($0) }
+                zoneSecondsOverride: environment["ZP_UI_TEST_ZONE_SECONDS"].flatMap { Double($0) },
+                fastMode: environment["ZP_UI_TEST_FAST"] == "1"
             )
         #else
             _ = processInfo

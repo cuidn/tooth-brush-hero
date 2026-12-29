@@ -195,8 +195,22 @@ final class AppModel: ObservableObject {
     var settings: AppSettings { progress.settings }
 
     /// Whether the system has a TTS voice for the current app language (#15).
-    /// The parent settings show a hint when this is false.
-    var isVoiceAvailable: Bool { speech.voiceAvailable }
+    /// The parent settings show a hint when this is false. Optimistic (`true`)
+    /// until `refreshVoiceAvailability()` has finished, so the hint never
+    /// appears spuriously and the UI never waits for the lookup.
+    @Published private(set) var isVoiceAvailable = true
+
+    /// Looks the voice up **off the main thread**: the first
+    /// `AVSpeechSynthesisVoice.speechVoices()` call can block for seconds
+    /// (measured 38 s on a cold iOS Simulator) and used to freeze the parent
+    /// settings screen when it was evaluated during view updates.
+    func refreshVoiceAvailability() async {
+        let speech = speech
+        let available = await Task.detached(priority: .utility) { speech.voiceAvailable }.value
+        if available != isVoiceAvailable {
+            isVoiceAvailable = available
+        }
+    }
 
     /// Unlocked trophies in badge order (used by the mosaic workshop tray).
     var unlockedBadgeList: [BadgeID] {
@@ -221,6 +235,17 @@ final class AppModel: ObservableObject {
         }
         return BrushSchedule(mode: mode)
     }
+
+    /// How long the celebration plays before "Continue" is offered. Debug UI
+    /// tests shorten it via `ZP_UI_TEST_FAST`.
+    static let celebrationDelay: TimeInterval = 3
+
+    var celebrationDelay: TimeInterval {
+        options.fastMode ? 0.25 : Self.celebrationDelay
+    }
+
+    /// True when debug UI-test fast mode forces Reduce Motion on.
+    var forcesReducedMotion: Bool { options.fastMode }
 
     // MARK: - Actions
 

@@ -22,6 +22,8 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("Parents")
+        // Re-check in the background (a voice may have been installed meanwhile).
+        .task { await model.refreshVoiceAvailability() }
         .navigationBarTitleDisplayMode(.inline)
     }
 

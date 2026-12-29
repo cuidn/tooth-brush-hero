@@ -223,3 +223,15 @@ final class ActiveSessionRecorder {
         records.append(record)
     }
 }
+
+/// A `ProcessInfo` with a fixed environment, for launch-option tests.
+final class StubProcessInfo: ProcessInfo, @unchecked Sendable {
+    private let stubbed: [String: String]
+
+    init(_ environment: [String: String]) {
+        stubbed = environment
+        super.init()
+    }
+
+    override var environment: [String: String] { stubbed }
+}

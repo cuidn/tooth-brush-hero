@@ -7,9 +7,12 @@ struct ToothBrushHeroApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .modifier(MotionPreference(forced: model.forcesReducedMotion))
                 .environmentObject(model)
                 .preferredColorScheme(.light)
                 .tint(Color.terracotta)
+                // Warm the TTS voice lookup in the background at launch.
+                .task { await model.refreshVoiceAvailability() }
         }
     }
 }

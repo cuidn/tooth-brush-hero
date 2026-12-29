@@ -105,12 +105,21 @@ final class AppModelTests: XCTestCase {
         _ = model
     }
 
+    /// The first AVFoundation voice query can block for tens of seconds, so the
+    /// model looks it up off the main thread and publishes the result (#20).
     @MainActor
-    func testVoiceAvailabilityIsExposedForTheParentHint() {
+    func testVoiceAvailabilityIsLookedUpAsynchronouslyForTheParentHint() async {
         let speech = FakeSpeech()
         speech.voiceAvailable = false
         let (model, _, _, _, _, _) = makeModel(speech: speech)
+        XCTAssertTrue(model.isVoiceAvailable, "No hint until the lookup has completed")
+
+        await model.refreshVoiceAvailability()
         XCTAssertFalse(model.isVoiceAvailable)
+
+        speech.voiceAvailable = true
+        await model.refreshVoiceAvailability()
+        XCTAssertTrue(model.isVoiceAvailable, "A newly installed voice clears the hint")
     }
 
     // MARK: - Rewards / persistence
@@ -557,4 +566,31 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(model.activeStreak, 1)
         XCTAssertEqual(model.bestStreak, 3)
     }
+
+    // MARK: - UI-test fast mode (#20)
+
+    @MainActor
+    func testCelebrationDelayIsThreeSecondsAndMotionIsNotForcedByDefault() {
+        let (model, _, _, _, _, _) = makeModel()
+        XCTAssertEqual(model.celebrationDelay, 3, accuracy: 0.0001)
+        XCTAssertEqual(AppModel.celebrationDelay, 3, accuracy: 0.0001)
+        XCTAssertFalse(model.forcesReducedMotion)
+    }
+
+    #if DEBUG
+        @MainActor
+        func testFastModeShortensCelebrationAndForcesReducedMotion() {
+            let model = AppModel(
+                store: FakeStore(),
+                calendar: TestCalendar.berlin(),
+                clock: FakeClock(),
+                processInfo: StubProcessInfo(["ZP_UI_TEST_FAST": "1"]),
+                speech: FakeSpeech(),
+                audio: FakeAudio(),
+                haptics: FakeHaptics()
+            )
+            XCTAssertEqual(model.celebrationDelay, 0.25, accuracy: 0.0001)
+            XCTAssertTrue(model.forcesReducedMotion)
+        }
+    #endif
 }

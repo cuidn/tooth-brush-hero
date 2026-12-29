@@ -3,30 +3,6 @@ import BrushCore
 import Foundation
 
 /// Voice guidance using the system TTS voice in the app's current language.
-enum SpeechLanguage: String, CaseIterable {
-    case german = "de-DE"
-    case english = "en-US"
-    case chinese = "zh-CN"
-
-    var baseCode: String { String(rawValue.prefix(2)) }
-
-    /// Maps an app localization identifier (e.g. "de", "en", "zh-Hans") to a
-    /// supported TTS language; unknown languages fall back to English.
-    static func forPreferredLocalization(_ identifier: String) -> SpeechLanguage {
-        if identifier.hasPrefix("de") { return .german }
-        if identifier.hasPrefix("zh") { return .chinese }
-        return .english
-    }
-
-    static var current: SpeechLanguage {
-        let preferred =
-            Bundle.main.preferredLocalizations.first
-            ?? Locale.preferredLanguages.first
-            ?? "en"
-        return forPreferredLocalization(preferred)
-    }
-}
-
 final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing {
     var enabled = true
 

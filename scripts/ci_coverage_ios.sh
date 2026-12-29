@@ -2,13 +2,14 @@
 # Read the app coverage from build/TestResults.xcresult and enforce the
 # app-logic floor (#17). Views and AVFoundation/UIKit/time wrappers are
 # excluded on purpose: the floor measures the testable logic (AppModel,
-# SessionOrchestrator and the pure audio-interruption policy).
+# SessionOrchestrator, the pure audio-interruption policy, SpeechLanguage,
+# LaunchOptions parsing and MotionPolicy).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 RESULT="${1:-build/TestResults.xcresult}"
-FLOOR="${APP_COVERAGE_FLOOR:-80}"
+FLOOR="${APP_COVERAGE_FLOOR:-90}"
 
 python3 - "$RESULT" "$FLOOR" <<'PY'
 import json
@@ -22,6 +23,9 @@ INCLUDE = [
     "ToothBrushHero/App/AppModel.swift",
     "ToothBrushHero/App/SessionOrchestrator.swift",
     "ToothBrushHero/Services/AudioInterruptionPolicy.swift",
+    "ToothBrushHero/Services/SpeechLanguage.swift",
+    "ToothBrushHero/App/LaunchOptions.swift",
+    "ToothBrushHero/App/MotionPolicy.swift",
 ]
 
 if not os.path.exists(result):

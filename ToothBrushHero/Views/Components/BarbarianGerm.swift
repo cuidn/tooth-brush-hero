@@ -7,7 +7,7 @@ struct BarbarianGerm: View {
     /// 1 = full strength, 0 = almost driven out (clamped to 0.1...1).
     var strength: Double = 1
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.appReduceMotion) private var reduceMotion
     @State private var wobbling = false
 
     var body: some View {

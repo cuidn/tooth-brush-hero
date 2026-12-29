@@ -5,7 +5,7 @@ import SwiftUI
 /// the earned coin, streak and any newly unlocked trophy.
 struct CelebrationView: View {
     @EnvironmentObject private var model: AppModel
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.appReduceMotion) private var reduceMotion
     let reward: CompletionReward
     /// Number of gates of the finished session (4 or 6) – the completed
     /// mosaic frieze is shown below the reward pills.
@@ -106,8 +106,9 @@ struct CelebrationView: View {
                     appeared = true
                 }
             }
-            // Let the 3-second celebration animation play before offering "Continue".
-            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            // Let the celebration animation play (3 s; shorter in UI-test fast mode)
+            // before offering "Continue".
+            try? await Task.sleep(nanoseconds: UInt64(model.celebrationDelay * 1_000_000_000))
             if reduceMotion {
                 showContinueButton = true
             } else {
