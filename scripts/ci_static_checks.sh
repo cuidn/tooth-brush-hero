@@ -41,6 +41,16 @@ else
   fi
 fi
 
+echo "== swift-format lint =="
+if command -v swift-format >/dev/null 2>&1 || swift format --version >/dev/null 2>&1 \
+  || xcrun --find swift-format >/dev/null 2>&1; then
+  if ! bash scripts/lint.sh; then
+    FAIL=1
+  fi
+else
+  echo "SKIP: swift-format not found (CI lints inside the pinned Swift container)"
+fi
+
 echo "== Localization catalog =="
 if ! python3 scripts/check_localization.py; then
   FAIL=1
@@ -56,7 +66,43 @@ for script in scripts/*.sh; do
 done
 if [ "$SH_FAIL" -ne 0 ]; then FAIL=1; else echo "OK: shell scripts parse"; fi
 
-echo "== XcodeGen project drift =="
+echo "== ShellCheck =="
+if command -v shellcheck >/dev/null 2>&1; then
+  if shellcheck scripts/*.sh; then
+    echo "OK: ShellCheck clean"
+  else
+    echo "FAIL: ShellCheck found issues" >&2
+    FAIL=1
+  fi
+elif [ "${ZP_REQUIRE_TOOLS:-0}" = "1" ]; then
+  echo "FAIL: shellcheck not found (ZP_REQUIRE_TOOLS=1)" >&2
+  FAIL=1
+else
+  echo "SKIP: shellcheck not found (brew/apt install shellcheck)"
+fi
+
+echo "== Python scripts compile =="
+PYC_DIR="$(mktemp -d)"
+PYC_FAIL=0
+for script in scripts/*.py; do
+  if ! python3 - "$script" "$PYC_DIR/out.pyc" <<'PY'
+import py_compile, sys
+py_compile.compile(sys.argv[1], cfile=sys.argv[2], doraise=True)
+PY
+  then
+    echo "FAIL: py_compile $script" >&2
+    PYC_FAIL=1
+  fi
+done
+rm -rf "$PYC_DIR"
+if [ "$PYC_FAIL" -ne 0 ]; then FAIL=1; else echo "OK: Python scripts compile"; fi
+
+echo "== Markdown links =="
+if ! python3 scripts/check_docs_links.py; then
+  FAIL=1
+fi
+
+echo "== XcodeGen project drift (local, if xcodegen is installed) =="
 XCODEGEN="$(command -v xcodegen || true)"
 if [ -z "$XCODEGEN" ] && [ -x "$HOME/.local/src/XcodeGen/.build/release/xcodegen" ]; then
   XCODEGEN="$HOME/.local/src/XcodeGen/.build/release/xcodegen"

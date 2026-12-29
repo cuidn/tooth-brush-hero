@@ -31,7 +31,8 @@ final class DayKeyTests: XCTestCase {
         XCTAssertEqual(TestSupport.day(2024, 2, 28).days(until: TestSupport.day(2024, 3, 1)), 2)
         XCTAssertEqual(TestSupport.day(2024, 2, 29).days(until: TestSupport.day(2024, 3, 1)), 1)
         XCTAssertEqual(TestSupport.day(2023, 2, 28).days(until: TestSupport.day(2023, 3, 1)), 1)
-        XCTAssertEqual(TestSupport.day(2100, 2, 28).days(until: TestSupport.day(2100, 3, 1)), 1)  // 2100 is not a leap year
+        // 2100 is not a leap year.
+        XCTAssertEqual(TestSupport.day(2100, 2, 28).days(until: TestSupport.day(2100, 3, 1)), 1)
     }
 
     // D4

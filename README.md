@@ -134,11 +134,13 @@ physical iPhone remains a manual check; see [docs/development.md](docs/developme
 
 GitHub Actions (`.github/workflows/ci.yml`) runs:
 
-- `core-tests`: BrushCore tests + coverage floor in the pinned `swift:6.2-noble` container.
-- `static-checks`: Swift syntax parse (when Swift is available), shell checks, XcodeGen drift,
-  privacy manifest, DEBUG-only test hooks, and the localization catalog check.
-- `device-build`: macOS signing-configuration check with a placeholder Team ID and a
-  `generic/platform=iOS` device-SDK build, in parallel with `ios-tests`.
+- `core-tests`: `swift-format` strict lint and BrushCore tests + coverage floor in the pinned
+  `swift:6.2-noble` container.
+- `static-checks`: Swift syntax parse (when Swift is available), shell syntax + ShellCheck, Python
+  compile, Markdown links, privacy manifest, DEBUG-only test hooks, and the localization catalog check.
+- `device-build`: XcodeGen drift check (pinned version), macOS signing-configuration check with a
+  placeholder Team ID, a `generic/platform=iOS` device-SDK build and `xcodebuild analyze`, in
+  parallel with `ios-tests`.
 - `ios-tests`: macOS build, 77 app unit tests, 10 UI tests, app logic coverage and the Release
   hook/privacy checks.
 

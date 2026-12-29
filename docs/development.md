@@ -117,12 +117,39 @@ bash scripts/ci_release_checks.sh     # Release privacy manifest and DEBUG-hook 
 
 See [docs/test-plan.md](test-plan.md) for the test layers and manual checklist.
 
+### Formatting, lint and static analysis
+
+```bash
+bash scripts/format.sh             # swift-format in place (config: .swift-format)
+bash scripts/lint.sh               # swift-format lint --strict (what CI runs)
+bash scripts/ci_static_checks.sh   # parse, lint (if available), ShellCheck, py_compile, links, localization, ...
+bash scripts/ci_analyze.sh         # xcodebuild analyze for the app (macOS, ~25 s)
+bash scripts/ci_xcodegen_drift.sh  # regenerate with pinned XcodeGen and fail on any project diff (macOS)
+```
+
+Expectations for every change:
+
+- **Formatting:** `scripts/lint.sh` is clean. It uses the Swift toolchain on `PATH`, then Xcode's
+  `swift-format`, then the `swift:6.2-noble` Docker image. CI lints inside the pinned Swift 6.2
+  container.
+- **Zero warnings:** app and test targets set `SWIFT_TREAT_WARNINGS_AS_ERRORS: YES` in `project.yml`,
+  so a compiler warning fails the build. Discard unused results explicitly (`_ = call()`).
+- **Shell and Python:** `scripts/*.sh` pass ShellCheck (install with `brew install shellcheck`;
+  CI requires it) and `scripts/*.py` compile.
+- **Docs:** relative Markdown links must resolve (`scripts/check_docs_links.py`).
+- **Project file:** `ToothBrushHero.xcodeproj` must match `project.yml`. After editing `project.yml`
+  run `xcodegen generate --spec project.yml` with XcodeGen 2.49.1 (the version pinned in
+  `scripts/ci_xcodegen_drift.sh`) and commit the result.
+
 ### Static and localization checks (Linux/macOS)
 
 ```bash
 bash scripts/ci_static_checks.sh
 python3 scripts/check_localization.py
 ```
+
+Building in Xcode may rewrite the `.xcstrings` catalogs (key order/spacing); discard those changes
+with `git checkout -- ToothBrushHero/Resources` unless you edited strings on purpose.
 
 ### Local CI pipeline
 
@@ -144,10 +171,10 @@ dispatches:
 
 | Job | Runner | What it runs |
 | --- | --- | --- |
-| `core-tests` | ubuntu-24.04, pinned `swift:6.2-noble` container | BrushCore tests + coverage floor |
-| `static-checks` | ubuntu-24.04 | Swift parse, shell checks, XcodeGen drift, signing isolation, privacy/DEBUG checks, localization |
+| `core-tests` | ubuntu-24.04, pinned `swift:6.2-noble` container | `swift-format` strict lint, BrushCore tests + coverage floor |
+| `static-checks` | ubuntu-24.04 | Swift parse, shell syntax + ShellCheck, Python compile, Markdown links, signing isolation, privacy/DEBUG checks, localization |
 | `ios-tests` | macos-15 | Simulator build, 77 app unit tests, 10 UI tests, app coverage, Release checks |
-| `device-build` | macos-15 | Placeholder Team ID resolution and `generic/platform=iOS` device-SDK build |
+| `device-build` | macos-15 | XcodeGen drift (pinned 2.49.1), placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze` |
 
 The `device-build` job runs in parallel with `ios-tests` and uploads `device-settings.log` and
 `device-build.log`. A real signed build and install on physical hardware cannot be done by CI and

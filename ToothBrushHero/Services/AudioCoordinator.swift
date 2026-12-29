@@ -84,7 +84,9 @@ final class SystemAudioSessionEvents: AudioSessionEventProviding {
     }
 
     deinit {
-        observers.forEach { NotificationCenter.default.removeObserver($0) }
+        for observer in observers {
+            NotificationCenter.default.removeObserver(observer)
+        }
     }
 }
 

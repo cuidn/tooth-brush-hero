@@ -15,7 +15,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT"
+cd "$ROOT" || exit 1
 
 CORE_REMOTE="${ZP_CORE_REMOTE:-}"
 MAC_HOST="${ZP_MAC_HOST:-}"
@@ -183,7 +183,7 @@ run_mac_stage() {
   local mac_log="$REPORT/mac.log"
   : > "$mac_log"
   local stage
-  for stage in ios-test coverage-ios release-checks device-checks; do
+  for stage in ios-test coverage-ios release-checks device-checks analyze xcodegen-drift; do
     local cmd
     case "$stage" in
       ios-test)
@@ -194,6 +194,10 @@ run_mac_stage() {
         cmd="bash scripts/ci_release_checks.sh" ;;
       device-checks)
         cmd="bash scripts/ci_device_checks.sh" ;;
+      analyze)
+        cmd="bash scripts/ci_analyze.sh" ;;
+      xcodegen-drift)
+        cmd="bash scripts/ci_xcodegen_drift.sh" ;;
     esac
     echo ""
     echo "--- macOS stage: $stage ---"
