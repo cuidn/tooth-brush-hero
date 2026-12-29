@@ -188,7 +188,7 @@ Measured job times (GitHub-hosted, excluding queue time; 2026-12-29):
 
 | Job | Before (#18 gates added, two macOS jobs) | After (one macOS job) |
 | --- | --- | --- |
-| `ios-tests` | 745 s | 786 s (adds device build 80 s + analyze 42 s, drift ~0 s) |
+| `ios-tests` | 745 s | 786 s (adds device build 80 s + analyze 42 s, drift ~0 s); 661 s after the UI-test speed-up (#20, see [testing.md](testing.md)) |
 | `device-build` | 64 s, separate runner | merged into `ios-tests` |
 | `core-tests` (incl. strict lint) | 43 s | 46 s |
 | `static-checks` (incl. ShellCheck) | 13 s | 17 s |

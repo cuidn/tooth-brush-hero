@@ -57,11 +57,23 @@ on), 2026-12-29. "Before" is `main` at `3335151`.
 | **UI wall time** | **249.1 s** (10 tests) | **165.7 s** (11 tests; 151 s without the new smoke test) |
 | Whole `ci_ios_test.sh` (build + unit + UI) | 343 s | 232 s |
 
-On GitHub (macos-15, Xcode 16.4) the baseline was 599 s for the simulator step and 786 s for the
-whole `ios-tests` job (see [development.md](development.md#continuous-integration)); the numbers
-for the new suite are recorded in the PR/issue that introduced it. The 150 s / 7 min targets are
-not yet met on the local hardware: 151 s of the 165 s is spent in 16 app launches of about 6 s
-each plus typing and navigation, which XCUITest cannot shorten.
+On GitHub (macos-15, Xcode 16.4, run 52546537375 on `main`):
+
+| | Before | After |
+| --- | --- | --- |
+| UI tests (wall time) | 272.6 s (10 tests, from the ticket) | **176.9 s** (11 tests; about 162 s without the new smoke test) |
+| "Build and test on iOS Simulator" step | 599 s | 524 s |
+| Whole `ios-tests` job (drift, device build, analyze, tests, coverage, release checks) | 786 s | **661 s** |
+
+**Targets: UI wall time <= 150 s and iOS job <= 7 min.** The UI suite is 27 s over on GitHub (and
+within 1 s locally without the smoke test) and the job is about 4 min over. Measured blockers:
+
+- About 16 app launches of roughly 6 s each, plus typing and navigation, make up most of the
+  remaining UI time; XCUITest cannot shorten that, and parallel testing did not help (below).
+- About 347 s of the 524 s simulator step is *not* UI tests: compiling the app and test bundles
+  with coverage on a 3-core runner, booting the simulator and the unit tests. Only caching
+  (DerivedData / SwiftPM) or a faster runner can reduce that, which is the CI pipeline ticket
+  (#12).
 
 ### Where the time went
 
