@@ -2,7 +2,7 @@ import BrushCore
 import SwiftUI
 
 struct HomeView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let onStart: () -> Void
     /// Called when the child accepts the "Weiterputzen?" offer (#8).
@@ -17,10 +17,10 @@ struct HomeView: View {
                 VStack(spacing: 18) {
                     titleRow
                     statsRow
-                    if model.activeStreak == 0, model.bestStreak > 0 {
+                    if model.rewards.activeStreak == 0, model.rewards.bestStreak > 0 {
                         streakResetHint
                     }
-                    if let record = model.restorableSession {
+                    if let record = model.sessionRecovery.restorableSession {
                         resumeCard(record)
                     }
                     mascotSection
@@ -70,7 +70,7 @@ struct HomeView: View {
             StatPill(
                 tint: Color.gold,
                 title: String(localized: "Coins"),
-                value: "\(model.coins)",
+                value: "\(model.rewards.coins)",
                 valueIdentifier: "coinTotal"
             ) {
                 RomanCoin(size: 42)
@@ -78,7 +78,7 @@ struct HomeView: View {
             StatPill(
                 tint: Color.terracotta,
                 title: String(localized: "Days in a row"),
-                value: "\(model.activeStreak)",
+                value: "\(model.rewards.activeStreak)",
                 valueIdentifier: "streakTotal"
             ) {
                 TintedIcon(systemName: "flame.fill", tint: Color.terracotta, size: 40)
@@ -151,7 +151,7 @@ struct HomeView: View {
     /// Encouraging copy after a missed day reset the streak; surfaces the
     /// best streak instead of just showing 0.
     private var streakResetHint: some View {
-        Text(Strings.streakResetMessage(bestStreak: model.bestStreak))
+        Text(Strings.streakResetMessage(bestStreak: model.rewards.bestStreak))
             .scaledFont(14, weight: .bold, design: .rounded)
             .foregroundStyle(Color.textAlert)
             .multilineTextAlignment(.center)
@@ -169,31 +169,32 @@ struct HomeView: View {
             ToothMascot(
                 mood: mascotMood,
                 size: 190,
-                outfit: model.outfit
+                outfit: model.wardrobe.outfit
             )
         }
     }
 
     private var mascotMood: MascotMood {
-        if model.morningDoneToday && model.eveningDoneToday {
+        if model.rewards.morningDoneToday && model.rewards.eveningDoneToday {
             return .proud
         }
-        return model.eveningDoneToday ? .proud : .happy
+        return model.rewards.eveningDoneToday ? .proud : .happy
     }
 
     /// Morning/evening aware greeting (#3).
     private var greeting: String {
-        if model.morningDoneToday && model.eveningDoneToday {
+        if model.rewards.morningDoneToday && model.rewards.eveningDoneToday {
             return String(localized: "Ave! Both rounds complete – great!")
         }
-        if model.eveningDoneToday {
+        if model.rewards.eveningDoneToday {
             return String(localized: "Ave! Evening round complete – great!")
         }
-        if model.morningDoneToday {
+        if model.rewards.morningDoneToday {
             return String(localized: "The barbarians will be back tonight!")
         }
-        if model.todaySessions > 0 {
-            return String(format: String(localized: "Ave! You have already brushed %d× today."), model.todaySessions)
+        if model.rewards.todaySessions > 0 {
+            return String(
+                format: String(localized: "Ave! You have already brushed %d× today."), model.rewards.todaySessions)
         }
         return Strings.homeBattleGreeting
     }
@@ -205,13 +206,13 @@ struct HomeView: View {
             slotPill(
                 title: String(localized: "Morning"),
                 icon: "sun.max.fill",
-                done: model.morningDoneToday,
+                done: model.rewards.morningDoneToday,
                 identifier: "morningSlot"
             )
             slotPill(
                 title: String(localized: "Evening"),
                 icon: "moon.stars.fill",
-                done: model.eveningDoneToday,
+                done: model.rewards.eveningDoneToday,
                 identifier: "eveningSlot"
             )
         }
@@ -244,9 +245,9 @@ struct HomeView: View {
 
     private var todayPill: some View {
         HStack(spacing: 8) {
-            Image(systemName: model.todaySessions > 0 ? "checkmark.seal.fill" : "sun.max.fill")
-                .foregroundStyle(model.todaySessions > 0 ? Color.laurel : Color.gold)
-            Text(Strings.todayStatus(model.todaySessions))
+            Image(systemName: model.rewards.todaySessions > 0 ? "checkmark.seal.fill" : "sun.max.fill")
+                .foregroundStyle(model.rewards.todaySessions > 0 ? Color.laurel : Color.gold)
+            Text(Strings.todayStatus(model.rewards.todaySessions))
                 .scaledFont(15, weight: .bold, design: .rounded)
                 .foregroundStyle(Color.ink.opacity(0.7))
                 .accessibilityIdentifier("todayStatus")
@@ -281,7 +282,7 @@ struct HomeView: View {
     }
 
     private var unlockedGearCount: Int {
-        GearCatalog.unlockedCount(by: model.progress.rewards)
+        GearCatalog.unlockedCount(by: model.rewards.state)
     }
 
     private var totalGearCount: Int {
@@ -311,7 +312,7 @@ struct HomeView: View {
     private var startButton: some View {
         Button {
             model.haptics.button()
-            model.prepareAudio()
+            model.audio.activateSession()
             onStart()
         } label: {
             HStack(spacing: 14) {

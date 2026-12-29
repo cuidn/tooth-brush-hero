@@ -5,7 +5,7 @@ import SwiftUI
 /// (headgear, cloak, extra). Selecting an unlocked item updates the preview
 /// and is persisted immediately.
 struct WardrobeView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         ZStack {
@@ -32,8 +32,8 @@ struct WardrobeView: View {
 
     private var previewCard: some View {
         VStack(spacing: 6) {
-            ToothMascot(mood: .proud, size: 140, outfit: model.outfit)
-            Text(model.outfit.summary)
+            ToothMascot(mood: .proud, size: 140, outfit: model.wardrobe.outfit)
+            Text(model.wardrobe.outfit.summary)
                 .scaledFont(13, weight: .bold, design: .rounded, maxScale: 1.5)
                 .foregroundStyle(Color.textSecondary)
                 .multilineTextAlignment(.center)
@@ -99,47 +99,47 @@ struct WardrobeView: View {
     // MARK: - Cards
 
     private func headCard(_ gear: Headgear) -> some View {
-        var preview = model.outfit
+        var preview = model.wardrobe.outfit
         preview.head = gear
         return gearCard(
             id: "wardrobeItem-head-\(gear.rawValue)",
             name: gear.displayName,
             requirement: gear.requirementText,
-            unlocked: gear.isUnlocked(by: model.progress.rewards),
-            selected: model.outfit.head == gear,
+            unlocked: gear.isUnlocked(by: model.rewards.state),
+            selected: model.wardrobe.outfit.head == gear,
             preview: preview
         ) {
-            _ = model.selectHeadgear(gear)
+            _ = model.wardrobe.selectHeadgear(gear)
         }
     }
 
     private func backCard(_ gear: Backgear) -> some View {
-        var preview = model.outfit
+        var preview = model.wardrobe.outfit
         preview.back = gear
         return gearCard(
             id: "wardrobeItem-back-\(gear.rawValue)",
             name: gear.displayName,
             requirement: gear.requirementText,
-            unlocked: gear.isUnlocked(by: model.progress.rewards),
-            selected: model.outfit.back == gear,
+            unlocked: gear.isUnlocked(by: model.rewards.state),
+            selected: model.wardrobe.outfit.back == gear,
             preview: preview
         ) {
-            _ = model.selectBackgear(gear)
+            _ = model.wardrobe.selectBackgear(gear)
         }
     }
 
     private func extraCard(_ gear: ExtraGear) -> some View {
-        var preview = model.outfit
+        var preview = model.wardrobe.outfit
         preview.extra = gear
         return gearCard(
             id: "wardrobeItem-extra-\(gear.rawValue)",
             name: gear.displayName,
             requirement: gear.requirementText,
-            unlocked: gear.isUnlocked(by: model.progress.rewards),
-            selected: model.outfit.extra == gear,
+            unlocked: gear.isUnlocked(by: model.rewards.state),
+            selected: model.wardrobe.outfit.extra == gear,
             preview: preview
         ) {
-            _ = model.selectExtragear(gear)
+            _ = model.wardrobe.selectExtragear(gear)
         }
     }
 

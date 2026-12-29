@@ -11,7 +11,7 @@ import UIKit
 /// split into small subviews so only the parts whose inputs changed are
 /// re-evaluated, and the ticking is stopped while paused/finished (#11).
 struct SessionView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.appReduceMotion) private var reduceMotion
@@ -128,7 +128,7 @@ struct SessionView: View {
                     gateText: String(
                         Strings.gateProgress(battle.activeGateNumber, total: battle.gateCount)
                     ),
-                    outfit: model.outfit,
+                    outfit: model.wardrobe.outfit,
                     isPaused: orchestrator.snapshot.state != .running,
                     progress: { orchestrator.progressNow() }
                 )
@@ -160,7 +160,7 @@ struct SessionView: View {
 
             if orchestrator.snapshot.state == .paused {
                 SessionPauseOverlayView(
-                    outfit: model.outfit,
+                    outfit: model.wardrobe.outfit,
                     elapsed: orchestrator.liveElapsed,
                     total: orchestrator.schedule.totalDuration,
                     reduceMotion: reduceMotion,

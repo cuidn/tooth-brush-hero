@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Parent settings, protected by `ParentGateView`.
 struct SettingsView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(AppModel.self) private var model
 
     @State private var unlocked = false
     @State private var showResetConfirm = false
@@ -23,7 +23,7 @@ struct SettingsView: View {
         }
         .navigationTitle("Parents")
         // Re-check in the background (a voice may have been installed meanwhile).
-        .task { await model.refreshVoiceAvailability() }
+        .task { await model.settings.refreshVoiceAvailability() }
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -52,7 +52,7 @@ struct SettingsView: View {
             AppBackground()
             ScrollView {
                 VStack(spacing: 16) {
-                    if let warning = model.storageWarning {
+                    if let warning = model.persistence.storageWarning {
                         storageWarningCard(warning)
                     }
                     durationCard
@@ -97,7 +97,7 @@ struct SettingsView: View {
                 String(localized: "Brushing time"),
                 selection: Binding(
                     get: { model.settings.mode },
-                    set: { model.setMode($0) }
+                    set: { model.settings.setMode($0) }
                 )
             ) {
                 ForEach(BrushMode.allCases, id: \.self) { mode in
@@ -120,9 +120,9 @@ struct SettingsView: View {
                 title: String(localized: "Voice guidance"),
                 detail: String(localized: "Tells you which area to brush."),
                 identifier: "voiceToggle",
-                isOn: Binding(get: { model.settings.voiceEnabled }, set: { model.setVoiceEnabled($0) })
+                isOn: Binding(get: { model.settings.voiceEnabled }, set: { model.settings.setVoiceEnabled($0) })
             )
-            if !model.isVoiceAvailable {
+            if !model.settings.isVoiceAvailable {
                 Text(Strings.voiceUnavailableHint)
                     .scaledFont(13, weight: .medium, design: .rounded)
                     .foregroundStyle(Color.textAlert)
@@ -138,7 +138,7 @@ struct SettingsView: View {
                 title: String(localized: "Transition sounds and fanfare"),
                 detail: String(localized: "Short sounds when changing areas and at the end."),
                 identifier: "soundToggle",
-                isOn: Binding(get: { model.settings.soundEnabled }, set: { model.setSoundEnabled($0) })
+                isOn: Binding(get: { model.settings.soundEnabled }, set: { model.settings.setSoundEnabled($0) })
             )
         }
     }
@@ -149,7 +149,7 @@ struct SettingsView: View {
                 title: String(localized: "Roman March"),
                 detail: String(localized: "Plays in the background while brushing and sets the pace."),
                 identifier: "musicToggle",
-                isOn: Binding(get: { model.settings.musicEnabled }, set: { model.setMusicEnabled($0) })
+                isOn: Binding(get: { model.settings.musicEnabled }, set: { model.settings.setMusicEnabled($0) })
             )
         }
     }
@@ -159,7 +159,7 @@ struct SettingsView: View {
             Toggle(
                 isOn: Binding(
                     get: { model.settings.rebrushReminder },
-                    set: { model.setRebrushReminder($0) }
+                    set: { model.settings.setRebrushReminder($0) }
                 )
             ) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -176,7 +176,7 @@ struct SettingsView: View {
             .accessibilityIdentifier("rebrushToggle")
 
             Button {
-                model.replayOnboarding()
+                model.settings.replayOnboarding()
             } label: {
                 Text("Show the intro again")
                     .scaledFont(15, weight: .bold, design: .rounded)
@@ -312,7 +312,7 @@ private struct SettingsToggle: View {
 
 #if DEBUG
     #Preview("Settings") {
-        NavigationStack { SettingsView().environmentObject(AppModel(store: SettingsPreviewStore())) }
+        NavigationStack { SettingsView().environment(AppModel(store: SettingsPreviewStore())) }
     }
 
     private final class SettingsPreviewStore: ProgressStore {

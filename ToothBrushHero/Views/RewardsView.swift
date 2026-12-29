@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Coin balance, streak stats, Roman trophy album and the last 14 brushing days.
 struct RewardsView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let badgeColumns = [
@@ -46,16 +46,16 @@ struct RewardsView: View {
         HStack(spacing: 16) {
             RomanCoin(size: 78)
             VStack(alignment: .leading, spacing: 0) {
-                Text("\(model.coins)")
+                Text("\(model.rewards.coins)")
                     .scaledFont(46, weight: .heavy, design: .rounded)
                     .foregroundStyle(Color.ink)
                     .accessibilityIdentifier("rewardsCoinTotal")
-                Text(Strings.coinLabel(model.coins))
+                Text(Strings.coinLabel(model.rewards.coins))
                     .scaledFont(16, weight: .bold, design: .rounded)
                     .foregroundStyle(Color.textSecondary)
             }
             Spacer(minLength: 0)
-            ToothMascot(mood: .proud, size: 84, outfit: model.outfit)
+            ToothMascot(mood: .proud, size: 84, outfit: model.wardrobe.outfit)
         }
         .padding(18)
         .frame(maxWidth: .infinity)
@@ -70,13 +70,13 @@ struct RewardsView: View {
                 icon: "flame.fill",
                 tint: Color.bronze,
                 title: String(localized: "Days in a row"),
-                value: model.activeStreak
+                value: model.rewards.activeStreak
             )
             RewardStatCard(
                 icon: "crown.fill",
                 tint: Color.gold,
                 title: String(localized: "Record"),
-                value: model.bestStreak
+                value: model.rewards.bestStreak
             )
         }
     }
@@ -128,7 +128,7 @@ struct RewardsView: View {
                     .scaledFont(22, weight: .heavy, design: .rounded)
                     .foregroundStyle(Color.ink)
                 Spacer()
-                Text("\(model.progress.rewards.unlockedBadges.count) / \(BadgeID.allCases.count)")
+                Text("\(model.rewards.state.unlockedBadges.count) / \(BadgeID.allCases.count)")
                     .scaledFont(14, weight: .bold, design: .rounded)
                     .foregroundStyle(Color.textSecondary)
                     .accessibilityIdentifier("badgeCount")
@@ -137,7 +137,7 @@ struct RewardsView: View {
                 ForEach(BadgeID.allCases, id: \.self) { badge in
                     BadgeCard(
                         badge: badge,
-                        unlocked: model.progress.rewards.unlockedBadges.contains(badge)
+                        unlocked: model.rewards.state.unlockedBadges.contains(badge)
                     )
                 }
             }
@@ -161,14 +161,14 @@ struct RewardsView: View {
                         morningDone: RewardEngine.isSlotDone(
                             .morning,
                             on: item.day,
-                            state: model.progress.rewards
+                            state: model.rewards.state
                         ),
                         eveningDone: RewardEngine.isSlotDone(
                             .evening,
                             on: item.day,
-                            state: model.progress.rewards
+                            state: model.rewards.state
                         ),
-                        isToday: model.calendar.isDateInToday(item.date),
+                        isToday: model.dateContext.calendar.isDateInToday(item.date),
                         weekday: Self.weekdayFormatter.string(from: item.date)
                     )
                 }
@@ -180,7 +180,7 @@ struct RewardsView: View {
     }
 
     private var last14: [(day: DayKey, date: Date)] {
-        RewardEngine.recentDays(endingAt: Date(), count: 14, calendar: model.calendar)
+        model.rewards.recentDays(count: 14)
     }
 }
 

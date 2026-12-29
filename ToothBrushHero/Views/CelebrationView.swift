@@ -4,7 +4,7 @@ import SwiftUI
 /// Full-screen celebration shown after a finished session: confetti, Milo,
 /// the earned coin, streak and any newly unlocked trophy.
 struct CelebrationView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(AppModel.self) private var model
     @Environment(\.appReduceMotion) private var reduceMotion
     let reward: CompletionReward
     /// Number of gates of the finished session (4 or 6) – the completed
@@ -35,7 +35,7 @@ struct CelebrationView: View {
             VStack(spacing: 12) {
                 Spacer(minLength: 6)
 
-                ToothMascot(mood: .celebrating, size: 190, outfit: model.outfit)
+                ToothMascot(mood: .celebrating, size: 190, outfit: model.wardrobe.outfit)
                     .scaleEffect(reduceMotion ? 1 : (appeared ? 1 : 0.5))
                     .rotationEffect(.degrees(reduceMotion ? 0 : (appeared ? 0 : -10)))
 

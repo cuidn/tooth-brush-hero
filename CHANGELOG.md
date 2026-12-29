@@ -19,6 +19,10 @@ All notable changes are documented here. The format follows
 - Version bumps are scripted and the version is checked for consistency (`scripts/bump_version.sh`,
   `scripts/check_build_config.py`).
 - Faster, more reliable UI tests (fast mode); stricter lint, warning and analysis gates in CI.
+- Split the monolithic `AppModel` into focused `@Observable` stores (`RewardsStore`,
+  `SettingsStore`, `WorkshopStore`, `WardrobeStore`, `SessionRecoveryStore`) with a
+  `ProgressRepository` persistence layer, `AppDateContext`, and a thin composition root; views now
+  update only for the observable state they read (#8).
 
 ### Fixed
 - Resetting progress also removes any saved recovery copies.

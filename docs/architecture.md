@@ -76,7 +76,7 @@ streaks are preserved; `lastFreezeWeek` defaults to nil. All new fields are deco
 - Corrupt payloads are not silently discarded: the raw data is copied to
   `<key>.corrupt.<epoch>` (latest only), the main key is left untouched and `load()` throws
   `ProgressStoreError.corruptPayload(backupKey:)`. Encoding failures throw `.encodingFailed`.
-  `AppModel` logs failures with `os.Logger` and exposes `@Published storageWarning`.
+  `ProgressRepository` logs failures with `os.Logger` and exposes the observable `storageWarning`.
 - `AppProgress` has `schemaVersion = 2`, tolerant decoding for all nested models, and an optional
   `activeSession` record (schedule, elapsed, savedAt) for session recovery.
 - `AppSettings`: mode, voice, sound, music; every key decodes with a default.
@@ -93,19 +93,39 @@ keeping illustration symbols proportional to their artwork.
 
 ## App layer
 
-### AppModel
+### Stores and the AppModel composition root (#8)
 
-`AppModel` is a `@MainActor ObservableObject` holding `AppProgress`, `ProgressStore`, calendar and
-injected `AppClock` / `SpeechAnnouncing` / `AudioPlaying` / `HapticFeedback`. It:
+`AppModel` is a thin `@MainActor @Observable` composition root (under 100 lines). It wires the
+injected services (`AppClock`, `SpeechAnnouncing`, `AudioPlaying`, `HapticFeedback`,
+`ProgressStore`, `LaunchOptions`) and exposes only cross-store operations plus
+`schedule`/`celebrationDelay`/`forcesReducedMotion`. The state and behaviour live in focused
+observable types:
 
-- loads/saves progress and keeps window of failures in `storageWarning`
-- derives coin/streak/today counts and morning/evening slot state from the injected clock/calendar
-- observes `NSCalendarDayChanged`, `NSSystemTimeZoneDidChange` and significant time changes; it
-  refreshes the calendar (unless pinned by tests) and bumps `@Published dayRevision` so date-derived
-  UI re-renders at midnight/timezone changes
-- owns settings, workshop, wardrobe and parent-gate mutations
-- offers `restorableSession` (valid for 2 hours), `setActiveSession` and `clearActiveSession`;
-  expired records are discarded and persisted at launch; completion/mode changes consume the record
+- `ProgressRepository` is the single persistence entry point. It owns the persisted slices
+  (`RewardState`, settings fields, onboarding flag, parent-gate guard, workshop, outfit, active
+  session), loads/saves `AppProgress`, keeps the observable `storageWarning`, applies the
+  Debug-only launch hooks and discards an expired session at launch. `persist()` composes the
+  current slices; every store mutator calls it once.
+- `AppDateContext` owns the injected calendar, `dayRevision`, and the `NSCalendarDayChanged` /
+  `NSSystemTimeZoneDidChange` / significant-time observers. Derived day values in `RewardsStore`
+  read `dayRevision`/`calendar` so midnight and time-zone changes still re-render their views.
+- `RewardsStore`: coins, active/best streak, today's sessions, morning/evening slots, unlocked
+  badge list, `completeSession(at:)` (awards once, consumes any active session and saves once) and
+  14-day history.
+- `SettingsStore`: each setting is a separate observable property (`mode`, `voiceEnabled`,
+  `soundEnabled`, `musicEnabled`, `rebrushReminder`), plus onboarding completion/replay, parent-gate
+  guard/lockout, voice availability lookup (off the main thread), and audio/speech side effects.
+  Changing the mode also clears a pending active session.
+- `WorkshopStore`: mosaic placements and `place`/`move`/`remove`/`clear` for unlocked badges.
+- `WardrobeStore`: Milo's selection and the sanitised `outfit`; selection validates unlocks.
+- `SessionRecoveryStore`: the active-session record and the 2-hour `restorableSession` window;
+  expired records are discarded and persisted at launch.
+
+Observation tracks the store properties a view actually reads. Moving a sticker only invalidates
+views reading the workshop state; toggling voice guidance does not invalidate a view that only
+reads the brushing mode; completing a session does not invalidate the workshop. Views use
+`@Environment(AppModel.self)` and read `model.rewards`, `model.settings`, `model.workshop`,
+`model.wardrobe` or `model.sessionRecovery` directly.
 
 ### Session orchestration
 
@@ -131,9 +151,9 @@ session side effects:
 
 - `RootView` hosts `HomeView` in a `NavigationStack` and presents `SessionView` via
   `fullScreenCover(item: SessionRequest)` (the item carries an optional restored record).
-- `OnboardingView` is an overlay on `RootView` shown while `AppProgress.onboardingCompleted` is
-  false (a single presentation, so it cannot collide with the session cover); `AppModel` exposes
-  `completeOnboarding()`/`replayOnboarding()` and `setRebrushReminder(_:)` (#6).
+- `OnboardingView` is an overlay on `RootView` shown while `SettingsStore.onboardingCompleted` is
+  false (a single presentation, so it cannot collide with the session cover); `SettingsStore`
+  exposes `completeOnboarding()`/`replayOnboarding()` and `setRebrushReminder(_:)` (#6).
 - `SessionView` is split into `SessionHeaderView`, `SessionRingSection` (with `LiveProgressRing`),
   `SurfaceGuideView`, `SessionZoneBarView` and `SessionPauseOverlayView`; `MouthMap` and `MosaicFrieze` are separate
   components. The ring+time+zone+gate is one Accessibility element (`timerRing`).
@@ -150,8 +170,9 @@ session side effects:
   tests (`AppClock`, speech, audio, haptics, store) and XCUITests for user flows.
 - Local pipeline (`scripts/ci_local.sh`): core tests/coverage, static/localization checks and an
   optional macOS stage over SSH/rsync. GitHub Actions mirrors the jobs with GitHub-hosted runners,
-  plus a static-check job; coverage floors are 90 % lines for BrushCore and 80 % for selected app
-  logic files.
+  plus a static-check job; coverage floors are 90 % lines for BrushCore and 90 % for selected app
+  logic files (AppModel, the observable stores/repository/date context, SessionOrchestrator,
+  AudioInterruptionPolicy, SpeechLanguage, LaunchOptions and MotionPolicy).
 
 ## Known limitations / deliberate choices
 

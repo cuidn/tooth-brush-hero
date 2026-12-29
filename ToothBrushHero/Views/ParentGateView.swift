@@ -11,7 +11,7 @@ import SwiftUI
 /// Typography follows Dynamic Type (#9); at accessibility sizes the answer
 /// field and the "Next" button stack vertically so nothing clips.
 struct ParentGateView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let onUnlock: () -> Void
 
@@ -106,7 +106,7 @@ struct ParentGateView: View {
             .scrollDismissesKeyboard(.never)
         }
         .onAppear {
-            lockRemaining = model.parentGateRemainingLockout()
+            lockRemaining = model.settings.parentGateRemainingLockout()
             if locked {
                 answerFocused = false
             }
@@ -120,7 +120,7 @@ struct ParentGateView: View {
             // but the keyboard never comes up). Wait a moment instead.
             try? await Task.sleep(nanoseconds: 450_000_000)
             guard !Task.isCancelled else { return }
-            if model.parentGateRemainingLockout() <= 0 {
+            if model.settings.parentGateRemainingLockout() <= 0 {
                 answerFocused = true
             }
         }
@@ -183,7 +183,7 @@ struct ParentGateView: View {
     /// Keeps the countdown in sync with the persisted guard and re-enables
     /// the field once the lockout has expired.
     private func syncLock() {
-        let remaining = model.parentGateRemainingLockout()
+        let remaining = model.settings.parentGateRemainingLockout()
         let wasLocked = lockRemaining > 0
         lockRemaining = remaining
         if remaining > 0 {
@@ -196,13 +196,13 @@ struct ParentGateView: View {
     }
 
     private func submit() {
-        guard model.parentGateRemainingLockout() <= 0 else {
-            lockRemaining = model.parentGateRemainingLockout()
+        guard model.settings.parentGateRemainingLockout() <= 0 else {
+            lockRemaining = model.settings.parentGateRemainingLockout()
             return
         }
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
         if let value = Int(trimmed), challenge.isCorrect(value) {
-            model.registerParentGateSuccess()
+            model.settings.registerParentGateSuccess()
             answerFocused = false
             input = ""
             showError = false
@@ -213,7 +213,7 @@ struct ParentGateView: View {
             // would reward guessing with a fresh try.
             showError = true
             input = ""
-            lockRemaining = model.registerParentGateFailure()
+            lockRemaining = model.settings.registerParentGateFailure()
             answerFocused = lockRemaining <= 0
         }
     }

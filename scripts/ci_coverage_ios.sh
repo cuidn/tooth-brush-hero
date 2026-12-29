@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Read the app coverage from build/TestResults.xcresult and enforce the
 # app-logic floor (#17). Views and AVFoundation/UIKit/time wrappers are
-# excluded on purpose: the floor measures the testable logic (AppModel,
-# SessionOrchestrator, the pure audio-interruption policy, SpeechLanguage,
-# LaunchOptions parsing and MotionPolicy).
+# excluded on purpose: the floor measures the testable logic (AppModel, the
+# observable stores and persistence/date context, SessionOrchestrator, the pure
+# audio-interruption policy, SpeechLanguage, LaunchOptions parsing and
+# MotionPolicy).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -21,6 +22,13 @@ result, floor = sys.argv[1], float(sys.argv[2])
 
 INCLUDE = [
     "ToothBrushHero/App/AppModel.swift",
+    "ToothBrushHero/App/ProgressRepository.swift",
+    "ToothBrushHero/App/AppDateContext.swift",
+    "ToothBrushHero/App/RewardsStore.swift",
+    "ToothBrushHero/App/SettingsStore.swift",
+    "ToothBrushHero/App/WorkshopStore.swift",
+    "ToothBrushHero/App/WardrobeStore.swift",
+    "ToothBrushHero/App/SessionRecoveryStore.swift",
     "ToothBrushHero/App/SessionOrchestrator.swift",
     "ToothBrushHero/Services/AudioInterruptionPolicy.swift",
     "ToothBrushHero/Services/SpeechLanguage.swift",

@@ -113,15 +113,17 @@ lockout, outfits, workshop, and time-zone/DST/midnight edge cases. Coverage floo
 bash scripts/ci_ios_test.sh
 ```
 
-This builds the app, runs 98 unit tests in `ToothBrushHeroTests` (AppModel, SessionOrchestrator,
+This builds the app, runs 134 unit tests in `ToothBrushHeroTests` (AppModel/stores, SessionOrchestrator,
 audio policy/coordinator, speech language, launch options, motion policy, contrast) and 15
 XCUITests (session flow, onboarding and surface guidance, rewards caps, wardrobe persistence, session recovery, parent-gate
 lockout, accessibility size, localization smoke, normal-animation smoke). The UI tests run in a
 fast mode (see [docs/testing.md](docs/testing.md)).
 
 App logic coverage is read from the xcresult by `scripts/ci_coverage_ios.sh` and must stay at
-**≥ 90 %** for `AppModel`, `SessionOrchestrator`, `AudioInterruptionPolicy`, `SpeechLanguage`,
-`LaunchOptions` and `MotionPolicy` (views and AVFoundation/UIKit/time wrappers are excluded).
+**≥ 90 %** for `AppModel`, `ProgressRepository`, `AppDateContext`, `RewardsStore`,
+`SettingsStore`, `WorkshopStore`, `WardrobeStore`, `SessionRecoveryStore`,
+`SessionOrchestrator`, `AudioInterruptionPolicy`, `SpeechLanguage`, `LaunchOptions` and
+`MotionPolicy` (views and AVFoundation/UIKit/time wrappers are excluded).
 
 ### Real-device build and signing checks (macOS)
 
@@ -144,7 +146,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs:
   compile, Markdown links, privacy manifest, DEBUG-only test hooks, and the localization catalog check.
 - `ios-tests` (one macOS job, because each macOS job waits separately for a scarce hosted runner):
   XcodeGen drift check (pinned version), signing-configuration check with a placeholder Team ID,
-  a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then the simulator build, 98 app
+  a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then the simulator build, 134 app
   unit tests, 15 UI tests, app logic coverage and the Release hook/privacy checks. It is skipped
   for documentation-only changes (`scripts/ci_ios_needed.sh`).
 - `ci-required`: aggregate result of the jobs above; a skipped `ios-tests` counts as success.
@@ -182,7 +184,7 @@ change copy. The language follows the iOS system/per-app language setting.
 tooth-brush-hero/
 ├── BrushCore/                  # pure Swift package (Linux testable): schedule, session, rewards, persistence, parent gate
 ├── ToothBrushHero/             # SwiftUI app target
-│   ├── App/                    # AppModel, SessionOrchestrator, AppClock, LaunchOptions, Strings
+│   ├── App/                    # AppModel/stores, ProgressRepository, AppDateContext, SessionOrchestrator, AppClock, LaunchOptions, Strings
 │   ├── Services/               # SpeechCoach, AudioCoordinator, PlaybackProtocols, Haptics
 │   ├── Views/                  # Home, Session, Celebration, Rewards, Settings, ParentGate, Workshop, Wardrobe
 │   │   └── Components/         # Milo, progress ring, mouth map, mosaic, confetti, etc.

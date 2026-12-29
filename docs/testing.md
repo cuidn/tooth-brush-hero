@@ -12,15 +12,16 @@ and the manual device checklist.
 | Layer | What it proves | Runs on |
 | --- | --- | --- |
 | `BrushCore` unit tests (155) | Schedule, rewards, persistence, parent gate. Floor: **90 %** lines | Linux CI container, any Mac |
-| App unit tests (98) | `AppModel`, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
+| App unit tests (134) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
 | UI tests (15) | End-to-end flows through the real app | iOS Simulator |
 | Manual device checklist | Haptics, audio, signing, real hardware ([checklist below](#manual-device-checklist-iphone-12-pro-max)) | iPhone |
 
 Push logic into pure, injectable types and test it in the unit layers. UI tests cover only what
 needs the real view hierarchy. App logic coverage (`scripts/ci_coverage_ios.sh`) must stay at
-**≥ 90 %** over `AppModel`, `SessionOrchestrator`, `AudioInterruptionPolicy`, `SpeechLanguage`,
-`LaunchOptions` and `MotionPolicy` (measured 97.7 %; views and AVFoundation/UIKit wrappers are
-excluded).
+**≥ 90 %** over `AppModel`, `ProgressRepository`, `AppDateContext`, `RewardsStore`,
+`SettingsStore`, `WorkshopStore`, `WardrobeStore`, `SessionRecoveryStore`,
+`SessionOrchestrator`, `AudioInterruptionPolicy`, `SpeechLanguage`, `LaunchOptions` and
+`MotionPolicy` (views and AVFoundation/UIKit wrappers are excluded).
 
 ## UI test fast mode (`ZP_UI_TEST_FAST=1`)
 
@@ -93,7 +94,7 @@ within 1 s locally without the smoke test) and the job is about 4 min over. Meas
 4. **A main-thread stall in the app.** The first `AVSpeechSynthesisVoice.speechVoices()` call
    measured **38 s** on a cold simulator (35 ms warm, with 8 s spikes). `SettingsView` read it on
    the main thread, which showed up as an intermittent 60 s "app event loop idle notification not
-   received" in `testParentGateOpensSettingsAndModePersists`. `AppModel.refreshVoiceAvailability()`
+   received" in `testParentGateOpensSettingsAndModePersists`. `SettingsStore.refreshVoiceAvailability()`
    now does the lookup off the main thread (started at launch and when Settings opens) and
    publishes the result.
 
@@ -187,16 +188,29 @@ Coverage groups:
 - Coverage floor: **90 % lines** (`bash scripts/ci_coverage_core.sh`); current run is recorded in
   CI job summary.
 
-### App unit tests (`ToothBrushHeroTests`, 98 tests)
+### App unit tests (`ToothBrushHeroTests`, 134 tests)
 
 Using fakes (`TestDoubles.swift`: clock, store, speech, audio, haptics, audio session/events,
 announcement and active-session recorders):
 
-- `AppModelTests` (39): dependency injection/settings, voice/audio forwarding, ducking, voice
-  availability, completion/persistence, save/load warnings, workshop/wardrobe mutations, reset,
-  clock-derived streak/today state, midnight/timezone notifications, parent-gate persistence and
-  lockout across relaunch, active-session lifecycle/expiry, and morning/evening slots, daily cap
-  and weekly truce via the model.
+- `AppModelTests` (40): composition/wiring, dependency injection/settings, voice/audio forwarding,
+  ducking, voice availability, completion/persistence, save/load warnings, workshop/wardrobe
+  mutations, reset, clock-derived streak/today state, midnight/timezone notifications,
+  parent-gate persistence and lockout across relaunch, active-session lifecycle/expiry, morning/
+  evening slots, daily cap and weekly truce through the model.
+- `ProgressRepositoryTests` (7): load/save warnings, reset, Debug launch hooks, stale/fresh active
+  session load behavior, and that `persist()` writes every `AppProgress` slice.
+- `AppDateContextTests` (3): pinned calendar, revision refresh, and calendar-day notifications.
+- `RewardsStoreTests` (6): completion/persist-once, capped sessions, day-derived values after a
+  date refresh, 14-day history and badge order.
+- `SettingsStoreTests` (7): initial service wiring and ducking, per-setting forwarding and no-op
+  saves, mode clears the pending session, onboarding, parent-gate escalation, async voice lookup
+  and reset-service synchronization.
+- `WorkshopStoreTests` (2), `WardrobeStoreTests` (4), `SessionRecoveryStoreTests` (3): locked-item
+  rejection, persistence counts, sanitised outfit, restore-window expiry and no-save clears.
+- `ObservationIsolationTests` (3): with `withObservationTracking`, workshop reads are unaffected by
+  reward/settings writes, reward reads are unaffected by workshop/voice writes, and a mode read is
+  unaffected by voice changes.
 - `SessionOrchestratorTests` (30): start/idempotence, monotonic timing, zone announcements and
   banners, pause/resume/background audio, stop/quit, finish once, coin delay, active-session
   persistence, restored sessions, publish-only-on-visible-change, VoiceOver announcements.
@@ -262,7 +276,7 @@ shortens the celebration delay to 0.25 s.
   zh-Hans values; InfoPlist display name localizations exist; Info.plist declares en/de/zh-Hans;
   literal source keys used in Swift/SwiftUI exist in the catalog.
 - GitHub Actions: `core-tests` (Swift container + coverage), `static-checks` (static/localization),
-  `ios-tests` (build, 98 unit tests, 15 UI tests, app coverage ≥ 90 % for the selected app logic
+  `ios-tests` (build, 134 unit tests, 15 UI tests, app coverage ≥ 90 % for the selected app logic
   files, Release hooks/privacy checks).
 - Local pipeline: `bash scripts/ci_local.sh` (core + static), optional `--core-remote HOST`
   (pinned Swift container) and `--mac-host HOST` for the iOS stages; report in
