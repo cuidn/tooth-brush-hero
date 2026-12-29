@@ -1,0 +1,7 @@
+// Shared build settings committed to the repository.
+//
+// Local, machine-specific settings (for example DEVELOPMENT_TEAM / your Apple
+// Team ID) belong in Config/Local.xcconfig, which is gitignored. The optional
+// include below keeps local builds working without leaking the Team ID into
+// the repository or the generated Xcode project.
+#include? "Local.xcconfig"

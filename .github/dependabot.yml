@@ -1,0 +1,12 @@
+version: 2
+
+updates:
+  # Keep the SHA-pinned actions in .github/workflows up to date (#24).
+  # Note: Dependabot does not support container images referenced via
+  # `jobs.<id>.container` in workflows, so the swift container digest in
+  # ci.yml is refreshed manually.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

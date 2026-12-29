@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: neither job writes to the repository (#24).
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    name: BrushCore tests (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Pinned to the digest of swift:6.2-noble. Dependabot cannot update
+    # `container:` images in workflows, so refresh this digest manually when
+    # upgrading the Swift toolchain (see README -> CI).
+    container: swift:6.2-noble@sha256:0c3cb5ee1d26d362bed002529027e9eda5389bd67319a2bb0734ede78be6e122
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Swift version
+        run: swift --version
+      - name: Run BrushCore unit tests with coverage
+        run: bash scripts/ci_coverage_core.sh
+
+  static-checks:
+    name: Static + localization checks (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Static and localization checks
+        run: bash scripts/ci_static_checks.sh
+
+  ios-tests:
+    name: iOS build + UI tests (macOS)
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Show simulator runtimes
+        run: xcrun simctl list runtimes
+      - name: Build and test on iOS Simulator
+        run: bash scripts/ci_ios_test.sh
+      - name: Check app logic coverage
+        run: bash scripts/ci_coverage_ios.sh
+      - name: Release hooks + privacy manifest checks
+        run: bash scripts/ci_release_checks.sh
+      - name: Upload xcodebuild log and test results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ios-test-results
+          path: |
+            build/xcodebuild.log
+            build/TestResults.xcresult
+          if-no-files-found: ignore
+          retention-days: 7

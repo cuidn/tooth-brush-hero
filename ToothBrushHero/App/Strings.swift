@@ -1,0 +1,331 @@
+import Foundation
+import SwiftUI
+import BrushCore
+
+/// Central place for user-visible copy and display data for the core enums.
+///
+/// English is the source language and every key is looked up through the
+/// String Catalog (`Localizable.xcstrings`), which ships German and
+/// Simplified Chinese translations. Keep keys stable and add translations in
+/// all three languages when adding copy (validated by
+/// `scripts/check_localization.py`).
+enum Strings {
+    // MARK: - App & navigation
+
+    static var appName: String { String(localized: "Tooth Brush Hero") }
+    static var startButton: String { String(localized: "Start brushing") }
+    static var continueButton: String { String(localized: "Continue") }
+
+    // MARK: - Celebration & story
+
+    static var celebrationTitle: String { String(localized: "Great job!") }
+    static var celebrationSubtitle: String { String(localized: "Triumph! Rome is saved!") }
+    static var battleTitle: String { String(localized: "Battle for Rome") }
+    static var defendFirstGate: String { String(localized: "Defend gate 1!") }
+    static var homeBattleGreeting: String {
+        String(localized: "Ave! The barbarians are at the gates of Rome!")
+    }
+
+    static func battleSubtitle(for schedule: BrushSchedule) -> String {
+        String(format: String(localized: "Brushing time · %d gates"), schedule.count)
+    }
+
+    static func gateProgress(_ active: Int, total: Int) -> String {
+        String(format: String(localized: "Gate %d of %d"), active, total)
+    }
+
+    static func gateConquered(_ gate: Int) -> String {
+        String(format: String(localized: "Gate %d liberated!"), gate)
+    }
+
+    static func modeSubtitle(for schedule: BrushSchedule) -> String {
+        schedule.count >= 6 ? modeSubtitle(for: .threeMinutes) : modeSubtitle(for: .twoMinutes)
+    }
+
+    static func modeSubtitle(for mode: BrushMode) -> String {
+        mode == .threeMinutes
+            ? String(localized: "3 minutes · 6 areas")
+            : String(localized: "2 minutes · 4 areas")
+    }
+
+    static func todayStatus(_ count: Int) -> String {
+        count == 0
+            ? String(localized: "Not brushed yet today")
+            : String(format: String(localized: "Already brushed %d× today"), count)
+    }
+
+    static func streakDays(_ count: Int) -> String {
+        count == 1
+            ? String(localized: "1 day in a row")
+            : String(format: String(localized: "%d days in a row"), count)
+    }
+
+    static func coinLabel(_ count: Int) -> String {
+        count == 1
+            ? String(localized: "1 coin")
+            : String(format: String(localized: "%d coins"), count)
+    }
+
+    // MARK: - v1.9 reward rules (#2, #3, #6)
+
+    static var rewardCappedTitle: String {
+        String(localized: "You are already a hero for today!")
+    }
+
+    static var rewardCappedDetail: String {
+        String(localized: "Two rounds a day are enough. You will get more coins tomorrow.")
+    }
+
+    static var streakFreezeMessage: String {
+        String(localized: "Truce! Your streak stays alive.")
+    }
+
+    static func streakResetMessage(bestStreak: Int) -> String {
+        String(format: String(localized: "New campaign! Your record: %@"), streakDays(bestStreak))
+    }
+
+    // MARK: - VoiceOver announcements for the session orchestrator
+
+    static func voiceOverStart(zone: String, gateCount: Int) -> String {
+        String(format: String(localized: "Here we go: %@, gate 1 of %d."), zone, gateCount)
+    }
+
+    static func voiceOverZone(zone: String, gate: Int, total: Int) -> String {
+        String(format: String(localized: "Now: %@. Gate %d of %d."), zone, gate, total)
+    }
+
+    static var voiceOverPause: String {
+        String(localized: "Pause. Your toothbrush is waiting for you.")
+    }
+
+    static func voiceOverResume(zone: String) -> String {
+        String(format: String(localized: "Continuing with %@."), zone)
+    }
+
+    static var voiceOverFinish: String {
+        "\(celebrationTitle) \(celebrationSubtitle)"
+    }
+
+    // MARK: - Persistence warnings
+
+    static var loadWarning: String {
+        String(localized: "The saved progress could not be read. A backup was created; the app starts with fresh progress.")
+    }
+
+    static var saveWarning: String {
+        String(localized: "Progress could not be saved.")
+    }
+
+    // MARK: - Spoken announcements (TTS)
+
+    static func speechStart(zone: String) -> String {
+        String(format: String(localized: "Ave! The barbarians are attacking! Brush first %@!"), zone)
+    }
+
+    static func speechZone(zone: String, gateNumber: Int, conqueredGate: Int?, isLast: Bool) -> String {
+        if isLast {
+            if let conqueredGate {
+                return String(
+                    format: String(localized: "Gate %d liberated! Final round: %@!"),
+                    conqueredGate,
+                    zone
+                )
+            }
+            return String(format: String(localized: "Final round: %@!"), zone)
+        }
+        if let conqueredGate {
+            return String(
+                format: String(localized: "Gate %d liberated! Now gate %d: %@!"),
+                conqueredGate,
+                gateNumber,
+                zone
+            )
+        }
+        return String(format: String(localized: "Now gate %d: %@!"), gateNumber, zone)
+    }
+
+    static func speechResume(zone: String) -> String {
+        String(format: String(localized: "Continue with %@!"), zone)
+    }
+
+    static var speechFinish: String {
+        String(localized: "Triumph! Every gate is liberated! Great job!")
+    }
+
+    static var voiceUnavailableHint: String {
+        String(localized: "No voice was found for the currently selected language. Download one in iOS Settings → Accessibility → Spoken Content → Voices so Milo can speak.")
+    }
+}
+
+// MARK: - Zone display data
+
+extension ZoneID {
+    /// Localized standalone name, e.g. "Top left".
+    var displayName: String {
+        switch self {
+        case .obenLinks: String(localized: "Top left")
+        case .obenRechts: String(localized: "Top right")
+        case .untenLinks: String(localized: "Bottom left")
+        case .untenRechts: String(localized: "Bottom right")
+        case .vorneOben: String(localized: "Front top")
+        case .vorneUnten: String(localized: "Front bottom")
+        }
+    }
+
+    /// Lower-case form used inside a sentence ("Brush first top left!").
+    var spokenName: String {
+        displayName.lowercased()
+    }
+
+    /// Two-line label for the compact mouth map.
+    var mapLabel: String {
+        switch self {
+        case .obenLinks: String(localized: "Top\nleft")
+        case .obenRechts: String(localized: "Top\nright")
+        case .untenLinks: String(localized: "Bottom\nleft")
+        case .untenRechts: String(localized: "Bottom\nright")
+        case .vorneOben: String(localized: "Front\ntop")
+        case .vorneUnten: String(localized: "Front\nbottom")
+        }
+    }
+}
+
+// MARK: - Badge display data
+
+extension BadgeID {
+    var title: String {
+        switch self {
+        case .ersteBuerste: String(localized: "Legionary")
+        case .fleissigerPutzer: String(localized: "Centurion")
+        case .doppelPutzer: String(localized: "Gladiator")
+        case .dreiTage: String(localized: "3-Day Hero")
+        case .siebenTage: String(localized: "Triumphator")
+        case .vierzehnTage: String(localized: "Emperor")
+        case .zehnPutzer: String(localized: "Tribune")
+        case .dreissigPutzer: String(localized: "Consul")
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .ersteBuerste: String(localized: "1× brushed")
+        case .fleissigerPutzer: String(localized: "5× brushed")
+        case .doppelPutzer: String(localized: "Brushed twice in one day")
+        case .dreiTage: String(localized: "3 days in a row")
+        case .siebenTage: String(localized: "7 days in a row")
+        case .vierzehnTage: String(localized: "14 days in a row")
+        case .zehnPutzer: String(localized: "10× brushed")
+        case .dreissigPutzer: String(localized: "30× brushed")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .ersteBuerste: "shield.fill"
+        case .fleissigerPutzer: "medal.fill"
+        case .doppelPutzer: "2.circle.fill"
+        case .dreiTage: "flame.fill"
+        case .siebenTage: "star.fill"
+        case .vierzehnTage: "crown.fill"
+        case .zehnPutzer: "building.columns.fill"
+        case .dreissigPutzer: "trophy.fill"
+        }
+    }
+
+    var colors: [Color] {
+        switch self {
+        case .ersteBuerste: [Color.terracotta, Color.terracottaDeep]
+        case .fleissigerPutzer: [Color.gold, Color.bronze]
+        case .doppelPutzer: [Color.terracottaLight, Color.imperialPurple]
+        case .dreiTage: [Color.terracotta, Color.gold]
+        case .siebenTage: [Color.gold, Color.terracottaDeep]
+        case .vierzehnTage: [Color.imperialPurple, Color.gold]
+        case .zehnPutzer: [Color.laurel, Color.bronze]
+        case .dreissigPutzer: [Color.gold, Color.imperialPurple]
+        }
+    }
+}
+
+// MARK: - Settings copy
+
+extension BrushMode {
+    var title: String {
+        self == .twoMinutes
+            ? String(localized: "2 minutes")
+            : String(localized: "3 minutes")
+    }
+
+    var explanation: String {
+        switch self {
+        case .threeMinutes:
+            String(localized: "3 minutes: 6 areas × 30 seconds – top, bottom and front.")
+        case .twoMinutes:
+            String(localized: "2 minutes: 4 quadrants × 30 seconds – top and bottom, left and right.")
+        }
+    }
+}
+
+// MARK: - Milo wardrobe display data
+
+extension Headgear {
+    var displayName: String {
+        switch self {
+        case .none: String(localized: "No headgear")
+        case .helmet: String(localized: "Legionary helmet")
+        case .laurel: String(localized: "Laurel wreath")
+        case .centurionHelmet: String(localized: "Centurion helmet")
+        }
+    }
+
+    /// Unlock hint shown on locked cards; `nil` for items available from the start.
+    var requirementText: String? {
+        switch self {
+        case .none, .helmet: nil
+        case .laurel: Strings.streakDays(3)
+        case .centurionHelmet: Strings.streakDays(7)
+        }
+    }
+}
+
+extension Backgear {
+    var displayName: String {
+        switch self {
+        case .none: String(localized: "No cape")
+        case .sagum: String(localized: "Red sagum")
+        case .purpleCloak: String(localized: "Purple cloak")
+        }
+    }
+
+    var requirementText: String? {
+        switch self {
+        case .none: nil
+        case .sagum: String(localized: "5× brushed")
+        case .purpleCloak: Strings.streakDays(14)
+        }
+    }
+}
+
+extension ExtraGear {
+    var displayName: String {
+        switch self {
+        case .none: String(localized: "Nothing carried")
+        case .shield: String(localized: "Legionary shield")
+        case .eagleStandard: String(localized: "Eagle standard")
+        }
+    }
+
+    var requirementText: String? {
+        switch self {
+        case .none: nil
+        case .shield: String(localized: "10× brushed")
+        case .eagleStandard: String(localized: "30× brushed")
+        }
+    }
+}
+
+extension MiloOutfit {
+    /// Short "what Milo is wearing" line for the wardrobe preview and tests.
+    var summary: String {
+        "\(head.displayName) · \(back.displayName) · \(extra.displayName)"
+    }
+}

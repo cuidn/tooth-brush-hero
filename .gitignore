@@ -1,0 +1,26 @@
+# macOS / Xcode
+# Local signing/team config (never commit)
+Config/Local.xcconfig
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Linux Swift toolchain artifacts (dev machine)
+*.swiftmodule
+*.o
+
+# Editors
+.idea/
+.vscode/
+*.swp
