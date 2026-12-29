@@ -22,6 +22,8 @@ settings:
     ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     STRING_CATALOG_GENERATE_SYMBOLS: NO
+    # Zero-warning policy for app and test targets (#18).
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
 # Shared xcconfig is committed; it optionally includes the gitignored
 # Config/Local.xcconfig for local signing (DEVELOPMENT_TEAM).
 configFiles:

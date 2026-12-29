@@ -135,7 +135,7 @@ final class AppModelTests: XCTestCase {
     func testCompleteSessionUsesExplicitDate() {
         let (model, _, _, _, _, store) = makeModel()
         let otherDay = TestCalendar.date(2025, 5, 10, 9, 0)
-        model.completeSession(at: otherDay)
+        _ = model.completeSession(at: otherDay)
         let expected = DayKey(date: otherDay, calendar: TestCalendar.berlin())
         XCTAssertEqual(store.stored.rewards.lastCompletedDay, expected)
     }
@@ -270,7 +270,7 @@ final class AppModelTests: XCTestCase {
     @MainActor
     func testDerivedDayStateUsesInjectedClock() {
         let (model, clock, _, _, _, _) = makeModel()
-        model.completeSession()
+        _ = model.completeSession()
         XCTAssertEqual(model.todaySessions, 1)
         XCTAssertEqual(model.activeStreak, 1)
 
@@ -285,7 +285,7 @@ final class AppModelTests: XCTestCase {
     func testMidnightRefreshInvalidatesDerivedDayState() {
         let clock = FakeClock(now: TestCalendar.date(2025, 5, 12, 23, 59), uptime: 100)
         let (model, _, _, _, _, _) = makeModel(clock: clock)
-        model.completeSession()
+        _ = model.completeSession()
         let before = model.dayRevision
 
         clock.advanceWallClock(120) // 2025-05-13 00:01
@@ -483,7 +483,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertFalse(model.morningDoneToday)
         XCTAssertFalse(model.eveningDoneToday)
 
-        model.completeSession() // 08:00 -> morning
+        _ = model.completeSession() // 08:00 -> morning
         XCTAssertTrue(model.morningDoneToday)
         XCTAssertFalse(model.eveningDoneToday)
         XCTAssertEqual(model.todaySessions, 1)
@@ -536,9 +536,9 @@ final class AppModelTests: XCTestCase {
         let clock = FakeClock(now: TestCalendar.date(2025, 5, 5, 8, 0), uptime: 100)
         let (model, _, _, _, _, _) = makeModel(clock: clock)
 
-        model.completeSession() // Mon May 5
+        _ = model.completeSession() // Mon May 5
         clock.advanceWallClock(24 * 60 * 60)
-        model.completeSession() // Tue May 6
+        _ = model.completeSession() // Tue May 6
         clock.advanceWallClock(2 * 24 * 60 * 60) // Thu May 8, May 7 missed
         let forgiven = model.completeSession()
         XCTAssertTrue(forgiven.isStreakForgiven)
