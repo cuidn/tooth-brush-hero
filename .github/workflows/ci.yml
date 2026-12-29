@@ -29,6 +29,8 @@ jobs:
           persist-credentials: false
       - name: Swift version
         run: swift --version
+      - name: swift-format lint (strict)
+        run: bash scripts/lint.sh
       - name: Run BrushCore unit tests with coverage
         run: bash scripts/ci_coverage_core.sh
 
@@ -40,7 +42,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - name: Static and localization checks
+      - name: Static, ShellCheck and localization checks
+        env:
+          ZP_REQUIRE_TOOLS: "1"
         run: bash scripts/ci_static_checks.sh
 
   device-build:
@@ -51,8 +55,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - name: Verify XcodeGen project is in sync with project.yml
+        run: bash scripts/ci_xcodegen_drift.sh
       - name: Verify device signing config and build for iOS device SDK
         run: bash scripts/ci_device_checks.sh
+      - name: Static analysis (xcodebuild analyze)
+        run: bash scripts/ci_analyze.sh
       - name: Upload device build logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -61,6 +69,8 @@ jobs:
           path: |
             build/device-settings.log
             build/device-build.log
+            build/analyze.log
+            build/analyze-findings.log
           if-no-files-found: ignore
           retention-days: 7
 

@@ -32,7 +32,9 @@ if [ ! -f "$APP/PrivacyInfo.xcprivacy" ]; then
 fi
 echo "OK: PrivacyInfo.xcprivacy is bundled"
 
-if strings "$APP/ToothBrushHero" | grep -q "ZP_UI_TEST_"; then
+# Read from a process substitution, not a pipe: with pipefail, `grep -q` exiting
+# early can SIGPIPE `strings` and turn a real match into a false "clean".
+if grep -q "ZP_UI_TEST_" < <(strings "$APP/ToothBrushHero"); then
   echo "FAIL: Release binary still contains ZP_UI_TEST_ hook strings" >&2
   exit 1
 fi

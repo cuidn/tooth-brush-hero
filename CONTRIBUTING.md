@@ -35,9 +35,13 @@ is optional and only needed when project.yml changes.
 ## Checks before opening a PR
 
 ```bash
+bash scripts/format.sh              # then bash scripts/lint.sh must be clean
 swift test --package-path BrushCore
 bash scripts/ci_local.sh            # core tests/coverage + static + localization checks
 ```
+
+Compiler warnings fail the build (`SWIFT_TREAT_WARNINGS_AS_ERRORS`), and `scripts/*.sh` must pass
+ShellCheck. See [docs/development.md](docs/development.md#formatting-lint-and-static-analysis).
 
 On a Mac, also run the iOS stages (or let GitHub Actions run them on the PR):
 
@@ -47,6 +51,8 @@ bash scripts/ci_ios_test.sh
 bash scripts/ci_coverage_ios.sh
 bash scripts/ci_release_checks.sh
 bash scripts/ci_device_checks.sh   # placeholder Team ID resolution + generic/platform=iOS build
+bash scripts/ci_analyze.sh         # xcodebuild analyze
+bash scripts/ci_xcodegen_drift.sh  # project.yml vs ToothBrushHero.xcodeproj (XcodeGen 2.49.1)
 ```
 
 All checks must pass:

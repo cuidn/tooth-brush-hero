@@ -8,7 +8,8 @@ cd "$(dirname "$0")/.."
 
 FLOOR="${CORE_COVERAGE_FLOOR:-90}"
 
-export PATH="$(dirname "$(command -v swift)"):$PATH"
+SWIFT_BIN_DIR="$(dirname "$(command -v swift)")"
+export PATH="$SWIFT_BIN_DIR:$PATH"
 if command -v llvm-cov >/dev/null 2>&1; then
   LLVM_COV="llvm-cov"
 else
