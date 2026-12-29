@@ -74,30 +74,39 @@ final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing
 
     // MARK: - Session announcements
 
-    func announceStart(firstZone: ZoneID) {
-        speak(Strings.speechStart(zone: firstZone.spokenName))
+    func announceStart(firstZone: ZoneID, surface: BrushSurface) {
+        speak("\(Strings.speechStart(zone: firstZone.spokenName)) \(surface.spokenCue)")
     }
 
-    /// Announces the newly reached gate.
+    /// Announces the newly reached gate and its first surface.
     ///
     /// - Parameters:
     ///   - zone: the area of the new gate.
     ///   - gateNumber: one-based number of the new gate.
     ///   - conqueredGate: number of the gate that was just liberated, if any.
     ///   - isLast: whether `zone` is the last gate of the session.
-    func announceZone(_ zone: ZoneID, gateNumber: Int, conqueredGate: Int?, isLast: Bool) {
-        speak(
-            Strings.speechZone(
-                zone: zone.spokenName,
-                gateNumber: gateNumber,
-                conqueredGate: conqueredGate,
-                isLast: isLast
-            )
+    func announceZone(
+        _ zone: ZoneID,
+        surface: BrushSurface,
+        gateNumber: Int,
+        conqueredGate: Int?,
+        isLast: Bool
+    ) {
+        let sentence = Strings.speechZone(
+            zone: zone.spokenName,
+            gateNumber: gateNumber,
+            conqueredGate: conqueredGate,
+            isLast: isLast
         )
+        speak("\(sentence) \(surface.spokenCue)")
     }
 
-    func announceResume(_ zone: ZoneID) {
-        speak(Strings.speechResume(zone: zone.spokenName))
+    func announceResume(_ zone: ZoneID, surface: BrushSurface) {
+        speak("\(Strings.speechResume(zone: zone.spokenName)) \(surface.spokenCue)")
+    }
+
+    func announceSurface(_ surface: BrushSurface) {
+        speak(surface.spokenCue)
     }
 
     func announceFinish() {

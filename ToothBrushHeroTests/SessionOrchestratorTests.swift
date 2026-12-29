@@ -77,6 +77,77 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.speech.calls.count, 1)
     }
 
+    // MARK: - Surfaces (#6)
+
+    func testStartAnnouncesTheOutsideFirst() {
+        let h = makeHarness()
+        h.orchestrator.start()
+        XCTAssertEqual(h.speech.announcedSurfaces, [.outer])
+        XCTAssertEqual(h.orchestrator.snapshot.surface, .outer)
+    }
+
+    func testSurfaceChangesInsideAnAreaAreSpokenFeltAndAnnounced() {
+        let h = makeHarness(totalSecondsPerZone: 9)  // 3 s per surface
+        h.orchestrator.start()
+        let buttonTapsAtStart = h.haptics.buttonCount
+
+        h.clock.advanceUptime(3.0)
+        h.orchestrator.tick()
+        XCTAssertEqual(h.orchestrator.snapshot.surface, .inner)
+        XCTAssertEqual(h.speech.calls.last, "surface:inner")
+        XCTAssertEqual(h.haptics.buttonCount, buttonTapsAtStart + 1)
+        XCTAssertEqual(h.announcements.messages.last, BrushSurface.inner.spokenCue)
+        XCTAssertEqual(h.haptics.zoneChangeCount, 0, "a surface change is not a zone change")
+
+        h.clock.advanceUptime(3.0)
+        h.orchestrator.tick()
+        XCTAssertEqual(h.orchestrator.snapshot.surface, .chewing)
+        XCTAssertEqual(h.speech.calls.last, "surface:chewing")
+
+        // Ticking again inside the same surface does not repeat the cue.
+        let callCount = h.speech.calls.count
+        h.clock.advanceUptime(1.0)
+        h.orchestrator.tick()
+        XCTAssertEqual(h.speech.calls.count, callCount)
+    }
+
+    func testNewAreaAnnouncesItsOwnFirstSurfaceAndNoSeparateSurfaceCue() {
+        let h = makeHarness(totalSecondsPerZone: 9)
+        h.orchestrator.start()
+        h.clock.advanceUptime(9.0)
+        h.orchestrator.tick()
+
+        XCTAssertEqual(h.orchestrator.snapshot.zoneIndex, 1)
+        XCTAssertEqual(h.orchestrator.snapshot.surface, .outer)
+        XCTAssertEqual(h.speech.announcedSurfaces.last, .outer)
+        XCTAssertEqual(h.speech.calls.last?.hasPrefix("zone:"), true)
+        XCTAssertEqual(h.haptics.zoneChangeCount, 1)
+    }
+
+    func testPausedSessionDoesNotAnnounceSurfaces() {
+        let h = makeHarness(totalSecondsPerZone: 9)
+        h.orchestrator.start()
+        h.clock.advanceUptime(2.0)
+        h.orchestrator.tick()
+        h.orchestrator.pause()
+        let callCount = h.speech.calls.count
+
+        h.clock.advanceUptime(30)
+        h.orchestrator.tick()
+        XCTAssertEqual(h.speech.calls.count, callCount)
+        XCTAssertEqual(h.orchestrator.snapshot.surface, .outer)
+    }
+
+    func testResumeMentionsTheCurrentSurface() {
+        let h = makeHarness(totalSecondsPerZone: 9)
+        h.orchestrator.start()
+        h.clock.advanceUptime(4.0)
+        h.orchestrator.tick()
+        h.orchestrator.pause()
+        h.orchestrator.resume()
+        XCTAssertEqual(h.speech.announcedSurfaces.last, .inner)
+    }
+
     // MARK: - Timing (#14)
 
     func testTickAdvancesElapsedUsingMonotonicUptime() {

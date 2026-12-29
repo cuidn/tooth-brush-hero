@@ -888,15 +888,35 @@
     "%d-Day Hero": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%d-Tage-Held" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%d日小英雄" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d-Tage-Held"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d日小英雄"
+          }
+        }
       }
     },
     "%d× brushed": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%d× Zähne geputzt" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "刷牙 %d 次" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d× Zähne geputzt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷牙 %d 次"
+          }
+        }
       }
     },
     "3-Day Hero": {
@@ -3122,6 +3142,159 @@
           "stringUnit": {
             "state": "translated",
             "value": "更多刷牙天数和奖章可以给米洛解锁新物品。"
+          }
+        }
+      }
+    },
+    "Outside": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Außenflächen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外侧"
+          }
+        }
+      }
+    },
+    "Inside": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innenflächen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内侧"
+          }
+        }
+      }
+    },
+    "Chewing surfaces": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kauflächen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "咀嚼面"
+          }
+        }
+      }
+    },
+    "Small circles, gentle pressure.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleine Kreise, sanft andrücken."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻轻画小圈，力度柔和。"
+          }
+        }
+      }
+    },
+    "Little circles on the inside too – don't skip it!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch innen kleine Kreise – nicht vergessen!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内侧也要画小圈，别漏掉！"
+          }
+        }
+      }
+    },
+    "Scrub gently back and forth.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sanft hin und her schrubben."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻轻来回刷。"
+          }
+        }
+      }
+    },
+    "Outside first!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuerst außen!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先刷外侧！"
+          }
+        }
+      }
+    },
+    "Now the inside!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt innen!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在刷内侧！"
+          }
+        }
+      }
+    },
+    "Now the chewing surfaces!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt die Kauflächen!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在刷咀嚼面！"
           }
         }
       }

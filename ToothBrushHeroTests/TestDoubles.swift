@@ -84,16 +84,26 @@ final class FakeSpeech: SpeechAnnouncing {
         calls.append("stop")
     }
 
-    func announceStart(firstZone: ZoneID) {
+    /// Surfaces announced together with start/zone/resume announcements, in order.
+    private(set) var announcedSurfaces: [BrushSurface] = []
+
+    func announceStart(firstZone: ZoneID, surface: BrushSurface) {
         calls.append("start:\(firstZone.rawValue)")
+        announcedSurfaces.append(surface)
     }
 
-    func announceZone(_ zone: ZoneID, gateNumber: Int, conqueredGate: Int?, isLast: Bool) {
+    func announceZone(_ zone: ZoneID, surface: BrushSurface, gateNumber: Int, conqueredGate: Int?, isLast: Bool) {
         calls.append("zone:\(zone.rawValue):\(gateNumber):\(conqueredGate.map(String.init) ?? "-"):\(isLast)")
+        announcedSurfaces.append(surface)
     }
 
-    func announceResume(_ zone: ZoneID) {
+    func announceResume(_ zone: ZoneID, surface: BrushSurface) {
         calls.append("resume:\(zone.rawValue)")
+        announcedSurfaces.append(surface)
+    }
+
+    func announceSurface(_ surface: BrushSurface) {
+        calls.append("surface:\(surface.rawValue)")
     }
 
     func announceFinish() {

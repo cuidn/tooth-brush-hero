@@ -128,7 +128,7 @@ final class SessionOrchestrator: ObservableObject {
         }
         audio.activateSession()
         audio.startMarch()
-        speech.announceStart(firstZone: snapshot.zone.id)
+        speech.announceStart(firstZone: snapshot.zone.id, surface: snapshot.surface)
         showBanner(BannerMessage(text: Strings.defendFirstGate, icon: "shield.fill"))
         haptics.button()
         announce(Strings.voiceOverStart(zone: snapshot.zone.id.displayName, gateCount: schedule.count))
@@ -210,6 +210,11 @@ final class SessionOrchestrator: ObservableObject {
         } else if zoneChanged, next.state == .running {
             snapshot = next
             handleZoneChange(next.zoneIndex)
+        } else if next.surfaceIndex != previous.surfaceIndex {
+            snapshot = next
+            if next.state == .running {
+                handleSurfaceChange(next.surface)
+            }
         } else if displayedSecond(next) != displayedSecond(previous) {
             snapshot = next
         }
@@ -231,6 +236,7 @@ final class SessionOrchestrator: ObservableObject {
         let isLast = newIndex == schedule.count - 1
         speech.announceZone(
             zone,
+            surface: snapshot.surface,
             gateNumber: gateNumber,
             conqueredGate: conqueredGate,
             isLast: isLast
@@ -242,6 +248,15 @@ final class SessionOrchestrator: ObservableObject {
         haptics.zoneChange()
         announce(Strings.voiceOverZone(zone: zone.displayName, gate: gateNumber, total: schedule.count))
         persistActiveSession()
+    }
+
+    /// The next surface inside the same area (outside → inside → chewing
+    /// surfaces, #6): a short spoken cue, a light tap and a VoiceOver message.
+    private func handleSurfaceChange(_ surface: BrushSurface) {
+        guard reward == nil else { return }
+        speech.announceSurface(surface)
+        haptics.button()
+        announce(surface.spokenCue)
     }
 
     private func handleStateChange(_ newState: SessionState) {
@@ -258,7 +273,7 @@ final class SessionOrchestrator: ObservableObject {
             // work when the march is disabled (#15).
             audio.activateSession()
             audio.resumeMarch()
-            speech.announceResume(snapshot.zone.id)
+            speech.announceResume(snapshot.zone.id, surface: snapshot.surface)
         case .finished:
             bannerTask?.cancel()
             banner = nil

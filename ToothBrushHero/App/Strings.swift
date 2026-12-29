@@ -162,6 +162,45 @@ enum Strings {
     }
 }
 
+// MARK: - Surface display data (#6)
+
+extension BrushSurface {
+    /// Short label of the surface, e.g. "Inside".
+    var displayName: String {
+        switch self {
+        case .outer: String(localized: "Outside")
+        case .inner: String(localized: "Inside")
+        case .chewing: String(localized: "Chewing surfaces")
+        }
+    }
+
+    /// One-line technique hint under the ring.
+    var hint: String {
+        switch self {
+        case .outer: String(localized: "Small circles, gentle pressure.")
+        case .inner: String(localized: "Little circles on the inside too – don't skip it!")
+        case .chewing: String(localized: "Scrub gently back and forth.")
+        }
+    }
+
+    /// Short spoken/VoiceOver cue when the step starts.
+    var spokenCue: String {
+        switch self {
+        case .outer: String(localized: "Outside first!")
+        case .inner: String(localized: "Now the inside!")
+        case .chewing: String(localized: "Now the chewing surfaces!")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .outer: "mouth.fill"
+        case .inner: "arrow.turn.down.left"
+        case .chewing: "square.grid.3x3.fill"
+        }
+    }
+}
+
 // MARK: - Zone display data
 
 extension ZoneID {

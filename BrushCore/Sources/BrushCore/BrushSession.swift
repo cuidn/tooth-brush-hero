@@ -22,6 +22,14 @@ public struct SessionSnapshot: Equatable, Sendable {
     public let zoneRemaining: TimeInterval
     /// Progress of the current zone from 0 to 1.
     public let zoneProgress: Double
+    /// Index of the current step inside the zone's surfaces (#6).
+    public let surfaceIndex: Int
+
+    /// Number of surface steps in the current zone (3 for side areas, 2 for the front).
+    public var surfaceCount: Int { zone.id.surfaces.count }
+
+    /// The surface to brush right now (outer, inner or chewing).
+    public var surface: BrushSurface { zone.id.surfaces[surfaceIndex] }
 
     public init(
         state: SessionState,
@@ -33,7 +41,8 @@ public struct SessionSnapshot: Equatable, Sendable {
         zoneCount: Int,
         zone: BrushZone,
         zoneRemaining: TimeInterval,
-        zoneProgress: Double
+        zoneProgress: Double,
+        surfaceIndex: Int = 0
     ) {
         self.state = state
         self.elapsed = elapsed
@@ -45,6 +54,7 @@ public struct SessionSnapshot: Equatable, Sendable {
         self.zone = zone
         self.zoneRemaining = zoneRemaining
         self.zoneProgress = zoneProgress
+        self.surfaceIndex = min(max(0, surfaceIndex), zone.id.surfaces.count - 1)
     }
 }
 
@@ -157,7 +167,8 @@ public struct BrushSession: Equatable, Sendable {
             zoneCount: schedule.count,
             zone: zone,
             zoneRemaining: max(0, zone.duration - zoneElapsed),
-            zoneProgress: zone.duration > 0 ? min(1, max(0, zoneElapsed / zone.duration)) : 1
+            zoneProgress: zone.duration > 0 ? min(1, max(0, zoneElapsed / zone.duration)) : 1,
+            surfaceIndex: zone.surfaceIndex(atZoneElapsed: zoneElapsed)
         )
     }
 

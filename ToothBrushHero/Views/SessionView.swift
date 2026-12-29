@@ -124,12 +124,17 @@ struct SessionView: View {
                     state: orchestrator.snapshot.state,
                     remaining: orchestrator.snapshot.remaining,
                     zoneName: orchestrator.snapshot.zone.id.displayName,
+                    surfaceName: orchestrator.snapshot.surface.displayName,
                     gateText: String(
                         Strings.gateProgress(battle.activeGateNumber, total: battle.gateCount)
                     ),
                     outfit: model.outfit,
                     isPaused: orchestrator.snapshot.state != .running,
                     progress: { orchestrator.progressNow() }
+                )
+                SurfaceGuideView(
+                    surfaces: orchestrator.snapshot.zone.id.surfaces,
+                    activeIndex: orchestrator.snapshot.surfaceIndex
                 )
                 SessionZoneBarView(
                     zoneCount: orchestrator.schedule.count,
@@ -251,6 +256,7 @@ private struct SessionRingSection: View {
     let state: SessionState
     let remaining: TimeInterval
     let zoneName: String
+    let surfaceName: String
     let gateText: String
     let outfit: MiloOutfit
     let isPaused: Bool
@@ -289,7 +295,12 @@ private struct SessionRingSection: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Brushing timer")
         .accessibilityValue(
-            String(format: String(localized: "Time left %@. %@. %@."), formattedTime(remaining), zoneName, gateText)
+            String(
+                format: String(localized: "Time left %@. %@. %@."),
+                formattedTime(remaining),
+                "\(zoneName), \(surfaceName)",
+                gateText
+            )
         )
         .accessibilityAddTraits(.updatesFrequently)
         .accessibilityIdentifier("timerRing")
@@ -298,6 +309,57 @@ private struct SessionRingSection: View {
     private func formattedTime(_ remaining: TimeInterval) -> String {
         let total = max(0, Int(remaining.rounded(.up)))
         return String(format: "%d:%02d", total / 60, total % 60)
+    }
+}
+
+// MARK: - Surface guide (#6)
+
+/// Which surface of the current area to brush: outside, inside, chewing
+/// surfaces, with a one-line technique hint. Decorative for VoiceOver, which
+/// hears the surface through the ring value and the announcements.
+private struct SurfaceGuideView: View {
+    let surfaces: [BrushSurface]
+    let activeIndex: Int
+
+    var body: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 8) {
+                ForEach(Array(surfaces.enumerated()), id: \.offset) { index, surface in
+                    chip(surface, state: index == activeIndex ? .active : (index < activeIndex ? .done : .todo))
+                }
+            }
+            Text(surfaces[min(activeIndex, surfaces.count - 1)].hint)
+                .scaledFont(14, weight: .semibold, design: .rounded, maxScale: 1.3)
+                .foregroundStyle(Color.ink)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.85)
+                .accessibilityIdentifier("surfaceHint")
+        }
+        .accessibilityHidden(true)
+    }
+
+    private enum ChipState { case todo, active, done }
+
+    private func chip(_ surface: BrushSurface, state: ChipState) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: state == .done ? "checkmark" : surface.symbol)
+                .font(.caption.weight(.bold))
+            Text(surface.displayName)
+                .scaledFont(13, weight: .bold, design: .rounded, maxScale: 1.2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .foregroundStyle(state == .active ? Color.white : Color.ink)
+        .background(
+            Capsule().fill(
+                state == .active
+                    ? Color.terracottaDeep : (state == .done ? Color.laurel.opacity(0.35) : Color.parchment)
+            )
+        )
+        .accessibilityIdentifier(state == .active ? "surfaceChipActive" : "surfaceChip")
     }
 }
 
