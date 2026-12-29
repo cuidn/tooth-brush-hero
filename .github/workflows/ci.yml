@@ -15,6 +15,49 @@ permissions:
   contents: read
 
 jobs:
+  # Decides whether the macOS job is needed. macOS runners are the scarce, slow
+  # resource; documentation-only changes skip them (see scripts/ci_ios_needed.sh).
+  changes:
+    name: Detect changed paths
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      ios: ${{ steps.filter.outputs.ios }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Classify changed files
+        id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          base=""
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            push) base="$PUSH_BEFORE" ;;
+          esac
+          # No usable base (manual dispatch, new branch, force-push): run everything.
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] \
+            || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "No usable base commit; iOS job required."
+            echo "ios=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$EVENT" = "pull_request" ]; then
+            files="$(git diff --name-only "$base"...HEAD)"
+          else
+            files="$(git diff --name-only "$base" "$HEAD_SHA")"
+          fi
+          echo "Changed files:"; echo "$files"
+          result="$(printf '%s\n' "$files" | bash scripts/ci_ios_needed.sh)"
+          echo "iOS job needed: $result"
+          echo "ios=$result" >> "$GITHUB_OUTPUT"
+
   core-tests:
     name: BrushCore tests (Linux)
     runs-on: ubuntu-24.04
@@ -47,10 +90,14 @@ jobs:
           ZP_REQUIRE_TOOLS: "1"
         run: bash scripts/ci_static_checks.sh
 
-  device-build:
-    name: iOS device build + signing checks (macOS)
+  # One macOS job (not two): each macOS job waits separately for a scarce hosted
+  # runner. Fast checks run first so cheap failures surface early.
+  ios-tests:
+    name: iOS build + UI tests (macOS)
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
     runs-on: macos-15
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -61,27 +108,6 @@ jobs:
         run: bash scripts/ci_device_checks.sh
       - name: Static analysis (xcodebuild analyze)
         run: bash scripts/ci_analyze.sh
-      - name: Upload device build logs
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: ios-device-build-logs
-          path: |
-            build/device-settings.log
-            build/device-build.log
-            build/analyze.log
-            build/analyze-findings.log
-          if-no-files-found: ignore
-          retention-days: 7
-
-  ios-tests:
-    name: iOS build + UI tests (macOS)
-    runs-on: macos-15
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
       - name: Show simulator runtimes
         run: xcrun simctl list runtimes
       - name: Build and test on iOS Simulator
@@ -90,7 +116,7 @@ jobs:
         run: bash scripts/ci_coverage_ios.sh
       - name: Release hooks + privacy manifest checks
         run: bash scripts/ci_release_checks.sh
-      - name: Upload xcodebuild log and test results
+      - name: Upload xcodebuild logs and test results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -98,5 +124,31 @@ jobs:
           path: |
             build/xcodebuild.log
             build/TestResults.xcresult
+            build/device-settings.log
+            build/device-build.log
+            build/analyze.log
+            build/analyze-findings.log
           if-no-files-found: ignore
           retention-days: 7
+
+  # Single aggregate result for branch protection (#19). A skipped iOS job
+  # (docs-only change) counts as success; failures and cancellations do not.
+  ci-required:
+    name: ci-required
+    if: always()
+    needs: [changes, core-tests, static-checks, ios-tests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            case "$result" in
+              success | skipped) ;;
+              *) echo "FAIL: a required job finished as '$result'" >&2; exit 1 ;;
+            esac
+          done
+          echo "OK: all required jobs succeeded or were skipped"

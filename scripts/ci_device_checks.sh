@@ -5,7 +5,7 @@
 # The real Config/Local.xcconfig (if present) is backed up, replaced with a
 # dummy Team ID for the duration of the checks, and restored on exit. No
 # tracked file is modified. Requires macOS with Xcode; used by the GitHub
-# device-build job and the local macOS pipeline stage.
+# ios-tests job and the local macOS pipeline stage.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

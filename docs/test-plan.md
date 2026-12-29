@@ -101,7 +101,7 @@ and checked by `scripts/ci_release_checks.sh`).
 
 ## 6. Manual device checklist (iPhone 12 Pro Max)
 
-CI cannot replace a signed install on physical hardware. The CI `device-build` job proves that
+CI cannot replace a signed install on physical hardware. The device checks in the CI `ios-tests` job prove that
 `DEVELOPMENT_TEAM` resolves from the gitignored `Config/Local.xcconfig` and that the app compiles
 for the device SDK; the steps below are the owner acceptance pass on the iPhone.
 
@@ -110,7 +110,7 @@ for the device SDK; the steps below are the owner acceptance pass on the iPhone.
 - [ ] `bash scripts/setup_local_signing.sh <TEAM_ID>` (or an existing local `Config/Local.xcconfig`)
       is used; no Team ID or certificate is committed.
 - [ ] Xcode signs a Debug build for the iPhone 12 Pro Max; the app installs and launches.
-- [ ] `bash scripts/ci_device_checks.sh` passes locally (or the CI `device-build` job is green);
+- [ ] `bash scripts/ci_device_checks.sh` passes locally (or the CI `ios-tests` job is green);
       the placeholder Team ID does not leak into tracked files.
 - [ ] Setup, Developer Mode, trust and troubleshooting steps in
       [docs/development.md](development.md) match the actual device experience.

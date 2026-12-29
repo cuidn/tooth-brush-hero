@@ -168,7 +168,7 @@ run_core() {
 }
 
 # Syncs the working tree to a macOS host and runs the same scripts as the
-# GitHub ios-tests and device-build jobs. Returns non-zero on the first failing
+# GitHub ios-tests job. Returns non-zero on the first failing
 # stage. Config/Local.xcconfig is excluded so a local Team ID is never copied
 # to the macOS host; ci_device_checks.sh writes and removes its own dummy file.
 run_mac_stage() {

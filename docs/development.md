@@ -173,12 +173,16 @@ dispatches:
 | --- | --- | --- |
 | `core-tests` | ubuntu-24.04, pinned `swift:6.2-noble` container | `swift-format` strict lint, BrushCore tests + coverage floor |
 | `static-checks` | ubuntu-24.04 | Swift parse, shell syntax + ShellCheck, Python compile, Markdown links, signing isolation, privacy/DEBUG checks, localization |
-| `ios-tests` | macos-15 | Simulator build, 77 app unit tests, 10 UI tests, app coverage, Release checks |
-| `device-build` | macos-15 | XcodeGen drift (pinned 2.49.1), placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze` |
+| `changes` | ubuntu-24.04 | Classifies changed files (`scripts/ci_ios_needed.sh`); decides whether `ios-tests` runs |
+| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1), placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then Simulator build, 77 app unit tests, 10 UI tests, app coverage, Release checks |
+| `ci-required` | ubuntu-24.04 | Aggregate of all jobs; `skipped` counts as success, `failure`/`cancelled` do not |
 
-The `device-build` job runs in parallel with `ios-tests` and uploads `device-settings.log` and
-`device-build.log`. A real signed build and install on physical hardware cannot be done by CI and
-stays a manual acceptance step on the iPhone.
+macOS hosted runners are scarce and queue for minutes, so CI uses a single macOS job (one queue wait
+instead of two) and skips it when every changed file is documentation (`*.md`, `docs/**`, `LICENSE`,
+issue templates, `CODEOWNERS`). Anything else, or an unknown diff, runs it. The job uploads the
+xcodebuild log, test results and the device/analyze logs as the `ios-test-results` artifact. A real
+signed build and install on physical hardware cannot be done by CI and stays a manual acceptance
+step on the iPhone.
 
 ## Releases and versioning
 
@@ -218,9 +222,9 @@ launch the app again.
 - If the bundle identifier is already taken on your account, change
   `PRODUCT_BUNDLE_IDENTIFIER` locally in Xcode for a one-off build and do not commit it.
 
-### GitHub Actions device job fails
+### GitHub Actions device checks fail
 
-Download the `ios-device-build-logs` artifact. Common causes are an Xcode/SDK change on the runner
+Download the `ios-test-results` artifact (`device-settings.log`, `device-build.log`). Common causes are an Xcode/SDK change on the runner
 or a project setting that is only valid for the Simulator; expand the log excerpt in the PR/issue
 or the uploaded log.
 
@@ -230,4 +234,4 @@ or the uploaded log.
   paths. `Config/Local.xcconfig` is gitignored and `scripts/ci_static_checks.sh` guards the tracked
   project files against a hard-coded `DEVELOPMENT_TEAM`.
 - Prefer `scripts/setup_local_signing.sh` over pasting the Team ID; it avoids echoing the value.
-- The CI `device-build` job uses only a placeholder Team ID and builds unsigned.
+- The CI device checks (part of `ios-tests`) use only a placeholder Team ID and builds unsigned.

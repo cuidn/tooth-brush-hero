@@ -2,7 +2,7 @@
 # Run the Clang/Swift static analyzer (`xcodebuild analyze`) for the app target
 # against the iOS device SDK, unsigned, and fail on any analyzer finding or
 # compiler warning (SWIFT_TREAT_WARNINGS_AS_ERRORS is also set in project.yml).
-# Requires macOS with Xcode; used by the GitHub device-build job and locally.
+# Requires macOS with Xcode; used by the GitHub ios-tests job and locally.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
