@@ -16,6 +16,35 @@ final class OutfitTests: XCTestCase {
         )
     }
 
+    func testRequirementsUseTheirOwnProgressAndThreshold() {
+        let sessionRequirement = UnlockRequirement.sessions(5)
+        let streakRequirement = UnlockRequirement.streak(3)
+        let state = rewards(completedSessions: 4, bestStreak: 2)
+        XCTAssertEqual(sessionRequirement.progress(for: state).current, 4)
+        XCTAssertEqual(sessionRequirement.progress(for: state).target, 5)
+        XCTAssertFalse(sessionRequirement.isMet(by: state))
+        XCTAssertTrue(sessionRequirement.isMet(by: rewards(completedSessions: 5)))
+        XCTAssertFalse(streakRequirement.isMet(by: state))
+        XCTAssertTrue(streakRequirement.isMet(by: rewards(bestStreak: 3)))
+    }
+
+    func testTwoSessionsMustOccurOnTheSameDay() {
+        let first = DayKey(year: 2026, month: 1, day: 1)
+        let second = first.adding(days: 1)
+        var state = RewardState(sessionsByDay: [first: 1, second: 1])
+        let requirement = UnlockRequirement.twoSessionsInOneDay
+        XCTAssertEqual(requirement.progress(for: state).current, 1)
+        XCTAssertFalse(requirement.isMet(by: state))
+        state.sessionsByDay[second] = 2
+        XCTAssertTrue(requirement.isMet(by: state))
+    }
+
+    func testGearCatalogCountsAvailableItems() {
+        XCTAssertEqual(GearCatalog.requirements.count, 10)
+        XCTAssertEqual(GearCatalog.unlockedCount(by: rewards()), 4)
+        XCTAssertEqual(GearCatalog.unlockedCount(by: rewards(completedSessions: 30, bestStreak: 14)), 10)
+    }
+
     // O1
     func testDefaultOutfitAndFreshUnlocks() {
         let fresh = rewards()

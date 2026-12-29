@@ -278,14 +278,11 @@ struct HomeView: View {
     }
 
     private var unlockedGearCount: Int {
-        let rewards = model.progress.rewards
-        return Headgear.allCases.filter { $0.isUnlocked(by: rewards) }.count
-            + Backgear.allCases.filter { $0.isUnlocked(by: rewards) }.count
-            + ExtraGear.allCases.filter { $0.isUnlocked(by: rewards) }.count
+        GearCatalog.unlockedCount(by: model.progress.rewards)
     }
 
     private var totalGearCount: Int {
-        Headgear.allCases.count + Backgear.allCases.count + ExtraGear.allCases.count
+        GearCatalog.requirements.count
     }
 
     // MARK: - Bottom bar

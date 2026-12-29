@@ -14,28 +14,23 @@ public enum BadgeID: String, Codable, CaseIterable, Sendable {
     case zehnPutzer
     case dreissigPutzer
 
-    /// Whether the requirement for this badge is met by `state`.
-    /// Already unlocked badges are never revoked (checked by the engine).
-    public func requirementMet(by state: RewardState) -> Bool {
+    public var requirement: UnlockRequirement {
         switch self {
-        case .ersteBuerste:
-            state.completedSessions >= 1
-        case .fleissigerPutzer:
-            state.completedSessions >= 5
-        case .doppelPutzer:
-            state.sessionsByDay.values.contains { $0 >= 2 }
-        case .dreiTage:
-            state.bestStreak >= 3
-        case .siebenTage:
-            state.bestStreak >= 7
-        case .vierzehnTage:
-            state.bestStreak >= 14
-        case .zehnPutzer:
-            state.completedSessions >= 10
-        case .dreissigPutzer:
-            state.completedSessions >= 30
+        case .ersteBuerste: .sessions(1)
+        case .fleissigerPutzer: .sessions(5)
+        case .doppelPutzer: .twoSessionsInOneDay
+        case .dreiTage: .streak(3)
+        case .siebenTage: .streak(7)
+        case .vierzehnTage: .streak(14)
+        case .zehnPutzer: .sessions(10)
+        case .dreissigPutzer: .sessions(30)
         }
     }
+
+    public func requirementMet(by state: RewardState) -> Bool {
+        requirement.isMet(by: state)
+    }
+
 }
 
 /// Morning / evening slot of a brushing day (#3). The local time decides the

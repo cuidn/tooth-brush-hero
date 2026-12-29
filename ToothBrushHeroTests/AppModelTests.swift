@@ -8,6 +8,18 @@ import XCTest
 @MainActor
 final class AppModelTests: XCTestCase {
 
+    func testUnlockRequirementCopyUsesDeclaredThresholds() {
+        for badge in BadgeID.allCases {
+            XCTAssertFalse(badge.detail.isEmpty)
+            if badge.requirement != .twoSessionsInOneDay {
+                XCTAssertTrue(badge.detail.contains(String(badge.requirement.target)))
+            }
+        }
+        for requirement in GearCatalog.requirements.compactMap({ $0 }) {
+            XCTAssertTrue(requirement.localizedDetail.contains(String(requirement.target)))
+        }
+    }
+
     @MainActor
     private func makeModel(
         progress: AppProgress = AppProgress(),
