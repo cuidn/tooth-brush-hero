@@ -86,9 +86,12 @@ if [ -z "$SIM_UDID" ]; then
 fi
 echo "Simulator UDID: ${SIM_UDID}"
 
-# `simctl boot` only starts the boot and returns; it is a no-op (non-zero exit)
-# when the device is already booting or booted.
-xcrun simctl boot "$SIM_UDID" 2>/dev/null || true
+# `simctl boot` returns immediately on a developer Mac but blocks until the
+# device is booted on hosted runners (~70-100 s), so run it in the background.
+# It exits non-zero when the device is already booting or booted, which is fine;
+# `simctl bootstatus -b` below waits for readiness either way.
+nohup xcrun simctl boot "$SIM_UDID" >/dev/null 2>&1 &
+disown || true
 if [ "$BOOT_ONLY" -eq 1 ]; then
   echo "Simulator boot started."
   exit 0
