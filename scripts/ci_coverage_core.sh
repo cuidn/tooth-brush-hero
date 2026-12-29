@@ -17,7 +17,9 @@ else
   exit 1
 fi
 
-swift test --package-path BrushCore --enable-code-coverage
+mkdir -p build
+swift test --package-path BrushCore --enable-code-coverage 2>&1 | tee build/core-tests.log
+TEST_COUNT="$(grep -Eo 'Executed [0-9]+ tests' build/core-tests.log | tail -1 | grep -Eo '[0-9]+' || echo unknown)"
 
 BIN="$(find BrushCore/.build -name 'BrushCorePackageTests.xctest' -type f | head -1)"
 PROF="$(find BrushCore/.build -name 'default.profdata' | head -1)"
@@ -38,8 +40,9 @@ fi
 
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   {
-    echo "### BrushCore coverage"
+    echo "### BrushCore tests and coverage"
     echo ""
+    echo "- Tests: **${TEST_COUNT}** passed"
     echo "- Line coverage: **${LINE_COVERAGE}%** (floor: ${FLOOR}%)"
     echo ""
   } >> "$GITHUB_STEP_SUMMARY"

@@ -45,12 +45,16 @@ class UITestCase: XCTestCase {
         zoneSeconds: String = "1",
         contentSizeCategory: String? = nil,
         language: String = "de",
-        fast: Bool = true
+        fast: Bool = true,
+        seedWardrobe: Bool = false
     ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["ZP_UI_TEST_ZONE_SECONDS"] = zoneSeconds
         if fast {
             app.launchEnvironment["ZP_UI_TEST_FAST"] = "1"
+        }
+        if seedWardrobe {
+            app.launchEnvironment["ZP_UI_TEST_SEED_WARDROBE"] = "1"
         }
         if reset {
             app.launchEnvironment["ZP_UI_TEST_RESET"] = "1"

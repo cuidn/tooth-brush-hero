@@ -1,0 +1,121 @@
+import XCTest
+
+/// Generates the README/docs screenshots. Skipped in normal runs; enabled by
+/// `scripts/ci_screenshots.sh` (and the manual "Screenshots" workflow) with
+/// `TEST_RUNNER_ZP_SCREENSHOT_RUN=1`. The language comes from
+/// `TEST_RUNNER_ZP_SCREENSHOT_LANGUAGE` (`de` default, `en`, `zh-Hans`).
+///
+/// Navigation uses accessibility identifiers only, so it works in every
+/// language. Screens are attached with `lifetime = .keepAlways` and exported
+/// from the xcresult by the script; nothing is committed by the test.
+/// Real animations are on (no fast mode) so the shots look like the app.
+final class ScreenshotUITests: UITestCase {
+    private var language: String {
+        ProcessInfo.processInfo.environment["ZP_SCREENSHOT_LANGUAGE"].flatMap { $0.isEmpty ? nil : $0 } ?? "de"
+    }
+
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        try XCTSkipUnless(
+            ProcessInfo.processInfo.environment["ZP_SCREENSHOT_RUN"] == "1",
+            "Screenshot generation is opt-in (scripts/ci_screenshots.sh)"
+        )
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func launch(reset: Bool, zoneSeconds: String = "1") -> XCUIApplication {
+        launchApp(
+            reset: reset,
+            zoneSeconds: zoneSeconds,
+            language: language,
+            fast: false,
+            seedWardrobe: true
+        )
+    }
+
+    private func tap(_ app: XCUIApplication, _ identifier: String, timeout: TimeInterval = 15) {
+        let button = app.buttons[identifier]
+        XCTAssertTrue(button.appears(timeout: timeout), "\(identifier) should appear")
+        waitForHittable(button)
+        button.tap()
+    }
+
+    private func solveParentGate(in app: XCUIApplication) {
+        let question = app.staticTexts["parentGateQuestion"]
+        XCTAssertTrue(question.appears(timeout: 15))
+        let numbers = question.label.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+        XCTAssertEqual(numbers.count, 2)
+        let field = app.textFields["parentGateField"]
+        XCTAssertTrue(field.appears(timeout: 5))
+        field.tap()
+        field.typeText("\(numbers[0] * numbers[1])")
+        app.buttons["parentGateSubmit"].tap()
+    }
+
+    @MainActor
+    func testCaptureScreens() throws {
+        // Home, with seeded progress (coins, streak, unlocked outfits).
+        var app = launch(reset: true)
+        XCTAssertTrue(app.buttons["startButton"].appears(timeout: 20))
+        capture("home")
+
+        // A finished session: the celebration with confetti and rewards.
+        app.terminate()
+        app = launch(reset: true, zoneSeconds: "0.3")
+        tap(app, "startButton")
+        XCTAssertTrue(app.staticTexts["celebrationTitle"].appears(timeout: 30))
+        XCTAssertTrue(app.buttons["continueButton"].appears(timeout: 15))
+        capture("celebration")
+        waitForHittable(app.buttons["continueButton"])
+        app.buttons["continueButton"].tap()
+
+        // Rewards album and mosaic workshop.
+        tap(app, "rewardsButton")
+        XCTAssertTrue(app.buttons["workshopButton"].appears(timeout: 15))
+        capture("rewards")
+        tap(app, "workshopButton")
+        let tray = app.buttons["tray-badge-ersteBuerste"]
+        if tray.appears(timeout: 10) {
+            waitForHittable(tray)
+            tray.tap()
+        }
+        capture("workshop")
+
+        // Wardrobe (relaunch for a clean navigation stack).
+        app.terminate()
+        app = launch(reset: false)
+        tap(app, "wardrobeButton")
+        XCTAssertTrue(app.staticTexts["wardrobeSelection"].appears(timeout: 10))
+        capture("wardrobe")
+
+        // Brushing session in progress.
+        app.terminate()
+        app = launch(reset: false, zoneSeconds: "60")
+        tap(app, "startButton")
+        let ring = app.descendants(matching: .any)["timerRing"]
+        XCTAssertTrue(ring.appears(timeout: 15))
+        let initial = ring.value as? String
+        let deadline = Date().addingTimeInterval(10)
+        while (ring.value as? String) == initial && Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.1)
+        }
+        capture("session")
+
+        // Parent gate and settings.
+        app.terminate()
+        app = launch(reset: false)
+        tap(app, "parentsButton")
+        XCTAssertTrue(app.staticTexts["parentGateQuestion"].appears(timeout: 15))
+        capture("parent-gate")
+        solveParentGate(in: app)
+        XCTAssertTrue(app.switches["voiceToggle"].appears(timeout: 15))
+        capture("settings")
+        app.terminate()
+    }
+}

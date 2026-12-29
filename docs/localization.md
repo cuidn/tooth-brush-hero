@@ -74,6 +74,8 @@ Settings). There is no in-app language picker.
 
 ## Screenshots
 
-`docs/screenshots/` currently shows the German UI. Regenerating English/Chinese screenshots is
-optional future work (a screenshot workflow is tracked as a separate CI enhancement); the UI uses
-the same layouts for all languages.
+`docs/screenshots/` currently shows the German UI. English and Simplified Chinese sets can be
+generated on demand without any temporary commits: run the **Screenshots** workflow in GitHub
+Actions (choose `en` or `zh-Hans`) or `bash scripts/ci_screenshots.sh en` on a Mac, then copy the
+images you want from the artifact / `build/screenshots/<language>/`. See
+[development.md](development.md#regenerating-screenshots).

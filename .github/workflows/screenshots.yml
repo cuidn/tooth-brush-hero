@@ -1,0 +1,49 @@
+name: Screenshots
+
+# Opt-in: regenerates the documentation screenshots with the dedicated
+# ScreenshotUITests and uploads them as an artifact. Nothing is committed and
+# no temporary commits are needed; download the artifact and copy the images
+# you want into docs/screenshots/.
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "UI language of the screenshots"
+        type: choice
+        default: de
+        options:
+          - de
+          - en
+          - zh-Hans
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: Screenshots (${{ inputs.language }})
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Generate screenshots
+        env:
+          LANGUAGE: ${{ inputs.language }}
+        run: bash scripts/ci_screenshots.sh "$LANGUAGE"
+      - name: Upload screenshots
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-${{ inputs.language }}
+          path: build/screenshots/${{ inputs.language }}/*.jpg
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload log on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-log-${{ inputs.language }}
+          path: build/screenshots-${{ inputs.language }}.log
+          if-no-files-found: ignore
+          retention-days: 7

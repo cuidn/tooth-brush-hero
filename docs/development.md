@@ -151,6 +151,20 @@ python3 scripts/check_localization.py
 Building in Xcode may rewrite the `.xcstrings` catalogs (key order/spacing); discard those changes
 with `git checkout -- ToothBrushHero/Resources` unless you edited strings on purpose.
 
+### Regenerating screenshots
+
+The README/docs screenshots come from the opt-in `ScreenshotUITests` (skipped in normal runs), so
+no UI test has to be edited temporarily and nothing is committed by CI:
+
+```bash
+bash scripts/ci_screenshots.sh de       # or en / zh-Hans -> build/screenshots/<language>/*.jpg
+```
+
+On GitHub: **Actions → Screenshots → Run workflow**, pick the language and download the
+`screenshots-<language>` artifact (kept 14 days). Review the images, then copy the ones you want
+into `docs/screenshots/` in a normal commit. The test navigates by accessibility identifiers, so
+it works in every language, and it runs with real animations (no UI-test fast mode).
+
 ### Local CI pipeline
 
 ```bash
