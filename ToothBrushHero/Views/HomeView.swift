@@ -1,5 +1,5 @@
-import SwiftUI
 import BrushCore
+import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
@@ -98,10 +98,14 @@ struct HomeView: View {
                     Text("Resume brushing?")
                         .scaledFont(19, weight: .heavy, design: .rounded)
                         .foregroundStyle(Color.ink)
-                    Text(String(format: String(localized: "You have already brushed %@ of %@ minutes."), Self.formatTime(record.elapsed), Self.formatTime(record.schedule.totalDuration)))
-                        .scaledFont(14, weight: .semibold, design: .rounded)
-                        .foregroundStyle(Color.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Text(
+                        String(
+                            format: String(localized: "You have already brushed %@ of %@ minutes."),
+                            Self.formatTime(record.elapsed), Self.formatTime(record.schedule.totalDuration))
+                    )
+                    .scaledFont(14, weight: .semibold, design: .rounded)
+                    .foregroundStyle(Color.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
@@ -227,7 +231,11 @@ struct HomeView: View {
         .frame(maxWidth: .infinity)
         .background(Color.white.opacity(0.75), in: Capsule())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(format: String(localized: "%@: %@"), title, done ? String(localized: "done") : String(localized: "open")))
+        .accessibilityLabel(
+            String(
+                format: String(localized: "%@: %@"), title, done ? String(localized: "done") : String(localized: "open")
+            )
+        )
         .accessibilityIdentifier(identifier)
     }
 

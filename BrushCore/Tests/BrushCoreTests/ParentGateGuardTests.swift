@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import BrushCore
 
 final class ParentGateGuardTests: XCTestCase {

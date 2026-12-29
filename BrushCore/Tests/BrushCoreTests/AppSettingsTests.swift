@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import BrushCore
 
 final class AppSettingsTests: XCTestCase {
@@ -69,7 +70,8 @@ final class AppSettingsTests: XCTestCase {
         progress.rewards.coins = 7
         progress.rewards.completedSessions = 7
         progress.rewards.bestStreak = 4
-        progress.settings = AppSettings(mode: .twoMinutes, voiceEnabled: false, soundEnabled: false, musicEnabled: false)
+        progress.settings = AppSettings(
+            mode: .twoMinutes, voiceEnabled: false, soundEnabled: false, musicEnabled: false)
         progress.workshop.place(
             badge: .ersteBuerste,
             x: 0.4,

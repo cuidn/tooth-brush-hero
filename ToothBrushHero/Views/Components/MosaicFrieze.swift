@@ -45,7 +45,9 @@ struct MosaicFrieze: View {
             .animation(.easeInOut(duration: 0.55), value: revealed)
             .shadow(color: Color.ink.opacity(0.18), radius: 10, x: 0, y: 5)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(String(format: String(localized: "Your mosaic: %d of %d pieces complete"), revealed, clampedGates))
+            .accessibilityLabel(
+                String(format: String(localized: "Your mosaic: %d of %d pieces complete"), revealed, clampedGates)
+            )
             .accessibilityIdentifier("mosaicFrieze")
     }
 }

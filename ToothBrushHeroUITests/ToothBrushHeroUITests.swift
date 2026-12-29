@@ -240,7 +240,8 @@ final class ToothBrushHeroUITests: XCTestCase {
         let question = app.staticTexts["parentGateQuestion"]
         XCTAssertTrue(question.waitForExistence(timeout: 10), "Parent gate should appear")
         let questionText = question.label
-        let numbers = questionText
+        let numbers =
+            questionText
             .split(whereSeparator: { !$0.isNumber })
             .compactMap { Int($0) }
         XCTAssertEqual(numbers.count, 2, "Question should contain two numbers: \(questionText)")
@@ -329,7 +330,8 @@ final class ToothBrushHeroUITests: XCTestCase {
         let question = app.staticTexts["parentGateQuestion"]
         XCTAssertTrue(question.waitForExistence(timeout: 10), "Parent gate should appear")
         let questionText = question.label
-        let numbers = questionText
+        let numbers =
+            questionText
             .split(whereSeparator: { !$0.isNumber })
             .compactMap { Int($0) }
         XCTAssertEqual(numbers.count, 2, "Question should contain two numbers: \(questionText)")

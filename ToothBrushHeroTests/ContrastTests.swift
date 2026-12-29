@@ -1,6 +1,7 @@
-import XCTest
 import SwiftUI
 import UIKit
+import XCTest
+
 @testable import ToothBrushHero
 
 /// WCAG AA contrast checks for the design tokens used for text (#9).

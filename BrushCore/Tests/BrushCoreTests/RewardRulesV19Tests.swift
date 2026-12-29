@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import BrushCore
 
 /// Tests for the v1.9 reward rules (#2 daily cap, #3 morning/evening slots,
@@ -114,23 +115,23 @@ final class RewardRulesV19Tests: XCTestCase {
     // C5
     func testExistingSavesKeepCoinsBadgesAndStreaksOnUpgrade() throws {
         let json = """
-        {
-          "coins": 7,
-          "completedSessions": 7,
-          "currentStreak": 4,
-          "bestStreak": 4,
-          "lastCompletedDay": {"year": 2025, "month": 5, "day": 11},
-          "completedDays": [
-            {"year": 2025, "month": 5, "day": 10},
-            {"year": 2025, "month": 5, "day": 11}
-          ],
-          "sessionsByDay": [
-            {"year": 2025, "month": 5, "day": 10}, 1,
-            {"year": 2025, "month": 5, "day": 11}, 2
-          ],
-          "unlockedBadges": ["ersteBuerste", "doppelPutzer", "dreiTage"]
-        }
-        """
+            {
+              "coins": 7,
+              "completedSessions": 7,
+              "currentStreak": 4,
+              "bestStreak": 4,
+              "lastCompletedDay": {"year": 2025, "month": 5, "day": 11},
+              "completedDays": [
+                {"year": 2025, "month": 5, "day": 10},
+                {"year": 2025, "month": 5, "day": 11}
+              ],
+              "sessionsByDay": [
+                {"year": 2025, "month": 5, "day": 10}, 1,
+                {"year": 2025, "month": 5, "day": 11}, 2
+              ],
+              "unlockedBadges": ["ersteBuerste", "doppelPutzer", "dreiTage"]
+            }
+            """
         // sessionsByDay is a dictionary keyed by DayKey; easier to build by
         // encoding a legacy-shaped object from a current state.
         var legacy = RewardState(
@@ -242,9 +243,9 @@ final class RewardRulesV19Tests: XCTestCase {
     // F1
     func testSingleMissedDayUsesTheWeeklyFreeze() {
         var state = RewardState()
-        _ = complete(&state, 2025, 5, 5, hour: 8)   // Monday
-        _ = complete(&state, 2025, 5, 6, hour: 8)   // Tuesday
-        let reward = complete(&state, 2025, 5, 8, hour: 8) // Thursday, May 7 missed
+        _ = complete(&state, 2025, 5, 5, hour: 8)  // Monday
+        _ = complete(&state, 2025, 5, 6, hour: 8)  // Tuesday
+        let reward = complete(&state, 2025, 5, 8, hour: 8)  // Thursday, May 7 missed
 
         XCTAssertTrue(reward.isStreakForgiven)
         XCTAssertFalse(reward.streakWasReset)
@@ -260,8 +261,8 @@ final class RewardRulesV19Tests: XCTestCase {
         var state = RewardState()
         _ = complete(&state, 2025, 5, 5, hour: 8)
         _ = complete(&state, 2025, 5, 6, hour: 8)
-        _ = complete(&state, 2025, 5, 8, hour: 8) // uses the week's freeze
-        let reward = complete(&state, 2025, 5, 10, hour: 8) // May 9 missed again
+        _ = complete(&state, 2025, 5, 8, hour: 8)  // uses the week's freeze
+        let reward = complete(&state, 2025, 5, 10, hour: 8)  // May 9 missed again
 
         XCTAssertFalse(reward.isStreakForgiven)
         XCTAssertTrue(reward.streakWasReset)
@@ -276,7 +277,7 @@ final class RewardRulesV19Tests: XCTestCase {
         var state = RewardState()
         _ = complete(&state, 2025, 5, 5, hour: 8)
         _ = complete(&state, 2025, 5, 6, hour: 8)
-        let reset = complete(&state, 2025, 5, 9, hour: 8) // May 7 and 8 missed
+        let reset = complete(&state, 2025, 5, 9, hour: 8)  // May 7 and 8 missed
 
         XCTAssertTrue(reset.streakWasReset)
         XCTAssertFalse(reset.isStreakForgiven)
@@ -285,7 +286,7 @@ final class RewardRulesV19Tests: XCTestCase {
         XCTAssertNil(state.lastFreezeWeek, "An unrecoverable gap does not consume the weekly freeze")
 
         // The freeze is still available for a single missed day later that week.
-        let forgiven = complete(&state, 2025, 5, 11, hour: 8) // May 10 missed
+        let forgiven = complete(&state, 2025, 5, 11, hour: 8)  // May 10 missed
         XCTAssertTrue(forgiven.isStreakForgiven)
         XCTAssertEqual(forgiven.currentStreak, 2)
         XCTAssertEqual(state.lastFreezeWeek, TestSupport.day(2025, 5, 5))
@@ -299,8 +300,8 @@ final class RewardRulesV19Tests: XCTestCase {
         _ = complete(&state, 2025, 5, 8, hour: 8)  // freeze of week May 5 used, streak 3
         _ = complete(&state, 2025, 5, 9, hour: 8)
         _ = complete(&state, 2025, 5, 10, hour: 8)
-        _ = complete(&state, 2025, 5, 11, hour: 8) // streak 6
-        let reward = complete(&state, 2025, 5, 13, hour: 8) // May 12 missed, new week
+        _ = complete(&state, 2025, 5, 11, hour: 8)  // streak 6
+        let reward = complete(&state, 2025, 5, 13, hour: 8)  // May 12 missed, new week
 
         XCTAssertTrue(reward.isStreakForgiven)
         XCTAssertEqual(reward.currentStreak, 7)
@@ -312,7 +313,7 @@ final class RewardRulesV19Tests: XCTestCase {
         var state = RewardState()
         _ = complete(&state, 2025, 3, 28, hour: 8)
         _ = complete(&state, 2025, 3, 29, hour: 8)
-        let reward = complete(&state, 2025, 3, 31, hour: 8) // DST switch on Mar 30
+        let reward = complete(&state, 2025, 3, 31, hour: 8)  // DST switch on Mar 30
 
         XCTAssertTrue(reward.isStreakForgiven)
         XCTAssertEqual(reward.currentStreak, 3)
@@ -324,7 +325,7 @@ final class RewardRulesV19Tests: XCTestCase {
         var state = RewardState()
         _ = complete(&state, 2025, 5, 30, hour: 8)
         _ = complete(&state, 2025, 5, 31, hour: 8)
-        let reward = complete(&state, 2025, 6, 2, hour: 8) // June 1 missed
+        let reward = complete(&state, 2025, 6, 2, hour: 8)  // June 1 missed
 
         XCTAssertTrue(reward.isStreakForgiven)
         XCTAssertEqual(reward.currentStreak, 3)
@@ -336,7 +337,7 @@ final class RewardRulesV19Tests: XCTestCase {
         var state = RewardState()
         _ = complete(&state, 2025, 12, 30, hour: 8)
         _ = complete(&state, 2025, 12, 31, hour: 8)
-        let reward = complete(&state, 2026, 1, 2, hour: 8) // Jan 1 missed
+        let reward = complete(&state, 2026, 1, 2, hour: 8)  // Jan 1 missed
 
         XCTAssertTrue(reward.isStreakForgiven)
         XCTAssertEqual(reward.currentStreak, 3)

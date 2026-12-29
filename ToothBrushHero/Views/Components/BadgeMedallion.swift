@@ -1,5 +1,5 @@
-import SwiftUI
 import BrushCore
+import SwiftUI
 
 /// The circular trophy medallion used in the reward album, the celebration
 /// card and the mosaic workshop.

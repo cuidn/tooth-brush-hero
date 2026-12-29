@@ -1,6 +1,6 @@
+import BrushCore
 import Foundation
 import SwiftUI
-import BrushCore
 
 /// Central place for user-visible copy and display data for the core enums.
 ///
@@ -109,7 +109,9 @@ enum Strings {
     // MARK: - Persistence warnings
 
     static var loadWarning: String {
-        String(localized: "The saved progress could not be read. A backup was created; the app starts with fresh progress.")
+        String(
+            localized: "The saved progress could not be read. A backup was created; the app starts with fresh progress."
+        )
     }
 
     static var saveWarning: String {
@@ -153,7 +155,10 @@ enum Strings {
     }
 
     static var voiceUnavailableHint: String {
-        String(localized: "No voice was found for the currently selected language. Download one in iOS Settings → Accessibility → Spoken Content → Voices so Milo can speak.")
+        String(
+            localized:
+                "No voice was found for the currently selected language. Download one in iOS Settings → Accessibility → Spoken Content → Voices so Milo can speak."
+        )
     }
 }
 

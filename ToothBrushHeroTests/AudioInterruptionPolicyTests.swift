@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import ToothBrushHero
 
 /// Pure interruption state machine (#15).

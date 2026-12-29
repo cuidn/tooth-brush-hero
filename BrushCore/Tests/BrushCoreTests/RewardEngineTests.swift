@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import BrushCore
 
 final class RewardEngineTests: XCTestCase {
@@ -230,10 +231,12 @@ final class RewardEngineTests: XCTestCase {
             calendar: calendar
         )
         XCTAssertEqual(reward.currentStreak, 2)
-        XCTAssertEqual(state.completedDays, [
-            TestSupport.day(2024, 12, 31),
-            TestSupport.day(2025, 1, 1),
-        ])
+        XCTAssertEqual(
+            state.completedDays,
+            [
+                TestSupport.day(2024, 12, 31),
+                TestSupport.day(2025, 1, 1),
+            ])
     }
 
     func testSessionsOnDateAndDayTracking() {

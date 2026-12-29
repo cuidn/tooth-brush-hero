@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import BrushCore
 
 /// Tests for the persisted "session in progress" record (#8).
@@ -81,16 +82,16 @@ final class ActiveSessionRecordTests: XCTestCase {
     // R7
     func testLegacySaveWithoutActiveSessionDecodesToNil() throws {
         let json = """
-        {"schemaVersion": 2, "rewards": {"coins": 2}, "settings": {"mode": "twoMinutes"}}
-        """
+            {"schemaVersion": 2, "rewards": {"coins": 2}, "settings": {"mode": "twoMinutes"}}
+            """
         let decoded = try JSONDecoder().decode(AppProgress.self, from: Data(json.utf8))
         XCTAssertNil(decoded.activeSession)
         XCTAssertEqual(decoded.rewards.coins, 2)
 
         // A malformed record is ignored instead of invalidating the save.
         let broken = """
-        {"schemaVersion": 2, "activeSession": {"schedule": {"zones": []}, "elapsed": 10, "savedAt": 0}}
-        """
+            {"schemaVersion": 2, "activeSession": {"schedule": {"zones": []}, "elapsed": 10, "savedAt": 0}}
+            """
         let decodedBroken = try JSONDecoder().decode(AppProgress.self, from: Data(broken.utf8))
         XCTAssertNil(decodedBroken.activeSession)
     }
@@ -98,8 +99,8 @@ final class ActiveSessionRecordTests: XCTestCase {
     // R8
     func testInvalidZoneDurationFallsBackToThirtySeconds() throws {
         let json = """
-        {"zones": [{"id": "obenLinks", "duration": -5}, {"id": "untenRechts", "duration": 0}]}
-        """
+            {"zones": [{"id": "obenLinks", "duration": -5}, {"id": "untenRechts", "duration": 0}]}
+            """
         let schedule = try JSONDecoder().decode(BrushSchedule.self, from: Data(json.utf8))
         XCTAssertEqual(schedule.zones.map(\.duration), [30, 30])
     }

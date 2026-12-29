@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import ToothBrushHero
 
 final class SpeechLanguageTests: XCTestCase {

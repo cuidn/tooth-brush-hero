@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import BrushCore
 
 /// Regression tests for the persistence hardening introduced in v1.6 (#13).
@@ -12,9 +13,11 @@ final class PersistenceHardeningTests: XCTestCase {
         super.setUp()
         suiteName = "PersistenceHardeningTests.\(UUID().uuidString)"
         defaults = UserDefaults(suiteName: suiteName)
-        store = UserDefaultsProgressStore(defaults: defaults, now: { [unowned self] in
-            Date(timeIntervalSince1970: self.stamp)
-        })
+        store = UserDefaultsProgressStore(
+            defaults: defaults,
+            now: { [unowned self] in
+                Date(timeIntervalSince1970: self.stamp)
+            })
     }
 
     override func tearDown() {
@@ -58,29 +61,29 @@ final class PersistenceHardeningTests: XCTestCase {
         // dictionary keys (DayKey) are encoded as alternating key/value
         // entries in an array by JSONEncoder.
         let legacy = """
-        {
-          "rewards": {
-            "coins": 4,
-            "completedSessions": 3,
-            "currentStreak": 2,
-            "bestStreak": 2,
-            "lastCompletedDay": {"year": 2025, "month": 5, "day": 11},
-            "completedDays": [
-              {"year": 2025, "month": 5, "day": 10},
-              {"year": 2025, "month": 5, "day": 11}
-            ],
-            "sessionsByDay": [
-              {"year": 2025, "month": 5, "day": 11}, 2
-            ],
-            "unlockedBadges": ["ersteBuerste", "doppelPutzer"]
-          },
-          "settings": {
-            "mode": "twoMinutes",
-            "voiceEnabled": false,
-            "soundEnabled": true
-          }
-        }
-        """
+            {
+              "rewards": {
+                "coins": 4,
+                "completedSessions": 3,
+                "currentStreak": 2,
+                "bestStreak": 2,
+                "lastCompletedDay": {"year": 2025, "month": 5, "day": 11},
+                "completedDays": [
+                  {"year": 2025, "month": 5, "day": 10},
+                  {"year": 2025, "month": 5, "day": 11}
+                ],
+                "sessionsByDay": [
+                  {"year": 2025, "month": 5, "day": 11}, 2
+                ],
+                "unlockedBadges": ["ersteBuerste", "doppelPutzer"]
+              },
+              "settings": {
+                "mode": "twoMinutes",
+                "voiceEnabled": false,
+                "soundEnabled": true
+              }
+            }
+            """
         let decoded = try decode(AppProgress.self, from: legacy)
         XCTAssertEqual(decoded.schemaVersion, 1)
         XCTAssertEqual(decoded.rewards.coins, 4)
@@ -152,14 +155,14 @@ final class PersistenceHardeningTests: XCTestCase {
     // H5
     func testWorkshopDecodingIsLossyClampedAndCapped() throws {
         let valid = """
-        {"placements": [
-          {"id": "11111111-1111-1111-1111-111111111111", "badge": "ersteBuerste", "x": 0.4, "y": 0.6},
-          {"badge": "doublesNothing"},
-          {"id": "22222222-2222-2222-2222-222222222222", "badge": "doppelPutzer", "x": 9, "y": -9},
-          {"id": "33333333-3333-3333-3333-333333333333"},
-          {"id": "44444444-4444-4444-4444-444444444444", "badge": "dreiTage"}
-        ]}
-        """
+            {"placements": [
+              {"id": "11111111-1111-1111-1111-111111111111", "badge": "ersteBuerste", "x": 0.4, "y": 0.6},
+              {"badge": "doublesNothing"},
+              {"id": "22222222-2222-2222-2222-222222222222", "badge": "doppelPutzer", "x": 9, "y": -9},
+              {"id": "33333333-3333-3333-3333-333333333333"},
+              {"id": "44444444-4444-4444-4444-444444444444", "badge": "dreiTage"}
+            ]}
+            """
         let decoded = try decode(WorkshopState.self, from: valid)
         // Invalid badge entries (2 and 4) are dropped; the rest are kept.
         XCTAssertEqual(decoded.placements.count, 3)

@@ -1,5 +1,5 @@
-import SwiftUI
 import BrushCore
+import SwiftUI
 
 /// Parent settings, protected by `ParentGateView`.
 struct SettingsView: View {
@@ -223,10 +223,12 @@ struct SettingsView: View {
 
     private var tipsCard: some View {
         settingsCard(title: String(localized: "Tip for parents"), icon: "heart.fill") {
-            Text("Brushing twice a day for two minutes is better than once for three minutes. Brush together when you can and praise every round – even if it was not perfect. Milo is a motivation helper and does not replace a dental check-up.")
-                .scaledFont(14, weight: .medium, design: .rounded)
-                .foregroundStyle(Color.textTertiary)
-                .fixedSize(horizontal: false, vertical: true)
+            Text(
+                "Brushing twice a day for two minutes is better than once for three minutes. Brush together when you can and praise every round – even if it was not perfect. Milo is a motivation helper and does not replace a dental check-up."
+            )
+            .scaledFont(14, weight: .medium, design: .rounded)
+            .foregroundStyle(Color.textTertiary)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -234,11 +236,13 @@ struct SettingsView: View {
 
     private var privacyCard: some View {
         settingsCard(title: String(localized: "Privacy"), icon: "lock.shield.fill") {
-            Text("Everything stays on this device. No accounts, no advertising, no tracking services, no internet connection. Only progress, settings, the mosaic and Milo's wardrobe are stored. “Reset progress” deletes all data; deleting the app also removes everything.")
-                .scaledFont(14, weight: .medium, design: .rounded)
-                .foregroundStyle(Color.textTertiary)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("privacyCard")
+            Text(
+                "Everything stays on this device. No accounts, no advertising, no tracking services, no internet connection. Only progress, settings, the mosaic and Milo's wardrobe are stored. “Reset progress” deletes all data; deleting the app also removes everything."
+            )
+            .scaledFont(14, weight: .medium, design: .rounded)
+            .foregroundStyle(Color.textTertiary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("privacyCard")
         }
     }
 

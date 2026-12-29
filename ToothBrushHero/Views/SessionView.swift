@@ -1,7 +1,7 @@
-import SwiftUI
-import Foundation
-import UIKit
 import BrushCore
+import Foundation
+import SwiftUI
+import UIKit
 
 /// The brushing screen: timer ring, current zone, mouth map, pause overlay
 /// and (once finished) the celebration.
@@ -100,7 +100,8 @@ struct SessionView: View {
     /// Re-enabled on pause, finish, background and every exit path (#1).
     private func applyIdleTimer() {
         let inForeground = scenePhase != .background
-        let keepAwake = inForeground
+        let keepAwake =
+            inForeground
             && (orchestrator.snapshot.state == .running || orchestrator.reward != nil)
         if UIApplication.shared.isIdleTimerDisabled != keepAwake {
             UIApplication.shared.isIdleTimerDisabled = keepAwake
@@ -287,7 +288,9 @@ private struct SessionRingSection: View {
         .frame(width: 286, height: 286)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Brushing timer")
-        .accessibilityValue(String(format: String(localized: "Time left %@. %@. %@."), formattedTime(remaining), zoneName, gateText))
+        .accessibilityValue(
+            String(format: String(localized: "Time left %@. %@. %@."), formattedTime(remaining), zoneName, gateText)
+        )
         .accessibilityAddTraits(.updatesFrequently)
         .accessibilityIdentifier("timerRing")
     }
@@ -409,7 +412,10 @@ private struct SessionPauseOverlayView: View {
             return String(localized: "Coins and brushing days are only awarded when you finish the round.")
         }
         return String(
-            format: String(localized: "You have already brushed %@ of %@ minutes – great! Coins and brushing days are only awarded when you finish the round."),
+            format: String(
+                localized:
+                    "You have already brushed %@ of %@ minutes – great! Coins and brushing days are only awarded when you finish the round."
+            ),
             Self.format(elapsedSeconds),
             Self.format(totalSeconds)
         )

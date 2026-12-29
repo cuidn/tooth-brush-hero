@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import BrushCore
 
 final class OutfitTests: XCTestCase {
@@ -77,9 +78,9 @@ final class OutfitTests: XCTestCase {
 
         let tooMuch = MiloOutfit(head: .centurionHelmet, back: .purpleCloak, extra: .eagleStandard)
         let sanitized = tooMuch.sanitized(for: partial)
-        XCTAssertEqual(sanitized.head, .helmet)   // centurion needs streak 7
-        XCTAssertEqual(sanitized.back, .none)     // purple cloak needs streak 14
-        XCTAssertEqual(sanitized.extra, .none)    // eagle standard needs 30 sessions
+        XCTAssertEqual(sanitized.head, .helmet)  // centurion needs streak 7
+        XCTAssertEqual(sanitized.back, .none)  // purple cloak needs streak 14
+        XCTAssertEqual(sanitized.extra, .none)  // eagle standard needs 30 sessions
     }
 
     // O4

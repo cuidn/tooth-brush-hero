@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import ToothBrushHero
 
 /// Audio-session lifecycle tests using the injectable session wrapper (#15).
@@ -57,7 +58,7 @@ final class AudioCoordinatorTests: XCTestCase {
         let (coordinator, session, _) = makeCoordinator()
         coordinator.activateSession()
         session.errorToThrow = TestError.saveFailed
-        coordinator.deactivateSession() // throws internally, must not crash
+        coordinator.deactivateSession()  // throws internally, must not crash
         XCTAssertEqual(session.setActiveCalls.count, 1)
 
         // The session is treated as inactive: the next activation retries.

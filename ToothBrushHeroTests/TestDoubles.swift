@@ -1,5 +1,6 @@
-import Foundation
 import BrushCore
+import Foundation
+
 @testable import ToothBrushHero
 
 /// Controllable clock for unit tests (#14, #17). `uptime` is the monotonic
