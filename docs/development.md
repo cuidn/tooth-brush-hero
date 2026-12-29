@@ -218,6 +218,18 @@ Wall time is about the same (the two macOS jobs ran in parallel before), but a p
 waits for one scarce macOS runner instead of two, and docs-only changes wait for none. The Simulator
 UI tests (about 600 s) remain the dominant cost; see the test-quality ticket (#20).
 
+## Repository protection
+
+Configured on GitHub (not in the repository, so they are documented here):
+
+- Ruleset `protect-main` on the default branch: deletion and force-push blocked; changes need a
+  pull request (0 approvals, conversations resolved, squash merge only) and the `ci-required`
+  check. The repository admin (the maintainer) is a bypass actor for trivial maintenance pushes.
+- Repository: squash-merge only, head branches deleted on merge, auto-merge allowed.
+- Security: secret scanning with push protection, Dependabot alerts and security updates, private
+  vulnerability reporting (see [SECURITY.md](../SECURITY.md)); fork PR workflows from outside
+  contributors need approval; the maintainer is the only collaborator with write access.
+
 ## Releases and versioning
 
 Version numbers live in `project.yml` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`) and are
