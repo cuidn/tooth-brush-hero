@@ -116,6 +116,25 @@ within 1 s locally without the smoke test) and the job is about 4 min over. Meas
    now does the lookup off the main thread (started at launch and when Settings opens) and
    publishes the result.
 
+### Fast vs full tier on GitHub
+
+First measurement of the [CI test tiers](#ci-test-tiers) on `macos-15` (3 cores, Xcode 16.4,
+2026-12-30; **one run each**, and runner variance is 2-5x per phase, so read these as indicative,
+not as averages):
+
+| | `fast` (push to `main`, run 52631294913) | `full` (dispatch, run 52633046310) |
+| --- | ---: | ---: |
+| Whole workflow run | **501 s** | 978 s |
+| `ios-tests` job | 474 s | 952 s |
+| Simulator boot / build-for-testing / tests | 89 / 200 / 105 s | 109 / 222 / 360 s |
+| UI tests | 3 tests, 63 s | 16 tests (1 skipped), 280 s |
+| Device-SDK build / analyze / Release checks | skipped | 88 / 35 / 95 s |
+
+What the fast tier does not remove: about 300 s of simulator boot and compile with coverage, which
+is the floor on this runner. The UI suite grew from 11 to 16 tests and is now about 30 % of the full
+job (it was about 18 % of the 15-minute run measured before the tiers). Re-measure after a few more
+runs before changing the smoke list or the runner; see the [experiments below](#ci-runtime-experiments-12-what-did-not-help).
+
 ### CI runtime experiments (#12): what did not help
 
 `ci_ios_test.sh` records `simulator-boot`, `build-for-testing` and `tests` phase times and the
