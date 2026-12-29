@@ -310,7 +310,7 @@ struct MiloEagleStandardView: View {
                 )
                 .overlay(
                     Image(systemName: "laurel.leading")
-                        .font(.system(size: s * 0.10, weight: .bold))
+                        .font(Typography.fixed(size: s * 0.10, weight: .bold))
                         .foregroundStyle(Color.goldLight)
                 )
                 .offset(x: s * 0.035, y: s * 0.22)
@@ -327,7 +327,7 @@ struct MiloEagleStandardView: View {
                 Circle()
                     .strokeBorder(Color.bronzeDeep.opacity(0.45), lineWidth: max(1, s * 0.012))
                 Image(systemName: "bird.fill")
-                    .font(.system(size: s * 0.072, weight: .bold))
+                    .font(Typography.fixed(size: s * 0.072, weight: .bold))
                     .foregroundStyle(Color.ink)
             }
             .frame(width: s * 0.17, height: s * 0.17)

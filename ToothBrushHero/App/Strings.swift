@@ -39,13 +39,34 @@ enum Strings {
     }
 
     static func modeSubtitle(for schedule: BrushSchedule) -> String {
-        schedule.count >= 6 ? modeSubtitle(for: .threeMinutes) : modeSubtitle(for: .twoMinutes)
-    }
-
-    static func modeSubtitle(for mode: BrushMode) -> String {
-        mode == .threeMinutes
-            ? String(localized: "3 minutes · 6 areas")
-            : String(localized: "2 minutes · 4 areas")
+        let seconds = Int(min(ceil(schedule.totalDuration), Double(Int32.max)))
+        let minutes = seconds / 60
+        let remainder = seconds % 60
+        let duration: String
+        if minutes == 0 {
+            duration =
+                seconds == 1
+                ? String(localized: "1 second")
+                : String(format: String(localized: "%d seconds"), seconds)
+        } else if remainder == 0 {
+            duration =
+                minutes == 1
+                ? String(localized: "1 minute")
+                : String(format: String(localized: "%d minutes"), minutes)
+        } else {
+            let minuteText =
+                minutes == 1
+                ? String(localized: "1 minute")
+                : String(format: String(localized: "%d minutes"), minutes)
+            let secondText =
+                remainder == 1
+                ? String(localized: "1 second")
+                : String(format: String(localized: "%d seconds"), remainder)
+            duration = String(format: String(localized: "%@ %@"), minuteText, secondText)
+        }
+        return schedule.count == 1
+            ? String(format: String(localized: "%@ · 1 area"), duration)
+            : String(format: String(localized: "%@ · %d areas"), duration, schedule.count)
     }
 
     static func todayStatus(_ count: Int) -> String {

@@ -46,16 +46,23 @@ final class ScreenshotUITests: UITestCase {
         button.tap()
     }
 
-    private func solveParentGate(in app: XCUIApplication) {
+    private func solveParentGate(in app: XCUIApplication, accessibilitySize: Bool = false) {
         let question = app.staticTexts["parentGateQuestion"]
         XCTAssertTrue(question.appears(timeout: 15))
         let numbers = question.label.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
         XCTAssertEqual(numbers.count, 2)
         let field = app.textFields["parentGateField"]
         XCTAssertTrue(field.appears(timeout: 5))
+        if accessibilitySize {
+            app.swipeUp()
+        }
         field.tap()
-        field.typeText("\(numbers[0] * numbers[1])")
-        app.buttons["parentGateSubmit"].tap()
+        let answer = "\(numbers[0] * numbers[1])"
+        field.typeText(answer)
+        XCTAssertEqual(field.value as? String, answer)
+        let submit = app.buttons["parentGateSubmit"]
+        waitForHittable(submit)
+        submit.tap()
     }
 
     @MainActor
@@ -116,6 +123,26 @@ final class ScreenshotUITests: UITestCase {
         solveParentGate(in: app)
         XCTAssertTrue(app.switches["voiceToggle"].appears(timeout: 15))
         capture("settings")
+        app.terminate()
+
+        // The same screens at an accessibility text size.
+        app = launchApp(
+            reset: true, zoneSeconds: "30", contentSizeCategory: "UICTContentSizeCategoryAccessibilityL",
+            language: language, fast: false, seedWardrobe: true)
+        XCTAssertTrue(app.buttons["startButton"].appears(timeout: 20))
+        capture("home-accessibility")
+        tap(app, "rewardsButton")
+        XCTAssertTrue(app.buttons["workshopButton"].appears(timeout: 15))
+        waitForHittable(app.buttons["workshopButton"])
+        capture("rewards-accessibility")
+        app.terminate()
+        app = launchApp(
+            reset: false, zoneSeconds: "30", contentSizeCategory: "UICTContentSizeCategoryAccessibilityL",
+            language: language, fast: false, seedWardrobe: true)
+        tap(app, "parentsButton")
+        solveParentGate(in: app, accessibilitySize: true)
+        XCTAssertTrue(app.switches["voiceToggle"].appears(timeout: 15))
+        capture("settings-accessibility")
         app.terminate()
     }
 }

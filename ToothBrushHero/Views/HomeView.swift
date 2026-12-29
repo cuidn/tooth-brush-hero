@@ -3,6 +3,7 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let onStart: () -> Void
     /// Called when the child accepts the "Weiterputzen?" offer (#8).
     var onResume: (ActiveSessionRecord) -> Void = { _ in }
@@ -48,7 +49,9 @@ struct HomeView: View {
                 .scaledFont(16, weight: .bold)
                 .foregroundStyle(Color.terracotta)
             Text(Strings.appName)
-                .scaledFont(22, weight: .heavy, design: .rounded)
+                .scaledFont(22, weight: .heavy, design: .rounded, maxScale: 1.35)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
                 .foregroundStyle(Color.terracottaDeep)
             Text("SPQR")
                 .scaledFont(11, weight: .heavy, design: .serif)
@@ -217,13 +220,13 @@ struct HomeView: View {
     private func slotPill(title: String, icon: String, done: Bool, identifier: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
-                .font(.system(size: 14, weight: .bold))
+                .font(Typography.fixed(size: 14, weight: .bold))
                 .foregroundStyle(done ? Color.laurel : Color.textTertiary)
             Text(title)
                 .scaledFont(14, weight: .bold, design: .rounded)
                 .foregroundStyle(Color.ink)
             Image(systemName: done ? "checkmark.circle.fill" : "circle")
-                .font(.system(size: 14, weight: .bold))
+                .font(Typography.fixed(size: 14, weight: .bold))
                 .foregroundStyle(done ? Color.laurel : Color.terracotta.opacity(0.35))
         }
         .padding(.horizontal, 14)
@@ -322,11 +325,11 @@ struct HomeView: View {
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Strings.startButton)
-                        .scaledFont(22, weight: .heavy, design: .rounded)
-                        .lineLimit(1)
+                        .scaledFont(22, weight: .heavy, design: .rounded, maxScale: 1.35)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                         .minimumScaleFactor(0.8)
                     Text(Strings.modeSubtitle(for: model.schedule))
-                        .scaledFont(14, weight: .semibold, design: .rounded)
+                        .scaledFont(14, weight: .semibold, design: .rounded, maxScale: 1.35)
                         .opacity(0.9)
                 }
                 Spacer(minLength: 0)
@@ -338,11 +341,7 @@ struct HomeView: View {
             .frame(maxWidth: .infinity, minHeight: 84)
             .foregroundStyle(Color.white)
             .background(
-                LinearGradient(
-                    colors: [Color.terracotta, Color.terracottaDeep],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                ),
+                buttonGradient(colors: [Color.terracotta, Color.terracottaDeep]),
                 in: RoundedRectangle(cornerRadius: 28, style: .continuous)
             )
             .shadow(color: Color.terracotta.opacity(0.35), radius: 14, x: 0, y: 8)
@@ -354,43 +353,15 @@ struct HomeView: View {
 
     private var navRow: some View {
         HStack(spacing: 12) {
-            NavigationLink(value: HomeRoute.rewards) {
-                HStack(spacing: 8) {
-                    Image(systemName: "trophy.fill")
-                        .foregroundStyle(Color.gold)
-                    Text("Rewards")
-                        .scaledFont(16, weight: .bold, design: .rounded)
-                        .foregroundStyle(Color.ink)
-                }
-                .frame(maxWidth: .infinity, minHeight: 54)
-                .background(
-                    Color.white,
-                    in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-                )
-                .shadow(color: Color.ink.opacity(0.07), radius: 10, x: 0, y: 5)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("rewardsButton")
-
-            NavigationLink(value: HomeRoute.settings) {
-                HStack(spacing: 8) {
-                    Image(systemName: "gearshape.fill")
-                        .foregroundStyle(Color.textSecondary)
-                    Text("Parents")
-                        .scaledFont(16, weight: .bold, design: .rounded)
-                        .foregroundStyle(Color.ink)
-                }
-                .frame(maxWidth: .infinity, minHeight: 54)
-                .background(
-                    Color.white,
-                    in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-                )
-                .shadow(color: Color.ink.opacity(0.07), radius: 10, x: 0, y: 5)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("parentsButton")
+            NavPill(
+                route: .rewards, symbol: "trophy.fill", title: String(localized: "Rewards"),
+                tint: .gold, identifier: "rewardsButton")
+            NavPill(
+                route: .settings, symbol: "gearshape.fill", title: String(localized: "Parents"),
+                tint: .textSecondary, identifier: "parentsButton")
         }
     }
+
 }
 
 private struct SpeechBubble: View {
@@ -409,5 +380,36 @@ private struct SpeechBubble: View {
             )
             .shadow(color: Color.ink.opacity(0.07), radius: 8, x: 0, y: 4)
             .accessibilityIdentifier("greetingText")
+    }
+}
+
+private struct NavPill: View {
+    let route: HomeRoute
+    let symbol: String
+    let title: String
+    let tint: Color
+    let identifier: String
+
+    var body: some View {
+        NavigationLink(value: route) {
+            HStack(spacing: 8) {
+                Image(systemName: symbol).foregroundStyle(tint)
+                Text(title)
+                    .scaledFont(16, weight: .bold, design: .rounded, maxScale: 1.35)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .foregroundStyle(Color.ink)
+            }
+            .frame(maxWidth: .infinity, minHeight: 54)
+            .card(radius: 20, shadowOpacity: 0.07, shadowRadius: 10, shadowY: 5)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(identifier)
+    }
+}
+
+#Preview("Navigation pill") {
+    NavigationStack {
+        NavPill(route: .rewards, symbol: "trophy.fill", title: "Rewards", tint: .gold, identifier: "rewardsButton")
     }
 }

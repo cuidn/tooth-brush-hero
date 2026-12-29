@@ -72,7 +72,7 @@ final class HomeAndSettingsUITests: UITestCase {
 
         // Relaunch WITHOUT reset to verify persistence.
         app.terminate()
-        let relaunched = launchApp(reset: false)
+        let relaunched = launchApp(reset: false, zoneSeconds: "30")
 
         let startButton = relaunched.buttons["startButton"]
         XCTAssertTrue(startButton.appears(timeout: 15))
@@ -177,6 +177,7 @@ final class HomeAndSettingsUITests: UITestCase {
         let startEn = english.buttons["startButton"]
         XCTAssertTrue(startEn.appears(timeout: 15))
         XCTAssertTrue(startEn.label.contains("Start brushing"), "Unexpected English start label: \(startEn.label)")
+        XCTAssertTrue(startEn.label.contains("6 seconds · 6 areas"), "Unexpected schedule: \(startEn.label)")
         XCTAssertTrue(english.buttons["parentsButton"].label.contains("Parents"))
         waitForLabel(english.staticTexts["todayStatus"], toEqual: "Not brushed yet today")
         english.terminate()
@@ -185,6 +186,7 @@ final class HomeAndSettingsUITests: UITestCase {
         let startZh = chinese.buttons["startButton"]
         XCTAssertTrue(startZh.appears(timeout: 15))
         XCTAssertTrue(startZh.label.contains("开始刷牙"), "Unexpected Chinese start label: \(startZh.label)")
+        XCTAssertTrue(startZh.label.contains("6 秒 · 6 个区域"), "Unexpected schedule: \(startZh.label)")
         XCTAssertTrue(chinese.buttons["parentsButton"].label.contains("家长"))
         waitForLabel(chinese.staticTexts["todayStatus"], toEqual: "今天还没刷牙")
         chinese.terminate()

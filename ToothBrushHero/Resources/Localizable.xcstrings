@@ -188,6 +188,55 @@
         }
       }
     },
+    "1 second": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "1 Sekunde" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "1 秒" } }
+      }
+    },
+    "%d seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%d Sekunden" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%d 秒" } }
+      }
+    },
+    "1 minute": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "1 Minute" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "1 分钟" } }
+      }
+    },
+    "%d minutes": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%d Minuten" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%d 分钟" } }
+      }
+    },
+    "%@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%1$@ %2$@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ %2$@" } }
+      }
+    },
+    "%@ · 1 area": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%@ · 1 Bereich" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ · 1 个区域" } }
+      }
+    },
+    "%@ · %d areas": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%1$@ · %2$d Bereiche" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ · %2$d 个区域" } }
+      }
+    },
     "3 minutes · 6 areas": {
       "extractionState": "manual",
       "localizations": {

@@ -37,7 +37,7 @@ struct ParentGateView: View {
                             .fill(Color.terracotta.opacity(0.12))
                             .frame(width: 96, height: 96)
                         Image(systemName: "lock.shield.fill")
-                            .font(.system(size: 42, weight: .bold))
+                            .scaledFont(42, weight: .bold)
                             .foregroundStyle(Color.terracotta)
                     }
                     .accessibilityHidden(true)
@@ -164,14 +164,7 @@ struct ParentGateView: View {
                     minHeight: 60
                 )
                 .background(
-                    LinearGradient(
-                        colors: [
-                            Color.terracotta.opacity(0.94),
-                            Color.terracotta,
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
+                    buttonGradient(colors: [Color.terracotta.opacity(0.94), Color.terracotta]),
                     in: RoundedRectangle(cornerRadius: 18, style: .continuous)
                 )
                 .shadow(

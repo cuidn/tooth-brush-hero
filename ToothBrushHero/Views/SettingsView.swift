@@ -115,25 +115,12 @@ struct SettingsView: View {
 
     private var voiceCard: some View {
         settingsCard(title: String(localized: "Spoken guidance"), icon: "speaker.wave.2.fill") {
-            Toggle(
-                isOn: Binding(
-                    get: { model.settings.voiceEnabled },
-                    set: { model.setVoiceEnabled($0) }
-                )
-            ) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Voice guidance")
-                        .scaledFont(16, weight: .bold, design: .rounded)
-                        .foregroundStyle(Color.ink)
-                    Text("Tells you which area to brush.")
-                        .scaledFont(13, weight: .medium, design: .rounded)
-                        .foregroundStyle(Color.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .tint(Color.terracotta)
-            .accessibilityIdentifier("voiceToggle")
-
+            SettingsToggle(
+                title: String(localized: "Voice guidance"),
+                detail: String(localized: "Tells you which area to brush."),
+                identifier: "voiceToggle",
+                isOn: Binding(get: { model.settings.voiceEnabled }, set: { model.setVoiceEnabled($0) })
+            )
             if !model.isVoiceAvailable {
                 Text(Strings.voiceUnavailableHint)
                     .scaledFont(13, weight: .medium, design: .rounded)
@@ -146,47 +133,23 @@ struct SettingsView: View {
 
     private var soundCard: some View {
         settingsCard(title: String(localized: "Tones"), icon: "bell.fill") {
-            Toggle(
-                isOn: Binding(
-                    get: { model.settings.soundEnabled },
-                    set: { model.setSoundEnabled($0) }
-                )
-            ) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Transition sounds and fanfare")
-                        .scaledFont(16, weight: .bold, design: .rounded)
-                        .foregroundStyle(Color.ink)
-                    Text("Short sounds when changing areas and at the end.")
-                        .scaledFont(13, weight: .medium, design: .rounded)
-                        .foregroundStyle(Color.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .tint(Color.terracotta)
-            .accessibilityIdentifier("soundToggle")
+            SettingsToggle(
+                title: String(localized: "Transition sounds and fanfare"),
+                detail: String(localized: "Short sounds when changing areas and at the end."),
+                identifier: "soundToggle",
+                isOn: Binding(get: { model.settings.soundEnabled }, set: { model.setSoundEnabled($0) })
+            )
         }
     }
 
     private var musicCard: some View {
         settingsCard(title: String(localized: "Music"), icon: "music.note") {
-            Toggle(
-                isOn: Binding(
-                    get: { model.settings.musicEnabled },
-                    set: { model.setMusicEnabled($0) }
-                )
-            ) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Roman March")
-                        .scaledFont(16, weight: .bold, design: .rounded)
-                        .foregroundStyle(Color.ink)
-                    Text("Plays in the background while brushing and sets the pace.")
-                        .scaledFont(13, weight: .medium, design: .rounded)
-                        .foregroundStyle(Color.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .tint(Color.terracotta)
-            .accessibilityIdentifier("musicToggle")
+            SettingsToggle(
+                title: String(localized: "Roman March"),
+                detail: String(localized: "Plays in the background while brushing and sets the pace."),
+                identifier: "musicToggle",
+                isOn: Binding(get: { model.settings.musicEnabled }, set: { model.setMusicEnabled($0) })
+            )
         }
     }
 
@@ -280,3 +243,48 @@ struct SettingsView: View {
         .card(radius: 24)
     }
 }
+
+private struct SettingsToggle: View {
+    let title: String
+    let detail: String
+    let identifier: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Toggle(isOn: $isOn) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .typography(Typography.controlTitle)
+                    .foregroundStyle(Color.ink)
+                Text(detail)
+                    .typography(Typography.detail)
+                    .foregroundStyle(Color.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .tint(Color.terracotta)
+        .accessibilityIdentifier(identifier)
+    }
+}
+
+#Preview("Settings toggle") {
+    SettingsToggle(
+        title: "Voice guidance", detail: "Tells you which area to brush.", identifier: "voiceToggle",
+        isOn: .constant(true)
+    )
+    .padding()
+}
+
+#if DEBUG
+    #Preview("Settings") {
+        NavigationStack { SettingsView().environmentObject(AppModel(store: SettingsPreviewStore())) }
+    }
+
+    private final class SettingsPreviewStore: ProgressStore {
+        private var progress = AppProgress()
+
+        func load() throws -> AppProgress { progress }
+        func save(_ progress: AppProgress) throws { self.progress = progress }
+        func reset() { progress = AppProgress() }
+    }
+#endif

@@ -87,7 +87,7 @@ private struct ZoneTile: View {
                     .overlay(alignment: .topTrailing) {
                         if completed {
                             Image(systemName: "checkmark.circle.fill")
-                                .font(.system(size: 22, weight: .bold))
+                                .font(Typography.fixed(size: 22, weight: .bold))
                                 .foregroundStyle(Color.white, Color.laurel)
                                 .padding(2)
                         } else {
@@ -126,7 +126,7 @@ private struct ZoneTile: View {
 
     private var gateBadge: some View {
         Text("\(gateNumber)")
-            .font(.system(size: 11, weight: .heavy, design: .rounded))
+            .scaledFont(11, weight: .heavy, design: .rounded, maxScale: 1.35)
             .foregroundStyle(completed ? Color.white : Color.bronzeDeep)
             .frame(width: 18, height: 18)
             .background(

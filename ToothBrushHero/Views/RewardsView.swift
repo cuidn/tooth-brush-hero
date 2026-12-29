@@ -5,6 +5,7 @@ import SwiftUI
 /// Coin balance, streak stats, Roman trophy album and the last 14 brushing days.
 struct RewardsView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let badgeColumns = [
         GridItem(.flexible(), spacing: 12),
@@ -36,7 +37,7 @@ struct RewardsView: View {
             .scrollIndicators(.hidden)
         }
         .navigationTitle("Rewards")
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(dynamicTypeSize.isAccessibilitySize ? .inline : .large)
     }
 
     // MARK: - Coins
@@ -65,39 +66,19 @@ struct RewardsView: View {
 
     private var statsRow: some View {
         HStack(spacing: 12) {
-            statCard(
+            RewardStatCard(
                 icon: "flame.fill",
                 tint: Color.bronze,
                 title: String(localized: "Days in a row"),
                 value: model.activeStreak
             )
-            statCard(
+            RewardStatCard(
                 icon: "crown.fill",
                 tint: Color.gold,
                 title: String(localized: "Record"),
                 value: model.bestStreak
             )
         }
-    }
-
-    private func statCard(icon: String, tint: Color, title: String, value: Int) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                Image(systemName: icon)
-                    .foregroundStyle(tint)
-                Text(title)
-                    .scaledFont(13, weight: .bold, design: .rounded)
-                    .foregroundStyle(Color.textSecondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            Text("\(value)")
-                .scaledFont(34, weight: .heavy, design: .rounded)
-                .foregroundStyle(Color.ink)
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .card(radius: 22)
     }
 
     // MARK: - Mosaic workshop
@@ -122,8 +103,7 @@ struct RewardsView: View {
                     Text("Design your Roman mosaic with your trophies.")
                         .scaledFont(13, weight: .semibold, design: .rounded)
                         .foregroundStyle(Color.textSecondary)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
@@ -283,4 +263,36 @@ private struct DayCell: View {
         let evening = eveningDone ? String(localized: "evenings done") : String(localized: "evenings open")
         return String(format: String(localized: "%@, day %d: %@, %@"), weekday, day.day, morning, evening)
     }
+}
+
+private struct RewardStatCard: View {
+    let icon: String
+    let tint: Color
+    let title: String
+    let value: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: icon)
+                    .foregroundStyle(tint)
+                Text(title)
+                    .scaledFont(13, weight: .bold, design: .rounded)
+                    .foregroundStyle(Color.textSecondary)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+            }
+            Text("\(value)")
+                .scaledFont(34, weight: .heavy, design: .rounded)
+                .foregroundStyle(Color.ink)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(radius: 22)
+    }
+
+}
+
+#Preview("Reward stat") {
+    RewardStatCard(icon: "flame.fill", tint: .bronze, title: "Days in a row", value: 3).padding()
 }

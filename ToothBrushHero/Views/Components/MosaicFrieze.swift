@@ -88,7 +88,7 @@ private struct MosaicCover: View {
         )
         .overlay {
             Image(systemName: isActive ? "shield.fill" : "lock.fill")
-                .font(.system(size: 14, weight: .bold))
+                .font(Typography.fixed(size: 14, weight: .bold))
                 .foregroundStyle(Color.ivory.opacity(isActive ? 0.95 : 0.5))
                 .shadow(color: Color.ink.opacity(0.4), radius: 2, x: 0, y: 1)
         }
