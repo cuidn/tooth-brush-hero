@@ -16,7 +16,7 @@ before changing anything; it is the source of truth for conventions and workflow
 - Languages: **English is the source language**, with German (`de`) and Simplified Chinese
   (`zh-Hans`) translations in String Catalogs. TTS follows the app language (`de-DE`, `en-US`,
   `zh-CN`).
-- Tests at time of writing: 155 BrushCore, 98 app unit, 15 UI tests. Floors: BrushCore ≥ 90 % line
+- Tests at time of writing: 155 BrushCore, 133 app unit, 15 UI tests. Floors: BrushCore ≥ 90 % line
   coverage, app logic ≥ 90 % (`scripts/ci_coverage_core.sh`, `scripts/ci_coverage_ios.sh`).
 - The repository is public and MIT-licensed. Everything committed is visible to everyone.
 
@@ -25,7 +25,7 @@ before changing anything; it is the source of truth for conventions and workflow
 | Path | Purpose |
 | --- | --- |
 | `BrushCore/` | Pure domain package and its tests |
-| `ToothBrushHero/App/` | `AppModel`, `SessionOrchestrator`, `AppClock`, `LaunchOptions`, `Strings` |
+| `ToothBrushHero/App/` | `AppModel`/observable stores, `ProgressRepository`, `AppDateContext`, `SessionOrchestrator`, `AppClock`, `LaunchOptions`, `Strings` |
 | `ToothBrushHero/Services/` | `SpeechCoach`, `AudioCoordinator`, `PlaybackProtocols`, haptics |
 | `ToothBrushHero/Views/` | Screens and reusable components |
 | `ToothBrushHero/Resources/` | Assets, sounds, `Localizable.xcstrings`, `InfoPlist.xcstrings` |

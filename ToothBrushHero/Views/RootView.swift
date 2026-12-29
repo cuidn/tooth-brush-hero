@@ -16,7 +16,7 @@ private struct SessionRequest: Identifiable {
 }
 
 struct RootView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(AppModel.self) private var model
     @State private var sessionRequest: SessionRequest?
 
     var body: some View {
@@ -24,14 +24,14 @@ struct RootView: View {
             HomeView(
                 onStart: {
                     // Starting fresh abandons a pending resumed session.
-                    model.clearActiveSession()
+                    model.sessionRecovery.clearActiveSession()
                     sessionRequest = SessionRequest(restoring: nil)
                 },
                 onResume: { record in
                     sessionRequest = SessionRequest(restoring: record)
                 },
                 onDiscardResume: {
-                    model.clearActiveSession()
+                    model.sessionRecovery.clearActiveSession()
                 }
             )
             .navigationDestination(for: HomeRoute.self) { route in
@@ -46,8 +46,8 @@ struct RootView: View {
             }
         }
         .overlay {
-            if !model.progress.onboardingCompleted {
-                OnboardingView { model.completeOnboarding() }
+            if !model.settings.onboardingCompleted {
+                OnboardingView { model.settings.completeOnboarding() }
                     .transition(.opacity)
             }
         }
@@ -61,16 +61,16 @@ struct RootView: View {
                 haptics: model.haptics,
                 onActiveSessionChanged: { record in
                     if let record {
-                        model.setActiveSession(record)
+                        model.sessionRecovery.setActiveSession(record)
                     } else {
-                        model.clearActiveSession()
+                        model.sessionRecovery.clearActiveSession()
                     }
                 },
                 completeSession: { finishDate in
-                    model.completeSession(at: finishDate)
+                    model.rewards.completeSession(at: finishDate)
                 }
             )
-            .environmentObject(model)
+            .environment(model)
         }
     }
 }

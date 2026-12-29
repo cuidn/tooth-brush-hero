@@ -4,7 +4,7 @@ import SwiftUI
 /// Free-play "Mosaik-Werkstatt": place unlocked trophy stickers on a Roman
 /// mosaic arena. No scoring, no time limit – the layout is persisted.
 struct MosaicWorkshopView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(AppModel.self) private var model
     @State private var showClearConfirmation = false
 
     /// Deterministic spots so repeated taps never pile up on one point.
@@ -44,7 +44,7 @@ struct MosaicWorkshopView: View {
             Button("Clear all", role: .destructive) {
                 model.haptics.button()
                 withAnimation(.easeInOut(duration: 0.25)) {
-                    model.clearWorkshop()
+                    model.workshop.clear()
                 }
             }
             Button("Cancel", role: .cancel) {}
@@ -72,11 +72,11 @@ struct MosaicWorkshopView: View {
                             canvasSize: geo.size,
                             haptics: model.haptics,
                             onMove: { id, x, y in
-                                model.moveSticker(id, toX: x, y: y)
+                                model.workshop.move(id: id, toX: x, y: y)
                             },
                             onRemove: { id in
                                 withAnimation(.easeInOut(duration: 0.2)) {
-                                    model.removeSticker(id)
+                                    model.workshop.remove(id: id)
                                 }
                             }
                         )
@@ -102,7 +102,7 @@ struct MosaicWorkshopView: View {
                 .scaledFont(20, weight: .heavy, design: .rounded)
                 .foregroundStyle(Color.ink)
 
-            if model.unlockedBadgeList.isEmpty {
+            if model.rewards.unlockedBadgeList.isEmpty {
                 Text("No stickers yet. Brush your teeth once first – then you will get your first sticker!")
                     .scaledFont(15, weight: .semibold, design: .rounded)
                     .foregroundStyle(Color.textSecondary)
@@ -110,7 +110,7 @@ struct MosaicWorkshopView: View {
             } else {
                 ScrollView(.horizontal) {
                     HStack(spacing: 6) {
-                        ForEach(model.unlockedBadgeList, id: \.self) { badge in
+                        ForEach(model.rewards.unlockedBadgeList, id: \.self) { badge in
                             trayBadge(badge)
                         }
                     }
@@ -129,7 +129,7 @@ struct MosaicWorkshopView: View {
             model.haptics.button()
             let spot = Self.spawnSpots[placements.count % Self.spawnSpots.count]
             withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-                _ = model.placeSticker(badge, atX: spot.x, y: spot.y)
+                _ = model.workshop.place(badge, atX: spot.x, y: spot.y)
             }
         } label: {
             VStack(spacing: 6) {

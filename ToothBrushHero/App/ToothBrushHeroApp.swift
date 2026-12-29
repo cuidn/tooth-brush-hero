@@ -2,17 +2,17 @@ import SwiftUI
 
 @main
 struct ToothBrushHeroApp: App {
-    @StateObject private var model = AppModel()
+    @State private var model = AppModel()
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .modifier(MotionPreference(forced: model.forcesReducedMotion))
-                .environmentObject(model)
+                .environment(model)
                 .preferredColorScheme(.light)
                 .tint(Color.terracotta)
                 // Warm the TTS voice lookup in the background at launch.
-                .task { await model.refreshVoiceAvailability() }
+                .task { await model.settings.refreshVoiceAvailability() }
         }
     }
 }

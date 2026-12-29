@@ -86,16 +86,16 @@ final class AppModelTests: XCTestCase {
     func testVoiceSettingTogglesSpeechAndStopsWhenDisabled() {
         let (model, _, speech, _, _, store) = makeModel()
 
-        model.setVoiceEnabled(false)
+        model.settings.setVoiceEnabled(false)
         XCTAssertFalse(model.settings.voiceEnabled)
         XCTAssertFalse(speech.enabled)
         XCTAssertEqual(speech.calls, ["stop"])
         XCTAssertFalse(store.stored.settings.voiceEnabled)
 
-        model.setVoiceEnabled(false)  // no-op
+        model.settings.setVoiceEnabled(false)  // no-op
         XCTAssertEqual(store.saveCount, 1)
 
-        model.setVoiceEnabled(true)
+        model.settings.setVoiceEnabled(true)
         XCTAssertTrue(speech.enabled)
         XCTAssertTrue(store.stored.settings.voiceEnabled)
         XCTAssertEqual(store.saveCount, 2)
@@ -105,16 +105,16 @@ final class AppModelTests: XCTestCase {
     func testSoundAndMusicSettingsForwardToAudio() {
         let (model, _, _, audio, _, store) = makeModel()
 
-        model.setSoundEnabled(false)
+        model.settings.setSoundEnabled(false)
         XCTAssertFalse(audio.enabled)
         XCTAssertFalse(store.stored.settings.soundEnabled)
 
-        model.setMusicEnabled(false)
+        model.settings.setMusicEnabled(false)
         XCTAssertFalse(audio.musicEnabled)
         XCTAssertTrue(audio.calls.contains("setMusicEnabled:false"))
         XCTAssertFalse(store.stored.settings.musicEnabled)
 
-        model.setMusicEnabled(true)
+        model.settings.setMusicEnabled(true)
         XCTAssertTrue(audio.musicEnabled)
         XCTAssertTrue(audio.calls.contains("setMusicEnabled:true"))
         XCTAssertTrue(store.stored.settings.musicEnabled)
@@ -140,14 +140,14 @@ final class AppModelTests: XCTestCase {
         let speech = FakeSpeech()
         speech.voiceAvailable = false
         let (model, _, _, _, _, _) = makeModel(speech: speech)
-        XCTAssertTrue(model.isVoiceAvailable, "No hint until the lookup has completed")
+        XCTAssertTrue(model.settings.isVoiceAvailable, "No hint until the lookup has completed")
 
-        await model.refreshVoiceAvailability()
-        XCTAssertFalse(model.isVoiceAvailable)
+        await model.settings.refreshVoiceAvailability()
+        XCTAssertFalse(model.settings.isVoiceAvailable)
 
         speech.voiceAvailable = true
-        await model.refreshVoiceAvailability()
-        XCTAssertTrue(model.isVoiceAvailable, "A newly installed voice clears the hint")
+        await model.settings.refreshVoiceAvailability()
+        XCTAssertTrue(model.settings.isVoiceAvailable, "A newly installed voice clears the hint")
     }
 
     // MARK: - Rewards / persistence
@@ -159,8 +159,8 @@ final class AppModelTests: XCTestCase {
 
         XCTAssertEqual(reward.coinsEarned, 1)
         XCTAssertEqual(reward.newBadges, [.ersteBuerste])
-        XCTAssertEqual(model.coins, 1)
-        XCTAssertEqual(model.bestStreak, 1)
+        XCTAssertEqual(model.rewards.coins, 1)
+        XCTAssertEqual(model.rewards.bestStreak, 1)
         XCTAssertEqual(store.stored.rewards.coins, 1)
         XCTAssertEqual(store.stored.rewards.completedSessions, 1)
         XCTAssertEqual(store.saveCount, 1)
@@ -184,12 +184,12 @@ final class AppModelTests: XCTestCase {
         let (model, _, _, _, _, _) = makeModel(store: store)
         store.saveError = TestError.saveFailed
 
-        model.setMode(.twoMinutes)
+        model.settings.setMode(.twoMinutes)
         XCTAssertEqual(store.saveCount, 1)
         XCTAssertNotNil(model.storageWarning)
         XCTAssertEqual(model.storageWarning, Strings.saveWarning)
         // A later failure keeps the first warning valid.
-        model.setMode(.threeMinutes)
+        model.settings.setMode(.threeMinutes)
         XCTAssertEqual(model.storageWarning, Strings.saveWarning)
     }
 
@@ -200,7 +200,9 @@ final class AppModelTests: XCTestCase {
         let (model, _, _, _, _, _) = makeModel(store: store)
 
         XCTAssertEqual(store.loadCount, 1)
-        XCTAssertEqual(model.progress, AppProgress())
+        XCTAssertEqual(model.rewards.state, RewardState())
+        XCTAssertEqual(model.settings.mode, AppSettings().mode)
+        XCTAssertFalse(model.settings.onboardingCompleted)
         XCTAssertNotNil(model.storageWarning)
         XCTAssertEqual(model.storageWarning, Strings.loadWarning)
     }
@@ -215,29 +217,29 @@ final class AppModelTests: XCTestCase {
         let store = FakeStore()
         let (model, _, _, _, _, _) = makeModel(progress: progress, store: store)
 
-        XCTAssertEqual(model.unlockedBadgeList, [.ersteBuerste, .dreiTage])
+        XCTAssertEqual(model.rewards.unlockedBadgeList, [.ersteBuerste, .dreiTage])
 
-        model.setMode(.twoMinutes)
+        model.settings.setMode(.twoMinutes)
         XCTAssertEqual(store.stored.settings.mode, .twoMinutes)
 
-        let placement = model.placeSticker(.ersteBuerste, atX: 0.4, y: 0.4)
+        let placement = model.workshop.place(.ersteBuerste, atX: 0.4, y: 0.4)
         XCTAssertNotNil(placement)
         XCTAssertEqual(model.workshop.placements.count, 1)
         XCTAssertEqual(store.stored.workshop.placements.count, 1)
         // A locked badge cannot be placed.
-        XCTAssertNil(model.placeSticker(.siebenTage, atX: 0.2, y: 0.2))
+        XCTAssertNil(model.workshop.place(.siebenTage, atX: 0.2, y: 0.2))
         XCTAssertEqual(store.stored.workshop.placements.count, 1)
 
         if let placement {
-            model.moveSticker(placement.id, toX: 0.6, y: 0.7)
+            model.workshop.move(id: placement.id, toX: 0.6, y: 0.7)
             XCTAssertEqual(store.stored.workshop.placements.first?.x ?? 0, 0.6, accuracy: 0.0001)
             XCTAssertEqual(store.stored.workshop.placements.first?.y ?? 0, 0.7, accuracy: 0.0001)
-            model.removeSticker(placement.id)
+            model.workshop.remove(id: placement.id)
             XCTAssertTrue(store.stored.workshop.placements.isEmpty)
         }
 
-        XCTAssertNotNil(model.placeSticker(.ersteBuerste, atX: 0.5, y: 0.5))
-        model.clearWorkshop()
+        XCTAssertNotNil(model.workshop.place(.ersteBuerste, atX: 0.5, y: 0.5))
+        model.workshop.clear()
         XCTAssertTrue(store.stored.workshop.placements.isEmpty)
     }
 
@@ -245,9 +247,9 @@ final class AppModelTests: XCTestCase {
     func testOutfitSelectionRespectsUnlockAndPersists() {
         let lockedStore = FakeStore()
         let (lockedModel, _, _, _, _, _) = makeModel(store: lockedStore)
-        XCTAssertFalse(lockedModel.selectHeadgear(.laurel))
-        XCTAssertFalse(lockedModel.selectBackgear(.purpleCloak))
-        XCTAssertFalse(lockedModel.selectExtragear(.eagleStandard))
+        XCTAssertFalse(lockedModel.wardrobe.selectHeadgear(.laurel))
+        XCTAssertFalse(lockedModel.wardrobe.selectBackgear(.purpleCloak))
+        XCTAssertFalse(lockedModel.wardrobe.selectExtragear(.eagleStandard))
         XCTAssertEqual(lockedStore.saveCount, 0)
 
         var progress = AppProgress()
@@ -256,17 +258,17 @@ final class AppModelTests: XCTestCase {
         let store = FakeStore()
         let (model, _, _, _, _, _) = makeModel(progress: progress, store: store)
 
-        XCTAssertTrue(model.selectHeadgear(.laurel))
+        XCTAssertTrue(model.wardrobe.selectHeadgear(.laurel))
         XCTAssertEqual(store.stored.outfit.head, .laurel)
-        XCTAssertTrue(model.selectBackgear(.purpleCloak))
+        XCTAssertTrue(model.wardrobe.selectBackgear(.purpleCloak))
         XCTAssertEqual(store.stored.outfit.back, .purpleCloak)
-        XCTAssertTrue(model.selectExtragear(.eagleStandard))
+        XCTAssertTrue(model.wardrobe.selectExtragear(.eagleStandard))
         XCTAssertEqual(store.stored.outfit.extra, .eagleStandard)
         let saves = store.saveCount
         // Selecting the current item again is a no-op.
-        XCTAssertTrue(model.selectHeadgear(.laurel))
+        XCTAssertTrue(model.wardrobe.selectHeadgear(.laurel))
         XCTAssertEqual(store.saveCount, saves)
-        XCTAssertEqual(model.outfit.head, .laurel)
+        XCTAssertEqual(model.wardrobe.outfit.head, .laurel)
     }
 
     @MainActor
@@ -275,8 +277,8 @@ final class AppModelTests: XCTestCase {
         progress.outfit.head = .laurel
         progress.outfit.back = .purpleCloak
         let (model, _, _, _, _, _) = makeModel(progress: progress)
-        XCTAssertEqual(model.outfit.head, .helmet)
-        XCTAssertEqual(model.outfit.back, .none)
+        XCTAssertEqual(model.wardrobe.outfit.head, .helmet)
+        XCTAssertEqual(model.wardrobe.outfit.back, .none)
     }
 
     @MainActor
@@ -289,7 +291,9 @@ final class AppModelTests: XCTestCase {
 
         model.resetProgress()
         XCTAssertEqual(store.resetCount, 1)
-        XCTAssertEqual(model.progress, AppProgress())
+        XCTAssertEqual(model.rewards.state, RewardState())
+        XCTAssertEqual(model.settings.mode, AppSettings().mode)
+        XCTAssertFalse(model.settings.onboardingCompleted)
         XCTAssertNil(model.storageWarning)
         XCTAssertTrue(speech.calls.contains("stop"))
         XCTAssertTrue(audio.calls.contains("stopMarch"))
@@ -301,14 +305,14 @@ final class AppModelTests: XCTestCase {
     @MainActor
     func testOnboardingIsPendingOnFirstLaunchAndPersistsWhenCompleted() {
         let (model, _, _, _, _, store) = makeModel()
-        XCTAssertFalse(model.progress.onboardingCompleted)
+        XCTAssertFalse(model.settings.onboardingCompleted)
 
-        model.completeOnboarding()
-        XCTAssertTrue(model.progress.onboardingCompleted)
+        model.settings.completeOnboarding()
+        XCTAssertTrue(model.settings.onboardingCompleted)
         XCTAssertTrue(store.stored.onboardingCompleted)
         XCTAssertEqual(store.saveCount, 1)
 
-        model.completeOnboarding()
+        model.settings.completeOnboarding()
         XCTAssertEqual(store.saveCount, 1, "completing twice must not save twice")
     }
 
@@ -318,11 +322,11 @@ final class AppModelTests: XCTestCase {
         progress.onboardingCompleted = true
         let (model, _, _, _, _, store) = makeModel(progress: progress)
 
-        model.replayOnboarding()
-        XCTAssertFalse(model.progress.onboardingCompleted)
+        model.settings.replayOnboarding()
+        XCTAssertFalse(model.settings.onboardingCompleted)
         XCTAssertFalse(store.stored.onboardingCompleted)
 
-        model.replayOnboarding()
+        model.settings.replayOnboarding()
         XCTAssertEqual(store.saveCount, 1)
     }
 
@@ -332,7 +336,7 @@ final class AppModelTests: XCTestCase {
             let (model, _, _, _, _, store) = makeModel(
                 processInfo: StubProcessInfo(["ZP_UI_TEST_SKIP_ONBOARDING": "1"])
             )
-            XCTAssertTrue(model.progress.onboardingCompleted)
+            XCTAssertTrue(model.settings.onboardingCompleted)
             XCTAssertEqual(store.saveCount, 0)
         }
     #endif
@@ -342,11 +346,11 @@ final class AppModelTests: XCTestCase {
         let (model, _, _, _, _, store) = makeModel()
         XCTAssertFalse(model.settings.rebrushReminder)
 
-        model.setRebrushReminder(true)
+        model.settings.setRebrushReminder(true)
         XCTAssertTrue(model.settings.rebrushReminder)
         XCTAssertTrue(store.stored.settings.rebrushReminder)
 
-        model.setRebrushReminder(true)
+        model.settings.setRebrushReminder(true)
         XCTAssertEqual(store.saveCount, 1)
     }
 
@@ -356,13 +360,13 @@ final class AppModelTests: XCTestCase {
         progress.onboardingCompleted = true
         let (model, _, _, _, _, _) = makeModel(progress: progress)
         model.resetProgress()
-        XCTAssertFalse(model.progress.onboardingCompleted)
+        XCTAssertFalse(model.settings.onboardingCompleted)
     }
 
     @MainActor
     func testPrepareAudioActivatesTheSession() {
         let (model, _, _, audio, _, _) = makeModel()
-        model.prepareAudio()
+        model.audio.activateSession()
         XCTAssertTrue(audio.calls.contains("activate"))
     }
 
@@ -372,14 +376,14 @@ final class AppModelTests: XCTestCase {
     func testDerivedDayStateUsesInjectedClock() {
         let (model, clock, _, _, _, _) = makeModel()
         _ = model.completeSession()
-        XCTAssertEqual(model.todaySessions, 1)
-        XCTAssertEqual(model.activeStreak, 1)
+        XCTAssertEqual(model.rewards.todaySessions, 1)
+        XCTAssertEqual(model.rewards.activeStreak, 1)
 
         // Wall clock moves to the next day; uptime is irrelevant to the day.
         clock.advanceWallClock(4 * 60 * 60)
-        XCTAssertEqual(model.todaySessions, 0)
+        XCTAssertEqual(model.rewards.todaySessions, 0)
         // The streak survives because the last completed day is yesterday.
-        XCTAssertEqual(model.activeStreak, 1)
+        XCTAssertEqual(model.rewards.activeStreak, 1)
     }
 
     @MainActor
@@ -387,43 +391,43 @@ final class AppModelTests: XCTestCase {
         let clock = FakeClock(now: TestCalendar.date(2025, 5, 12, 23, 59), uptime: 100)
         let (model, _, _, _, _, _) = makeModel(clock: clock)
         _ = model.completeSession()
-        let before = model.dayRevision
+        let before = model.dateContext.dayRevision
 
         clock.advanceWallClock(120)  // 2025-05-13 00:01
-        XCTAssertEqual(model.dayRevision, before)
-        XCTAssertEqual(model.todaySessions, 0)
-        XCTAssertEqual(model.activeStreak, 1)
+        XCTAssertEqual(model.dateContext.dayRevision, before)
+        XCTAssertEqual(model.rewards.todaySessions, 0)
+        XCTAssertEqual(model.rewards.activeStreak, 1)
 
-        model.refreshTimeContext()
-        XCTAssertEqual(model.dayRevision, before + 1)
-        XCTAssertEqual(model.todaySessions, 0)
-        XCTAssertEqual(model.activeStreak, 1)
+        model.dateContext.refresh()
+        XCTAssertEqual(model.dateContext.dayRevision, before + 1)
+        XCTAssertEqual(model.rewards.todaySessions, 0)
+        XCTAssertEqual(model.rewards.activeStreak, 1)
     }
 
     @MainActor
     func testPinnedCalendarIsKeptOnRefresh() {
         let pinned = TestCalendar.berlin()
         let (model, _, _, _, _, _) = makeModel(calendar: pinned)
-        model.refreshTimeContext()
-        XCTAssertEqual(model.calendar, pinned)
+        model.dateContext.refresh()
+        XCTAssertEqual(model.dateContext.calendar, pinned)
     }
 
     @MainActor
     func testCalendarDayNotificationRefreshesDayRevision() async throws {
         let (model, _, _, _, _, _) = makeModel()
-        let before = model.dayRevision
+        let before = model.dateContext.dayRevision
         NotificationCenter.default.post(name: .NSCalendarDayChanged, object: nil)
         try await Task.sleep(nanoseconds: 150_000_000)
-        XCTAssertEqual(model.dayRevision, before + 1)
+        XCTAssertEqual(model.dateContext.dayRevision, before + 1)
     }
 
     @MainActor
     func testSystemTimeZoneNotificationRefreshesDayRevision() async throws {
         let (model, _, _, _, _, _) = makeModel()
-        let before = model.dayRevision
+        let before = model.dateContext.dayRevision
         NotificationCenter.default.post(name: .NSSystemTimeZoneDidChange, object: nil)
         try await Task.sleep(nanoseconds: 150_000_000)
-        XCTAssertEqual(model.dayRevision, before + 1)
+        XCTAssertEqual(model.dateContext.dayRevision, before + 1)
     }
 
     // MARK: - Parent gate (#21)
@@ -434,22 +438,22 @@ final class AppModelTests: XCTestCase {
         let store = FakeStore()
         let (model, _, _, _, _, _) = makeModel(store: store, clock: clock)
 
-        XCTAssertEqual(model.registerParentGateFailure(), 0)
-        XCTAssertEqual(model.registerParentGateFailure(), 0)
-        XCTAssertEqual(model.parentGateRemainingLockout(), 0, accuracy: 0.001)
-        XCTAssertEqual(model.registerParentGateFailure(), 30, accuracy: 0.001)
-        XCTAssertEqual(model.parentGateRemainingLockout(), 30, accuracy: 0.001)
+        XCTAssertEqual(model.settings.registerParentGateFailure(), 0)
+        XCTAssertEqual(model.settings.registerParentGateFailure(), 0)
+        XCTAssertEqual(model.settings.parentGateRemainingLockout(), 0, accuracy: 0.001)
+        XCTAssertEqual(model.settings.registerParentGateFailure(), 30, accuracy: 0.001)
+        XCTAssertEqual(model.settings.parentGateRemainingLockout(), 30, accuracy: 0.001)
         XCTAssertEqual(store.stored.parentGate.failedAttempts, 3)
         XCTAssertEqual(store.saveCount, 3)
 
         clock.advanceWallClock(10)
-        XCTAssertEqual(model.parentGateRemainingLockout(), 20, accuracy: 0.001)
+        XCTAssertEqual(model.settings.parentGateRemainingLockout(), 20, accuracy: 0.001)
         clock.advanceWallClock(25)
-        XCTAssertEqual(model.parentGateRemainingLockout(), 0, accuracy: 0.001)
+        XCTAssertEqual(model.settings.parentGateRemainingLockout(), 0, accuracy: 0.001)
 
-        XCTAssertEqual(model.registerParentGateFailure(), 60, accuracy: 0.001)
+        XCTAssertEqual(model.settings.registerParentGateFailure(), 60, accuracy: 0.001)
         clock.advanceWallClock(61)
-        XCTAssertEqual(model.registerParentGateFailure(), 300, accuracy: 0.001)
+        XCTAssertEqual(model.settings.registerParentGateFailure(), 300, accuracy: 0.001)
     }
 
     @MainActor
@@ -457,24 +461,24 @@ final class AppModelTests: XCTestCase {
         let clock = FakeClock()
         let store = FakeStore()
         let (model, _, _, _, _, _) = makeModel(store: store, clock: clock)
-        for _ in 0..<3 { model.registerParentGateFailure() }
-        XCTAssertEqual(model.parentGateRemainingLockout(), 30, accuracy: 0.001)
+        for _ in 0..<3 { model.settings.registerParentGateFailure() }
+        XCTAssertEqual(model.settings.parentGateRemainingLockout(), 30, accuracy: 0.001)
 
         // New app instance, same store (as after an app relaunch).
         let (relaunched, _, _, _, _, _) = makeModel(store: store, clock: clock, seedProgress: false)
-        XCTAssertEqual(relaunched.parentGateRemainingLockout(), 30, accuracy: 0.001)
+        XCTAssertEqual(relaunched.settings.parentGateRemainingLockout(), 30, accuracy: 0.001)
         // And the question count survives: the next failure escalates.
-        XCTAssertEqual(relaunched.registerParentGateFailure(), 60, accuracy: 0.001)
+        XCTAssertEqual(relaunched.settings.registerParentGateFailure(), 60, accuracy: 0.001)
     }
 
     @MainActor
     func testParentGateSuccessClearsLockout() {
         let (model, _, _, _, _, store) = makeModel()
-        for _ in 0..<4 { model.registerParentGateFailure() }
-        XCTAssertGreaterThan(model.parentGateRemainingLockout(), 0)
+        for _ in 0..<4 { model.settings.registerParentGateFailure() }
+        XCTAssertGreaterThan(model.settings.parentGateRemainingLockout(), 0)
 
-        model.registerParentGateSuccess()
-        XCTAssertEqual(model.parentGateRemainingLockout(), 0)
+        model.settings.registerParentGateSuccess()
+        XCTAssertEqual(model.settings.parentGateRemainingLockout(), 0)
         XCTAssertEqual(store.stored.parentGate, ParentGateGuard())
     }
 
@@ -493,16 +497,16 @@ final class AppModelTests: XCTestCase {
         let (model, clock, _, _, _, store) = makeModel()
         let record = makeActiveRecord(savedAt: clock.now)
 
-        XCTAssertNil(model.restorableSession)
-        model.setActiveSession(record)
-        XCTAssertEqual(model.restorableSession, record)
+        XCTAssertNil(model.sessionRecovery.restorableSession)
+        model.sessionRecovery.setActiveSession(record)
+        XCTAssertEqual(model.sessionRecovery.restorableSession, record)
         XCTAssertEqual(store.stored.activeSession, record)
 
-        model.clearActiveSession()
-        XCTAssertNil(model.restorableSession)
+        model.sessionRecovery.clearActiveSession()
+        XCTAssertNil(model.sessionRecovery.restorableSession)
         XCTAssertNil(store.stored.activeSession)
         let saves = store.saveCount
-        model.clearActiveSession()  // no-op when already clear
+        model.sessionRecovery.clearActiveSession()  // no-op when already clear
         XCTAssertEqual(store.saveCount, saves)
     }
 
@@ -516,8 +520,8 @@ final class AppModelTests: XCTestCase {
         let store = FakeStore()
         let (model, _, _, _, _, _) = makeModel(progress: progress, store: store, clock: clock)
 
-        XCTAssertEqual(model.restorableSession, record)
-        XCTAssertEqual(model.coins, 5)
+        XCTAssertEqual(model.sessionRecovery.restorableSession, record)
+        XCTAssertEqual(model.rewards.coins, 5)
         XCTAssertEqual(store.saveCount, 0, "A fresh record must not be rewritten on launch")
     }
 
@@ -531,10 +535,10 @@ final class AppModelTests: XCTestCase {
         let store = FakeStore()
         let (model, _, _, _, _, _) = makeModel(progress: progress, store: store, clock: clock)
 
-        XCTAssertNil(model.restorableSession)
-        XCTAssertNil(model.progress.activeSession)
+        XCTAssertNil(model.sessionRecovery.restorableSession)
+        XCTAssertNil(model.sessionRecovery.activeSession)
         XCTAssertNil(store.stored.activeSession, "The stale record must be cleared from the store")
-        XCTAssertEqual(model.coins, 5, "Other progress is kept")
+        XCTAssertEqual(model.rewards.coins, 5, "Other progress is kept")
         XCTAssertEqual(store.saveCount, 1)
     }
 
@@ -542,36 +546,36 @@ final class AppModelTests: XCTestCase {
     func testRestorableSessionExpiresAtRuntime() {
         let (model, clock, _, _, _, _) = makeModel()
         let record = makeActiveRecord(savedAt: clock.now)
-        model.setActiveSession(record)
-        XCTAssertNotNil(model.restorableSession)
+        model.sessionRecovery.setActiveSession(record)
+        XCTAssertNotNil(model.sessionRecovery.restorableSession)
 
         clock.advanceWallClock(ActiveSessionRecord.restoreWindow + 1)
-        XCTAssertNil(model.restorableSession)
+        XCTAssertNil(model.sessionRecovery.restorableSession)
     }
 
     @MainActor
     func testCompleteSessionConsumesTheActiveSession() {
         let clock = FakeClock()
         let (model, _, _, _, _, store) = makeModel(clock: clock)
-        model.setActiveSession(makeActiveRecord(savedAt: clock.now, elapsed: 30))
+        model.sessionRecovery.setActiveSession(makeActiveRecord(savedAt: clock.now, elapsed: 30))
 
         let reward = model.completeSession(at: clock.now)
         XCTAssertEqual(reward.coinsEarned, 1)
         XCTAssertNil(store.stored.activeSession)
-        XCTAssertNil(model.restorableSession)
+        XCTAssertNil(model.sessionRecovery.restorableSession)
 
         // Relaunching with the same store must not offer the completed session.
         let (relaunched, _, _, _, _, _) = makeModel(store: store, clock: clock, seedProgress: false)
-        XCTAssertNil(relaunched.restorableSession)
+        XCTAssertNil(relaunched.sessionRecovery.restorableSession)
     }
 
     @MainActor
     func testModeChangeClearsThePendingSession() {
         let (model, clock, _, _, _, store) = makeModel()
-        model.setActiveSession(makeActiveRecord(savedAt: clock.now))
-        model.setMode(.twoMinutes)
+        model.sessionRecovery.setActiveSession(makeActiveRecord(savedAt: clock.now))
+        model.settings.setMode(.twoMinutes)
         XCTAssertNil(store.stored.activeSession)
-        XCTAssertNil(model.restorableSession)
+        XCTAssertNil(model.sessionRecovery.restorableSession)
     }
 
     // MARK: - Reward rules v1.9 (#2, #3, #6)
@@ -581,30 +585,30 @@ final class AppModelTests: XCTestCase {
         let clock = FakeClock(now: TestCalendar.date(2025, 5, 12, 8, 0), uptime: 100)
         let (model, _, _, _, _, _) = makeModel(clock: clock)
 
-        XCTAssertFalse(model.morningDoneToday)
-        XCTAssertFalse(model.eveningDoneToday)
+        XCTAssertFalse(model.rewards.morningDoneToday)
+        XCTAssertFalse(model.rewards.eveningDoneToday)
 
         _ = model.completeSession()  // 08:00 -> morning
-        XCTAssertTrue(model.morningDoneToday)
-        XCTAssertFalse(model.eveningDoneToday)
-        XCTAssertEqual(model.todaySessions, 1)
-        XCTAssertEqual(model.activeStreak, 1)
+        XCTAssertTrue(model.rewards.morningDoneToday)
+        XCTAssertFalse(model.rewards.eveningDoneToday)
+        XCTAssertEqual(model.rewards.todaySessions, 1)
+        XCTAssertEqual(model.rewards.activeStreak, 1)
 
         clock.advanceWallClock(12 * 60 * 60)  // 20:00 -> evening
         let second = model.completeSession()
         XCTAssertEqual(second.dayPart, .evening)
         XCTAssertEqual(second.coinsEarned, 1)
-        XCTAssertTrue(model.morningDoneToday)
-        XCTAssertTrue(model.eveningDoneToday)
-        XCTAssertEqual(model.todaySessions, 2)
+        XCTAssertTrue(model.rewards.morningDoneToday)
+        XCTAssertTrue(model.rewards.eveningDoneToday)
+        XCTAssertEqual(model.rewards.todaySessions, 2)
 
         clock.advanceWallClock(12 * 60 * 60)  // next day 08:00
-        XCTAssertFalse(model.morningDoneToday)
-        XCTAssertFalse(model.eveningDoneToday)
-        XCTAssertEqual(model.todaySessions, 0)
+        XCTAssertFalse(model.rewards.morningDoneToday)
+        XCTAssertFalse(model.rewards.eveningDoneToday)
+        XCTAssertEqual(model.rewards.todaySessions, 0)
         // Two sessions on the same day leave the streak at 1; it stays
         // visible until the next day is completed.
-        XCTAssertEqual(model.activeStreak, 1)
+        XCTAssertEqual(model.rewards.activeStreak, 1)
         XCTAssertEqual(model.completeSession().currentStreak, 2)
     }
 
@@ -622,14 +626,14 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(third.isRewardCapped)
         XCTAssertEqual(third.coinsEarned, 0)
         XCTAssertEqual(third.totalCoins, 2)
-        XCTAssertEqual(model.coins, 2)
-        XCTAssertEqual(model.todaySessions, 2)
+        XCTAssertEqual(model.rewards.coins, 2)
+        XCTAssertEqual(model.rewards.todaySessions, 2)
         XCTAssertEqual(store.stored.rewards.completedSessions, 2)
         XCTAssertEqual(store.stored.rewards.coins, 2)
         let today = DayKey(date: clock.now, calendar: TestCalendar.berlin())
         XCTAssertEqual(store.stored.rewards.sessionsByDay[today], 2)
         // Capped sessions never leave a restorable session behind either.
-        XCTAssertNil(model.restorableSession)
+        XCTAssertNil(model.sessionRecovery.restorableSession)
     }
 
     @MainActor
@@ -644,8 +648,8 @@ final class AppModelTests: XCTestCase {
         let forgiven = model.completeSession()
         XCTAssertTrue(forgiven.isStreakForgiven)
         XCTAssertEqual(forgiven.currentStreak, 3)
-        XCTAssertEqual(model.activeStreak, 3)
-        XCTAssertEqual(model.bestStreak, 3)
+        XCTAssertEqual(model.rewards.activeStreak, 3)
+        XCTAssertEqual(model.rewards.bestStreak, 3)
 
         // Two more days missed -> the next completion restarts the streak.
         clock.advanceWallClock(4 * 24 * 60 * 60)  // Mon May 12
@@ -654,8 +658,8 @@ final class AppModelTests: XCTestCase {
         XCTAssertFalse(reset.isStreakForgiven)
         XCTAssertEqual(reset.currentStreak, 1)
         XCTAssertEqual(reset.bestStreak, 3)
-        XCTAssertEqual(model.activeStreak, 1)
-        XCTAssertEqual(model.bestStreak, 3)
+        XCTAssertEqual(model.rewards.activeStreak, 1)
+        XCTAssertEqual(model.rewards.bestStreak, 3)
     }
 
     // MARK: - UI-test fast mode (#20)
@@ -684,4 +688,16 @@ final class AppModelTests: XCTestCase {
             XCTAssertTrue(model.forcesReducedMotion)
         }
     #endif
+}
+
+extension AppModel {
+    @discardableResult
+    fileprivate func completeSession(at date: Date) -> CompletionReward {
+        rewards.completeSession(at: date)
+    }
+
+    @discardableResult
+    fileprivate func completeSession() -> CompletionReward {
+        rewards.completeSession(at: clock.now)
+    }
 }
