@@ -164,14 +164,7 @@ struct ParentGateView: View {
                     minHeight: 60
                 )
                 .background(
-                    LinearGradient(
-                        colors: [
-                            Color.terracotta.opacity(0.94),
-                            Color.terracotta,
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
+                    buttonGradient(colors: [Color.terracotta.opacity(0.94), Color.terracotta]),
                     in: RoundedRectangle(cornerRadius: 18, style: .continuous)
                 )
                 .shadow(
