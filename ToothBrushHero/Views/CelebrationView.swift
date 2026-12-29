@@ -149,7 +149,7 @@ struct CelebrationView: View {
     private var cappedCard: some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 20, weight: .bold))
+                .font(Typography.fixed(size: 20, weight: .bold))
                 .foregroundStyle(Color.laurel)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {

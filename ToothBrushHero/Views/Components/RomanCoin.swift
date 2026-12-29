@@ -12,7 +12,7 @@ struct LaurelWreath: View {
             Image(systemName: "laurel.leading")
             Image(systemName: "laurel.trailing")
         }
-        .font(.system(size: size, weight: weight))
+        .font(Typography.fixed(size: size, weight: weight))
         .foregroundStyle(color)
         .accessibilityHidden(true)
     }
@@ -57,7 +57,7 @@ struct RomanCoin: View {
                 Image(systemName: "laurel.leading")
                 Image(systemName: "laurel.trailing")
             }
-            .font(.system(size: size * 0.52, weight: .bold))
+            .font(Typography.fixed(size: size * 0.52, weight: .bold))
             .foregroundStyle(Color.bronzeDeep.opacity(0.8))
 
             // Milo's little tooth silhouette embossed in ivory.
@@ -72,7 +72,7 @@ struct RomanCoin: View {
 
             if showsLettering, size >= 36 {
                 Text("SPQR")
-                    .font(.system(size: size * 0.145, weight: .heavy, design: .serif))
+                    .font(Typography.fixed(size: size * 0.145, weight: .heavy, design: .serif))
                     .foregroundStyle(Color.bronzeDeep.opacity(0.8))
                     .offset(y: size * 0.30)
             }

@@ -208,7 +208,7 @@ private struct SessionHeaderView: View {
                 onPause()
             } label: {
                 Image(systemName: "pause.fill")
-                    .font(.system(size: 20, weight: .heavy))
+                    .font(Typography.fixed(size: 20, weight: .heavy))
                     .foregroundStyle(Color.ink)
                     .frame(width: 52, height: 52)
                     .background(Color.white, in: Circle())

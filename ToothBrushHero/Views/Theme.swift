@@ -74,6 +74,9 @@ struct AppBackground: View {
 
 struct CardBackground: ViewModifier {
     var radius: CGFloat = 24
+    var shadowOpacity: Double = 0.09
+    var shadowRadius: CGFloat = 12
+    var shadowY: CGFloat = 6
 
     func body(content: Content) -> some View {
         content
@@ -81,14 +84,24 @@ struct CardBackground: ViewModifier {
                 Color.white,
                 in: RoundedRectangle(cornerRadius: radius, style: .continuous)
             )
-            .shadow(color: Color.ink.opacity(0.09), radius: 12, x: 0, y: 6)
+            .shadow(color: Color.ink.opacity(shadowOpacity), radius: shadowRadius, x: 0, y: shadowY)
     }
 }
 
 extension View {
-    func card(radius: CGFloat = 24) -> some View {
-        modifier(CardBackground(radius: radius))
+    func card(
+        radius: CGFloat = 24,
+        shadowOpacity: Double = 0.09,
+        shadowRadius: CGFloat = 12,
+        shadowY: CGFloat = 6
+    ) -> some View {
+        modifier(
+            CardBackground(radius: radius, shadowOpacity: shadowOpacity, shadowRadius: shadowRadius, shadowY: shadowY))
     }
+}
+
+func buttonGradient(colors: [Color]) -> LinearGradient {
+    LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
 }
 
 // MARK: - Button styles
@@ -102,11 +115,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .padding(.horizontal, 24)
             .frame(maxWidth: .infinity, minHeight: 64)
             .background(
-                LinearGradient(
-                    colors: [color.opacity(0.94), color],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                ),
+                buttonGradient(colors: [color.opacity(0.94), color]),
                 in: RoundedRectangle(cornerRadius: 22, style: .continuous)
             )
             .shadow(color: color.opacity(0.35), radius: 12, x: 0, y: 6)
@@ -213,8 +222,28 @@ extension View {
     }
 }
 
-extension Font {
-    static func rounded(_ size: CGFloat, weight: Font.Weight = .semibold) -> Font {
-        .system(size: size, weight: weight, design: .rounded)
+enum Typography {
+    struct Token {
+        let size: CGFloat
+        let weight: Font.Weight
+        let design: Font.Design
     }
+
+    static let controlTitle = Token(size: 16, weight: .bold, design: .rounded)
+    static let detail = Token(size: 13, weight: .medium, design: .rounded)
+
+    /// A fixed-size font for symbols whose dimensions are part of an illustration.
+    static func fixed(size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
+        .system(size: size, weight: weight, design: design)
+    }
+}
+
+extension View {
+    func typography(_ token: Typography.Token) -> some View {
+        scaledFont(token.size, weight: token.weight, design: token.design)
+    }
+}
+
+#Preview("Primary button") {
+    Button("Start brushing") {}.buttonStyle(PrimaryButtonStyle()).padding()
 }

@@ -25,7 +25,7 @@ struct BadgeMedallion: View {
                         : AnyShapeStyle(Color.ink.opacity(0.07))
                 )
             Image(systemName: unlocked ? badge.symbol : "lock.fill")
-                .font(.system(size: size * 0.40, weight: .bold))
+                .font(Typography.fixed(size: size * 0.40, weight: .bold))
                 .foregroundStyle(unlocked ? Color.white : Color.textTertiary)
         }
         .frame(width: size, height: size)

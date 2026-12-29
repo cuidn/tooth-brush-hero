@@ -18,7 +18,7 @@ struct TriumphArch: View {
                     style: FillStyle(eoFill: true)
                 )
             Text("SPQR")
-                .font(.system(size: size * 0.085, weight: .heavy, design: .serif))
+                .font(Typography.fixed(size: size * 0.085, weight: .heavy, design: .serif))
                 .foregroundStyle(Color.bronzeDeep)
                 .offset(y: -size * 0.248)
         }

@@ -83,6 +83,10 @@ streaks are preserved; `lastFreezeWeek` defaults to nil. All new fields are deco
 failure counter and lockout deadline: 3rd failure → 30 s, 4th → 60 s, 5th+ → 300 s; success clears
 the guard. The guard is stored in `AppProgress.parentGate` and survives relaunches.
 
+The Home subtitle formats the current schedule’s total duration and zone count, including
+shortened test schedules. Shared SwiftUI styles retain Dynamic Type scaling for text while
+keeping illustration symbols proportional to their artwork.
+
 ## App layer
 
 ### AppModel

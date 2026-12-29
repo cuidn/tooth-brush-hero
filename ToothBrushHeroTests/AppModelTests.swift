@@ -8,6 +8,19 @@ import XCTest
 @MainActor
 final class AppModelTests: XCTestCase {
 
+    func testScheduleSubtitleUsesActualDurationAndZoneCount() {
+        XCTAssertEqual(Strings.modeSubtitle(for: .standardTwoMinutes), "2 minutes · 4 areas")
+        XCTAssertEqual(Strings.modeSubtitle(for: .standardThreeMinutes), "3 minutes · 6 areas")
+        let custom = BrushSchedule(zones: [
+            BrushZone(id: .obenLinks, duration: 50),
+            BrushZone(id: .obenRechts, duration: 50),
+            BrushZone(id: .untenLinks, duration: 50),
+        ])
+        XCTAssertEqual(Strings.modeSubtitle(for: custom), "2 minutes 30 seconds · 3 areas")
+        let fractional = BrushSchedule(zones: [BrushZone(id: .obenLinks, duration: 0.3)])
+        XCTAssertEqual(Strings.modeSubtitle(for: fractional), "1 second · 1 area")
+    }
+
     func testUnlockRequirementCopyUsesDeclaredThresholds() {
         for badge in BadgeID.allCases {
             XCTAssertFalse(badge.detail.isEmpty)

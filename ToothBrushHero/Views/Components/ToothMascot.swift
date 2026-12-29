@@ -208,19 +208,19 @@ struct ToothMascot: View {
             let h = geo.size.height
             ZStack {
                 Image(systemName: "sparkles")
-                    .font(.system(size: w * 0.12, weight: .bold))
+                    .font(Typography.fixed(size: w * 0.12, weight: .bold))
                     .foregroundStyle(Color.gold)
                     .position(x: w * 0.92, y: h * 0.18)
                 Image(systemName: "sparkles")
-                    .font(.system(size: w * 0.08, weight: .bold))
+                    .font(Typography.fixed(size: w * 0.08, weight: .bold))
                     .foregroundStyle(Color.laurel)
                     .position(x: w * 0.07, y: h * 0.30)
                 Image(systemName: "sparkles")
-                    .font(.system(size: w * 0.08, weight: .bold))
+                    .font(Typography.fixed(size: w * 0.08, weight: .bold))
                     .foregroundStyle(Color.gold)
                     .position(x: w * 0.86, y: h * 0.80)
                 Image(systemName: "sparkles")
-                    .font(.system(size: w * 0.07, weight: .bold))
+                    .font(Typography.fixed(size: w * 0.07, weight: .bold))
                     .foregroundStyle(Color.terracotta)
                     .position(x: w * 0.12, y: h * 0.82)
             }

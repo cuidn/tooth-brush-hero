@@ -79,7 +79,7 @@ struct WardrobeView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: icon)
-                    .font(.system(size: 15, weight: .bold))
+                    .font(Typography.fixed(size: 15, weight: .bold))
                     .foregroundStyle(Color.terracotta)
                 Text(title)
                     .scaledFont(20, weight: .heavy, design: .rounded)
@@ -163,12 +163,12 @@ struct WardrobeView: View {
                         .frame(width: 62, height: 62)
                     if selected {
                         Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 18, weight: .bold))
+                            .font(Typography.fixed(size: 18, weight: .bold))
                             .foregroundStyle(Color.white, Color.gold)
                             .offset(x: 3, y: -2)
                     } else if !unlocked {
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 10, weight: .bold))
+                            .font(Typography.fixed(size: 10, weight: .bold))
                             .foregroundStyle(Color.white)
                             .frame(width: 20, height: 20)
                             .background(Circle().fill(Color.textSecondary))
