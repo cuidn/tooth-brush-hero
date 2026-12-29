@@ -30,6 +30,10 @@ Tooth Brush Hero is split into a pure Swift package (`BrushCore`) and a SwiftUI 
 
 ### Rewards
 
+Badge and wardrobe unlocks declare `UnlockRequirement` values in BrushCore. The same values
+drive unlock checks and localized requirement copy. Streak requirements use the best streak,
+while the two-session requirement uses the highest count on any single day.
+
 `RewardState` (persisted in `AppProgress`) contains:
 
 - `coins`, `completedSessions`, `currentStreak`, `bestStreak`, `lastCompletedDay`

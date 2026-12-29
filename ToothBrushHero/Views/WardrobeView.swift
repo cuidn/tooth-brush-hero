@@ -208,6 +208,7 @@ struct WardrobeView: View {
         .buttonStyle(.plain)
         .disabled(!unlocked)
         .accessibilityIdentifier(id)
+        .accessibilityHint(unlocked ? "" : (requirement ?? ""))
         .accessibilityLabel(
             String(
                 format: String(localized: "%@%@%@"),

@@ -1,5 +1,31 @@
 import Foundation
 
+public enum UnlockRequirement: Equatable, Sendable {
+    case streak(Int)
+    case sessions(Int)
+    case twoSessionsInOneDay
+
+    public var target: Int {
+        switch self {
+        case .streak(let target), .sessions(let target): target
+        case .twoSessionsInOneDay: 2
+        }
+    }
+
+    public func progress(for state: RewardState) -> (current: Int, target: Int) {
+        switch self {
+        case .streak(let target): (state.bestStreak, target)
+        case .sessions(let target): (state.completedSessions, target)
+        case .twoSessionsInOneDay: (state.sessionsByDay.values.max() ?? 0, 2)
+        }
+    }
+
+    public func isMet(by state: RewardState) -> Bool {
+        let progress = progress(for: state)
+        return progress.current >= progress.target
+    }
+}
+
 // MARK: - Headgear
 
 /// Headgear Milo can wear in his wardrobe ("Milos Garderobe", v1.4).
@@ -10,15 +36,16 @@ public enum Headgear: String, Codable, CaseIterable, Sendable {
     case centurionHelmet
 
     /// Whether the child has earned this item with the given reward state.
-    public func isUnlocked(by rewards: RewardState) -> Bool {
+    public var requirement: UnlockRequirement? {
         switch self {
-        case .none, .helmet:
-            true
-        case .laurel:
-            rewards.bestStreak >= 3
-        case .centurionHelmet:
-            rewards.bestStreak >= 7
+        case .none, .helmet: nil
+        case .laurel: .streak(3)
+        case .centurionHelmet: .streak(7)
         }
+    }
+
+    public func isUnlocked(by rewards: RewardState) -> Bool {
+        requirement?.isMet(by: rewards) ?? true
     }
 }
 
@@ -30,15 +57,16 @@ public enum Backgear: String, Codable, CaseIterable, Sendable {
     case sagum
     case purpleCloak
 
-    public func isUnlocked(by rewards: RewardState) -> Bool {
+    public var requirement: UnlockRequirement? {
         switch self {
-        case .none:
-            true
-        case .sagum:
-            rewards.completedSessions >= 5
-        case .purpleCloak:
-            rewards.bestStreak >= 14
+        case .none: nil
+        case .sagum: .sessions(5)
+        case .purpleCloak: .streak(14)
         }
+    }
+
+    public func isUnlocked(by rewards: RewardState) -> Bool {
+        requirement?.isMet(by: rewards) ?? true
     }
 }
 
@@ -50,15 +78,29 @@ public enum ExtraGear: String, Codable, CaseIterable, Sendable {
     case shield
     case eagleStandard
 
-    public func isUnlocked(by rewards: RewardState) -> Bool {
+    public var requirement: UnlockRequirement? {
         switch self {
-        case .none:
-            true
-        case .shield:
-            rewards.completedSessions >= 10
-        case .eagleStandard:
-            rewards.completedSessions >= 30
+        case .none: nil
+        case .shield: .sessions(10)
+        case .eagleStandard: .sessions(30)
         }
+    }
+
+    public func isUnlocked(by rewards: RewardState) -> Bool {
+        requirement?.isMet(by: rewards) ?? true
+    }
+}
+
+/// The same wardrobe entries used by the selection screen and Home counter.
+public enum GearCatalog {
+    public static var requirements: [UnlockRequirement?] {
+        Headgear.allCases.map(\.requirement)
+            + Backgear.allCases.map(\.requirement)
+            + ExtraGear.allCases.map(\.requirement)
+    }
+
+    public static func unlockedCount(by rewards: RewardState) -> Int {
+        requirements.filter { $0?.isMet(by: rewards) ?? true }.count
     }
 }
 

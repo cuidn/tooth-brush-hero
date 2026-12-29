@@ -195,6 +195,16 @@ extension ZoneID {
     }
 }
 
+extension UnlockRequirement {
+    var localizedDetail: String {
+        switch self {
+        case .streak(let count): Strings.streakDays(count)
+        case .sessions(let count): String(format: String(localized: "%d× brushed"), count)
+        case .twoSessionsInOneDay: String(localized: "Brushed twice in one day")
+        }
+    }
+}
+
 // MARK: - Badge display data
 
 extension BadgeID {
@@ -203,7 +213,7 @@ extension BadgeID {
         case .ersteBuerste: String(localized: "Legionary")
         case .fleissigerPutzer: String(localized: "Centurion")
         case .doppelPutzer: String(localized: "Gladiator")
-        case .dreiTage: String(localized: "3-Day Hero")
+        case .dreiTage: String(format: String(localized: "%d-Day Hero"), requirement.target)
         case .siebenTage: String(localized: "Triumphator")
         case .vierzehnTage: String(localized: "Emperor")
         case .zehnPutzer: String(localized: "Tribune")
@@ -212,16 +222,7 @@ extension BadgeID {
     }
 
     var detail: String {
-        switch self {
-        case .ersteBuerste: String(localized: "1× brushed")
-        case .fleissigerPutzer: String(localized: "5× brushed")
-        case .doppelPutzer: String(localized: "Brushed twice in one day")
-        case .dreiTage: String(localized: "3 days in a row")
-        case .siebenTage: String(localized: "7 days in a row")
-        case .vierzehnTage: String(localized: "14 days in a row")
-        case .zehnPutzer: String(localized: "10× brushed")
-        case .dreissigPutzer: String(localized: "30× brushed")
-        }
+        requirement.localizedDetail
     }
 
     var symbol: String {
@@ -284,11 +285,7 @@ extension Headgear {
 
     /// Unlock hint shown on locked cards; `nil` for items available from the start.
     var requirementText: String? {
-        switch self {
-        case .none, .helmet: nil
-        case .laurel: Strings.streakDays(3)
-        case .centurionHelmet: Strings.streakDays(7)
-        }
+        requirement?.localizedDetail
     }
 }
 
@@ -302,11 +299,7 @@ extension Backgear {
     }
 
     var requirementText: String? {
-        switch self {
-        case .none: nil
-        case .sagum: String(localized: "5× brushed")
-        case .purpleCloak: Strings.streakDays(14)
-        }
+        requirement?.localizedDetail
     }
 }
 
@@ -320,11 +313,7 @@ extension ExtraGear {
     }
 
     var requirementText: String? {
-        switch self {
-        case .none: nil
-        case .shield: String(localized: "10× brushed")
-        case .eagleStandard: String(localized: "30× brushed")
-        }
+        requirement?.localizedDetail
     }
 }
 
