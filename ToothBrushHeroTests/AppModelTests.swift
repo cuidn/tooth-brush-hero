@@ -231,10 +231,10 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(store.stored.workshop.placements.count, 1)
 
         if let placement {
-            model.workshop.move(placement.id, toX: 0.6, y: 0.7)
+            model.workshop.move(id: placement.id, toX: 0.6, y: 0.7)
             XCTAssertEqual(store.stored.workshop.placements.first?.x ?? 0, 0.6, accuracy: 0.0001)
             XCTAssertEqual(store.stored.workshop.placements.first?.y ?? 0, 0.7, accuracy: 0.0001)
-            model.workshop.remove(placement.id)
+            model.workshop.remove(id: placement.id)
             XCTAssertTrue(store.stored.workshop.placements.isEmpty)
         }
 
