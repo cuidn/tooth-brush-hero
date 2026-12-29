@@ -45,6 +45,12 @@ struct RootView: View {
                 }
             }
         }
+        .overlay {
+            if !model.progress.onboardingCompleted {
+                OnboardingView { model.completeOnboarding() }
+                    .transition(.opacity)
+            }
+        }
         .fullScreenCover(item: $sessionRequest) { request in
             SessionView(
                 schedule: model.schedule,

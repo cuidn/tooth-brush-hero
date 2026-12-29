@@ -29,7 +29,13 @@ roughly 7–8, with a parent area protected by a math gate.
 
 - Modes: 3 minutes (6 areas) or 2 minutes (4 quadrants), each area 30 seconds.
 - Screen: pause button, title, subtitle, progress ring, mascot, countdown, current area, gate
-  progress (`Gate x of y`), mouth map, mosaic frieze.
+  progress (`Gate x of y`), surface guide, mouth map, mosaic frieze.
+- Technique guidance (#6): each 30 s area is divided into equal steps, outside → inside → chewing
+  surfaces (thirds; the two front areas have no chewing surface and use halves). The surface
+  guide shows the three steps with the current one highlighted and a one-line hint. Each step
+  change gives a short spoken cue (voice guidance on), a light haptic and a VoiceOver
+  announcement; the zone announcement already names the first surface. The surface derives from
+  the time inside the area, so pausing, restoring and the schedule are unaffected.
 - Start: banner "Defend gate 1!" and spoken start announcement. Each transition plays the horn,
   haptic and a localised announcement/banner.
 - Timer uses a monotonic clock; changing the system time/timezone/DST cannot change the session
@@ -44,6 +50,18 @@ roughly 7–8, with a parent area protected by a math gate.
   2 hours; restored sessions start paused and can award only once.
 - The screen stays awake while brushing/celebrating; the idle timer is restored on pause, finish,
   background and exit.
+
+### FR-2b First-run introduction and parent re-brush reminder (#6)
+
+- Three pages on first launch (story, how brushing works, for parents), skippable on the first two
+  pages, cross-faded (instant with Reduce Motion), capped Dynamic Type, one modal VoiceOver group.
+  Completing or skipping persists `onboardingCompleted`; players of earlier versions (saves with
+  completed sessions) never see it. The parent settings can show it again.
+- Parent settings: "Remind parents to re-brush" (off by default). When on, the celebration shows a
+  short note that grown-ups should look and re-brush together. No age claim is made in the app and
+  nothing about the re-brush is recorded.
+- Copy is draft text pending a dental/pedagogical review, see
+  [localization.md](localization.md#guidance-copy-pending-review).
 
 ### FR-3 Celebration
 

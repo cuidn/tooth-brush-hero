@@ -47,10 +47,14 @@ class UITestCase: XCTestCase {
         contentSizeCategory: String? = nil,
         language: String = "de",
         fast: Bool = true,
-        seedWardrobe: Bool = false
+        seedWardrobe: Bool = false,
+        skipOnboarding: Bool = true
     ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["ZP_UI_TEST_ZONE_SECONDS"] = zoneSeconds
+        if skipOnboarding {
+            app.launchEnvironment["ZP_UI_TEST_SKIP_ONBOARDING"] = "1"
+        }
         if fast {
             app.launchEnvironment["ZP_UI_TEST_FAST"] = "1"
         }

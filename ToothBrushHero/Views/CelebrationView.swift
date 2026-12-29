@@ -71,6 +71,14 @@ struct CelebrationView: View {
                     )
                 }
 
+                if model.settings.rebrushReminder {
+                    streakNoticeCard(
+                        text: Strings.rebrushReminder,
+                        icon: "heart.fill",
+                        identifier: "rebrushReminder"
+                    )
+                }
+
                 finishedMosaic
 
                 if !reward.newBadges.isEmpty {
@@ -191,7 +199,7 @@ struct CelebrationView: View {
         .padding(.vertical, 9)
         .background(
             Color.white.opacity(0.96),
-            in: Capsule()
+            in: RoundedRectangle(cornerRadius: 18, style: .continuous)
         )
         .shadow(color: Color.ink.opacity(0.12), radius: 8, x: 0, y: 4)
     }

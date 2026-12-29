@@ -11,6 +11,7 @@
 		039045011940B9E8BB833522 /* AudioCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591DC3F66F82F9D2FF69282A /* AudioCoordinatorTests.swift */; };
 		05954D83BC0CD0E7629D40A2 /* march.wav in Resources */ = {isa = PBXBuildFile; fileRef = C7EF165F1BDA25DBC70961F3 /* march.wav */; };
 		06B9661CF399B261D78591A7 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E26BE3C40C2CA432804F5576 /* Localizable.xcstrings */; };
+		0A1AF0D65BC164EE6BEEC92E /* GuidanceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E02B26C04FC4652209F56B /* GuidanceUITests.swift */; };
 		1281EB4B6D1C3A5286E01526 /* BrushCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0983431656AAA4FF62F1A42C /* BrushCore */; };
 		14E011FD2D1BCF2DF634BDC3 /* TestDoubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79B9F3D47498978AD4B08442 /* TestDoubles.swift */; };
 		1B244DD7B3FB32F5948F09C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EEDC4D34B6853643537C5428 /* Assets.xcassets */; };
@@ -64,6 +65,7 @@
 		E6950B57175ABDF7BB61502A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8300C75429D1AF20F8C5223 /* RootView.swift */; };
 		E89C1C2212E2916D9C36D16E /* MouthMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4CDC3F16DC27098DB5B628 /* MouthMap.swift */; };
 		EAB694668714DDEF9AB41DA8 /* coin.wav in Resources */ = {isa = PBXBuildFile; fileRef = AE58E0478808A6DE6E5F35DE /* coin.wav */; };
+		EE947597FB208C33CE272F4B /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72992578AB70CC8B98CFAA4C /* OnboardingView.swift */; };
 		F6A20EE6635AED46AA4133CA /* BattleBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3847A23ABAADC746DB3722CE /* BattleBanner.swift */; };
 		FAB999F7968C396070ACB557 /* ToothBrushHeroApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D5CA6B6C23ADC1EB088230 /* ToothBrushHeroApp.swift */; };
 /* End PBXBuildFile section */
@@ -113,6 +115,7 @@
 		6A6500E43D7A955C7DF3CA32 /* MosaicFrieze.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicFrieze.swift; sourceTree = "<group>"; };
 		6DA999199F572CA73F918070 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		6F3F3CAE6C5BEBDAA86A854E /* LaunchOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchOptions.swift; sourceTree = "<group>"; };
+		72992578AB70CC8B98CFAA4C /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		7691AB8A133279B16828A221 /* BarbarianGerm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarbarianGerm.swift; sourceTree = "<group>"; };
 		79B9F3D47498978AD4B08442 /* TestDoubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestDoubles.swift; sourceTree = "<group>"; };
 		7AFC6D0531247D2E738FB93E /* SessionOrchestrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionOrchestrator.swift; sourceTree = "<group>"; };
@@ -133,6 +136,7 @@
 		BF4CDC3F16DC27098DB5B628 /* MouthMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouthMap.swift; sourceTree = "<group>"; };
 		C104252DA707FBA02E7ACFC2 /* ToothBrushHero.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ToothBrushHero.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C200CC2DCA57BEC55E744D67 /* Strings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
+		C2E02B26C04FC4652209F56B /* GuidanceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidanceUITests.swift; sourceTree = "<group>"; };
 		C41076DB89741FE8CB04283C /* MiloWardrobeParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiloWardrobeParts.swift; sourceTree = "<group>"; };
 		C57BB3FBB08B9A24BBFDA614 /* MosaicWorkshopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosaicWorkshopView.swift; sourceTree = "<group>"; };
 		C7EF165F1BDA25DBC70961F3 /* march.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = march.wav; sourceTree = "<group>"; };
@@ -190,6 +194,7 @@
 				FD23510CB95BABF322CEA858 /* CelebrationView.swift */,
 				F0117BC750E1F156BE8C4E42 /* HomeView.swift */,
 				C57BB3FBB08B9A24BBFDA614 /* MosaicWorkshopView.swift */,
+				72992578AB70CC8B98CFAA4C /* OnboardingView.swift */,
 				0572BF1D573A70DA0B95F535 /* ParentGateView.swift */,
 				D711B3DDDDC8642942752D69 /* RewardsView.swift */,
 				B8300C75429D1AF20F8C5223 /* RootView.swift */,
@@ -306,6 +311,7 @@
 		DB7A2550498C725BC66E82E3 /* ToothBrushHeroUITests */ = {
 			isa = PBXGroup;
 			children = (
+				C2E02B26C04FC4652209F56B /* GuidanceUITests.swift */,
 				B7A6B52C95BF9DDE3A311D22 /* HomeAndSettingsUITests.swift */,
 				DA0284F2C7F5D48CAD7EBF1B /* ScreenshotUITests.swift */,
 				3D21E4E3E55C2DEBB07C8F1A /* SessionFlowUITests.swift */,
@@ -499,6 +505,7 @@
 				4F4B0F76C51FFDBE8C2E7251 /* MosaicWorkshopView.swift in Sources */,
 				A88709DA21F18AF4D82652AD /* MotionPolicy.swift in Sources */,
 				E89C1C2212E2916D9C36D16E /* MouthMap.swift in Sources */,
+				EE947597FB208C33CE272F4B /* OnboardingView.swift in Sources */,
 				61683582B63F09B66C140B6E /* ParentGateView.swift in Sources */,
 				9AF9FA4EA1DC127D695B26EA /* PlaybackProtocols.swift in Sources */,
 				6FCBAD606FED057B4BB7217E /* ProgressRing.swift in Sources */,
@@ -524,6 +531,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0A1AF0D65BC164EE6BEEC92E /* GuidanceUITests.swift in Sources */,
 				9E615AD87EEC7EEDA0802BEE /* HomeAndSettingsUITests.swift in Sources */,
 				2EE0C2F68A55781D459186F2 /* ScreenshotUITests.swift in Sources */,
 				DD5BF22127C902C210847E8B /* SessionFlowUITests.swift in Sources */,

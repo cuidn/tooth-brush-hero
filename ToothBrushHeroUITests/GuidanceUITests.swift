@@ -1,0 +1,122 @@
+import XCTest
+
+/// Brushing guidance (outside / inside / chewing surfaces), the first-run
+/// onboarding and the parent re-brush reminder (#6).
+final class GuidanceUITests: UITestCase {
+    private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
+        var attempts = 0
+        while !(element.exists && element.isHittable) && attempts < 6 {
+            app.swipeUp()
+            attempts += 1
+        }
+        XCTAssertTrue(element.exists && element.isHittable, "\(element) should be reachable")
+    }
+
+    /// The intro appears on the first launch, walks through three pages, is
+    /// remembered and does not return after a relaunch.
+    @MainActor
+    func testOnboardingWalkThroughIsShownOnce() throws {
+        let app = launchApp(reset: true, skipOnboarding: false)
+
+        let title = app.staticTexts["onboardingTitle"]
+        XCTAssertTrue(title.appears(timeout: 15), "The intro should open on a fresh install")
+        waitForLabel(title, toEqual: "Ave, Held!")
+
+        app.buttons["onboardingNext"].tap()
+        waitForLabel(title, toEqual: "Jeder Bereich in drei Schritten")
+        app.buttons["onboardingNext"].tap()
+        waitForLabel(title, toEqual: "Für Eltern")
+        XCTAssertFalse(app.buttons["onboardingSkip"].exists, "The last page has nothing left to skip")
+
+        let start = app.buttons["onboardingStart"]
+        XCTAssertTrue(start.appears(timeout: 5))
+        start.tap()
+        XCTAssertTrue(app.buttons["startButton"].appears(timeout: 10), "Home should appear after the intro")
+        XCTAssertFalse(title.exists)
+
+        app.terminate()
+        let relaunched = launchApp(reset: false, skipOnboarding: false)
+        XCTAssertTrue(relaunched.buttons["startButton"].appears(timeout: 15))
+        XCTAssertFalse(relaunched.staticTexts["onboardingTitle"].exists, "The intro is shown only once")
+    }
+
+    /// Skipping closes the intro at once; the parent settings can replay it and
+    /// switch on the re-brush reminder, which then shows after a session.
+    @MainActor
+    func testSkipReplayFromSettingsAndRebrushReminder() throws {
+        let app = launchApp(reset: true, skipOnboarding: false)
+
+        let skip = app.buttons["onboardingSkip"]
+        XCTAssertTrue(skip.appears(timeout: 15))
+        skip.tap()
+        XCTAssertTrue(app.buttons["startButton"].appears(timeout: 10))
+
+        unlockParentGate(in: app)
+        let reminder = app.switches["rebrushToggle"]
+        scrollTo(reminder, in: app)
+        XCTAssertEqual(reminder.value as? String, "0", "The reminder is opt-in")
+        reminder.tap()
+        XCTAssertEqual(reminder.value as? String, "1")
+
+        let replay = app.buttons["replayOnboardingButton"]
+        scrollTo(replay, in: app)
+        replay.tap()
+        let title = app.staticTexts["onboardingTitle"]
+        XCTAssertTrue(title.appears(timeout: 10), "Replay should show the intro again")
+        waitForLabel(title, toEqual: "Ave, Held!")
+        app.buttons["onboardingSkip"].tap()
+        XCTAssertFalse(title.exists)
+
+        // Back on Home (leave the settings), finish a short session.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let startButton = app.buttons["startButton"]
+        XCTAssertTrue(startButton.appears(timeout: 10))
+        startButton.tap()
+        XCTAssertTrue(
+            app.staticTexts["rebrushReminder"].appears(timeout: 40),
+            "The celebration should remind parents to re-brush"
+        )
+    }
+
+    /// The session names the surface to brush and moves on every third of an area.
+    @MainActor
+    func testSessionShowsTheSurfaceAndMovesOn() throws {
+        let app = launchApp(reset: true, zoneSeconds: "9")
+
+        let startButton = app.buttons["startButton"]
+        XCTAssertTrue(startButton.appears(timeout: 15))
+        startButton.tap()
+
+        let guide = app.otherElements["surfaceGuide"]
+        XCTAssertTrue(guide.appears(timeout: 15), "The session should show the surface guide")
+        waitForLabel(guide, toEqual: "Außenflächen", timeout: 5)
+        XCTAssertEqual(guide.value as? String, "Kleine Kreise, sanft andrücken.")
+        waitForLabel(guide, toEqual: "Innenflächen", timeout: 8)
+        waitForLabel(guide, toEqual: "Kauflächen", timeout: 8)
+        // The next area starts with the outside again.
+        waitForLabel(guide, toEqual: "Außenflächen", timeout: 8)
+    }
+
+    /// Localization smoke test of the new copy in English and Chinese.
+    @MainActor
+    func testOnboardingAndGuidanceAreLocalized() throws {
+        let english = launchApp(reset: true, language: "en", skipOnboarding: false)
+        let enTitle = english.staticTexts["onboardingTitle"]
+        XCTAssertTrue(enTitle.appears(timeout: 15))
+        waitForLabel(enTitle, toEqual: "Ave, hero!")
+        english.terminate()
+
+        let chinese = launchApp(reset: true, language: "zh-Hans", skipOnboarding: false)
+        let zhTitle = chinese.staticTexts["onboardingTitle"]
+        XCTAssertTrue(zhTitle.appears(timeout: 15))
+        waitForLabel(zhTitle, toEqual: "Ave，小英雄！")
+        chinese.terminate()
+
+        let session = launchApp(reset: true, zoneSeconds: "9", language: "en")
+        session.buttons["startButton"].tap()
+        let guide = session.otherElements["surfaceGuide"]
+        XCTAssertTrue(guide.appears(timeout: 15))
+        waitForLabel(guide, toEqual: "Outside", timeout: 5)
+        waitForLabel(guide, toEqual: "Inside", timeout: 8)
+    }
+}

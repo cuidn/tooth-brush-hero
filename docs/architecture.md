@@ -26,6 +26,10 @@ Tooth Brush Hero is split into a pure Swift package (`BrushCore`) and a SwiftUI 
   state at the saved elapsed time; the pause after restoring is counted on the first resume.
 - `SessionSnapshot` contains state, elapsed/remaining, progress, zone index/count, current zone
   and zone progress. The UI renders only this snapshot.
+- `BrushSurface` (`outer`, `inner`, `chewing`) and `ZoneID.surfaces` describe the steps inside an
+  area; `BrushZone.surfaceIndex(atZoneElapsed:)` splits the area into equal steps, and
+  `SessionSnapshot.surface`/`surfaceIndex` expose the current one. Nothing is persisted: the
+  surface is derived from the elapsed time, so restore and pause need no extra state (#6).
 - `BattleProgress` derives gate/story state from a snapshot; it has no side effects.
 
 ### Rewards
@@ -127,8 +131,11 @@ session side effects:
 
 - `RootView` hosts `HomeView` in a `NavigationStack` and presents `SessionView` via
   `fullScreenCover(item: SessionRequest)` (the item carries an optional restored record).
+- `OnboardingView` is an overlay on `RootView` shown while `AppProgress.onboardingCompleted` is
+  false (a single presentation, so it cannot collide with the session cover); `AppModel` exposes
+  `completeOnboarding()`/`replayOnboarding()` and `setRebrushReminder(_:)` (#6).
 - `SessionView` is split into `SessionHeaderView`, `SessionRingSection` (with `LiveProgressRing`),
-  `SessionZoneBarView` and `SessionPauseOverlayView`; `MouthMap` and `MosaicFrieze` are separate
+  `SurfaceGuideView`, `SessionZoneBarView` and `SessionPauseOverlayView`; `MouthMap` and `MosaicFrieze` are separate
   components. The ring+time+zone+gate is one Accessibility element (`timerRing`).
 - Views read copy through English source keys in `Strings.swift` / String Catalog; German and
   Simplified Chinese translations live in `Localizable.xcstrings`; display names in

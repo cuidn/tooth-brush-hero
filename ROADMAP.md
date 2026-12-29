@@ -17,7 +17,7 @@ change with feedback, and the source of truth for individual tasks is the
 | --- | --- | --- |
 | Code health | Smaller, previewable views and less coarse invalidation before more features land | #8 (split `AppModel`), #11 (typography tokens, shared components, previews) |
 | Habit support | Children brush more reliably with a reminder and a clear next goal | #4 (local reminders), #5 (what coins are for, next goal) |
-| Better guidance | Teach technique, not only timing | #6 (inner/outer/chewing surfaces, onboarding) |
+| Better guidance | Teach technique, not only timing | #6 (inner/outer/chewing surfaces, onboarding; shipped, copy review pending) |
 
 ## Later: 0.3.0, parents
 

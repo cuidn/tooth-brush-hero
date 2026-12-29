@@ -7,6 +7,7 @@ All notable changes are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Brushing guidance (#6): every area is split into outside → inside → chewing surfaces with a surface indicator, hint, spoken cue, haptic and VoiceOver announcement; a three-page first-run introduction (replayable from the parent settings); an optional re-brush reminder for parents. English, German and Chinese copy is a draft pending dental review.
 - Opt-in screenshot workflow, test/coverage job summary, issue and PR templates, security policy.
 - AI agent instructions (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) and a static
   check for required docs/agent files.

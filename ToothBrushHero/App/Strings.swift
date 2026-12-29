@@ -127,6 +127,16 @@ enum Strings {
         "\(celebrationTitle) \(celebrationSubtitle)"
     }
 
+    // MARK: - Parent guidance (#6)
+
+    /// Note for parents on the celebration screen (opt-in).
+    static var rebrushReminder: String {
+        String(
+            localized:
+                "Grown-ups: take a quick look and re-brush together. Children cannot reach every tooth on their own yet."
+        )
+    }
+
     // MARK: - Persistence warnings
 
     static var loadWarning: String {

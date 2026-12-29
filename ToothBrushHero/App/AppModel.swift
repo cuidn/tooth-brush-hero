@@ -91,6 +91,9 @@ final class AppModel: ObservableObject {
             effective.rewards.bestStreak = 14
             effective.rewards.unlockedBadges = Set(BadgeID.allCases)
         }
+        if options.skipOnboarding {
+            effective.onboardingCompleted = true
+        }
         // Discard a stale "session in progress" record on launch (#8). The
         // cleared state is persisted so the offer does not reappear.
         let discardedStaleSession =
@@ -322,6 +325,29 @@ final class AppModel: ObservableObject {
         guard progress.settings.musicEnabled != enabled else { return }
         progress.settings.musicEnabled = enabled
         audio.setMusicEnabled(enabled)
+        persist()
+    }
+
+    /// Re-brush reminder for parents on the celebration screen (#6).
+    func setRebrushReminder(_ enabled: Bool) {
+        guard progress.settings.rebrushReminder != enabled else { return }
+        progress.settings.rebrushReminder = enabled
+        persist()
+    }
+
+    // MARK: - Onboarding (#6)
+
+    /// The first-run intro was finished or skipped.
+    func completeOnboarding() {
+        guard !progress.onboardingCompleted else { return }
+        progress.onboardingCompleted = true
+        persist()
+    }
+
+    /// Shows the intro again (parent settings).
+    func replayOnboarding() {
+        guard progress.onboardingCompleted else { return }
+        progress.onboardingCompleted = false
         persist()
     }
 

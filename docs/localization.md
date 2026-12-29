@@ -72,9 +72,20 @@ Settings). There is no in-app language picker.
 - `python3 scripts/check_localization.py` runs in `scripts/ci_static_checks.sh` (local pipeline and
   the GitHub Actions static job).
 
+## Guidance copy pending review
+
+The surface names, hints, spoken cues, onboarding pages and the parent re-brush note (#6) are
+drafts written for this project; they make no age or medical claims, but a dentist or pedagogue
+should review wording and the German, English and Chinese versions before a store release. Keys
+to review: `Outside`, `Inside`, `Chewing surfaces`, `Small circles, gentle pressure.`,
+`Little circles on the inside too – don't skip it!`, `Scrub gently back and forth.`,
+`Outside first!`, `Now the inside!`, `Now the chewing surfaces!`, the onboarding texts
+(`Ave, hero!`, `Every area in three steps`, `For parents` and their bodies), and
+`Grown-ups: take a quick look and re-brush together. Children cannot reach every tooth on their own yet.`
+
 ## Screenshots
 
-`docs/screenshots/` currently shows the German UI. English and Simplified Chinese sets can be
+`docs/screenshots/` currently shows the German UI (taken before the surface guide and the intro; refresh them with the workflow below). English and Simplified Chinese sets can be
 generated on demand without any temporary commits: run the **Screenshots** workflow in GitHub
 Actions (choose `en` or `zh-Hans`) or `bash scripts/ci_screenshots.sh en` on a Mac, then copy the
 images you want from the artifact / `build/screenshots/<language>/`. See

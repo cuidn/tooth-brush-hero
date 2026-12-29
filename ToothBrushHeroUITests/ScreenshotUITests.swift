@@ -29,13 +29,18 @@ final class ScreenshotUITests: UITestCase {
         add(attachment)
     }
 
-    private func launch(reset: Bool, zoneSeconds: String = "1") -> XCUIApplication {
+    private func launch(
+        reset: Bool,
+        zoneSeconds: String = "1",
+        skipOnboarding: Bool = true
+    ) -> XCUIApplication {
         launchApp(
             reset: reset,
             zoneSeconds: zoneSeconds,
             language: language,
             fast: false,
-            seedWardrobe: true
+            seedWardrobe: true,
+            skipOnboarding: skipOnboarding
         )
     }
 
@@ -67,8 +72,19 @@ final class ScreenshotUITests: UITestCase {
 
     @MainActor
     func testCaptureScreens() throws {
+        // First-run introduction: the story page and the page for parents (#6).
+        var app = launch(reset: true, skipOnboarding: false)
+        XCTAssertTrue(app.buttons["onboardingNext"].appears(timeout: 20))
+        capture("onboarding")
+        app.buttons["onboardingNext"].tap()
+        app.buttons["onboardingNext"].tap()
+        XCTAssertTrue(app.buttons["onboardingStart"].appears(timeout: 10))
+        Thread.sleep(forTimeInterval: 0.6)  // let the page cross-fade finish
+        capture("onboarding-parents")
+        app.terminate()
+
         // Home, with seeded progress (coins, streak, unlocked outfits).
-        var app = launch(reset: true)
+        app = launch(reset: true)
         XCTAssertTrue(app.buttons["startButton"].appears(timeout: 20))
         capture("home")
 

@@ -315,8 +315,8 @@ private struct SessionRingSection: View {
 // MARK: - Surface guide (#6)
 
 /// Which surface of the current area to brush: outside, inside, chewing
-/// surfaces, with a one-line technique hint. Decorative for VoiceOver, which
-/// hears the surface through the ring value and the announcements.
+/// surfaces, with a one-line technique hint. One accessibility element: the
+/// label is the current surface, the value the technique hint.
 private struct SurfaceGuideView: View {
     let surfaces: [BrushSurface]
     let activeIndex: Int
@@ -328,15 +328,21 @@ private struct SurfaceGuideView: View {
                     chip(surface, state: index == activeIndex ? .active : (index < activeIndex ? .done : .todo))
                 }
             }
-            Text(surfaces[min(activeIndex, surfaces.count - 1)].hint)
+            Text(current.hint)
                 .scaledFont(14, weight: .semibold, design: .rounded, maxScale: 1.3)
                 .foregroundStyle(Color.ink)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .minimumScaleFactor(0.85)
-                .accessibilityIdentifier("surfaceHint")
         }
-        .accessibilityHidden(true)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(current.displayName)
+        .accessibilityValue(current.hint)
+        .accessibilityIdentifier("surfaceGuide")
+    }
+
+    private var current: BrushSurface {
+        surfaces[min(max(0, activeIndex), surfaces.count - 1)]
     }
 
     private enum ChipState { case todo, active, done }
@@ -359,7 +365,6 @@ private struct SurfaceGuideView: View {
                     ? Color.terracottaDeep : (state == .done ? Color.laurel.opacity(0.35) : Color.parchment)
             )
         )
-        .accessibilityIdentifier(state == .active ? "surfaceChipActive" : "surfaceChip")
     }
 }
 

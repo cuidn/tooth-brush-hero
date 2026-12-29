@@ -42,7 +42,8 @@ final class AppModelTests: XCTestCase {
         haptics: FakeHaptics = FakeHaptics(),
         store: FakeStore = FakeStore(),
         clock: FakeClock = FakeClock(),
-        seedProgress: Bool = true
+        seedProgress: Bool = true,
+        processInfo: ProcessInfo = .processInfo
     ) -> (AppModel, FakeClock, FakeSpeech, FakeAudio, FakeHaptics, FakeStore) {
         // Relaunch tests pass seedProgress: false so the store keeps what the
         // previous app instance persisted.
@@ -53,6 +54,7 @@ final class AppModelTests: XCTestCase {
             store: store,
             calendar: calendar,
             clock: clock,
+            processInfo: processInfo,
             speech: speech,
             audio: audio,
             haptics: haptics
@@ -292,6 +294,69 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(speech.calls.contains("stop"))
         XCTAssertTrue(audio.calls.contains("stopMarch"))
         XCTAssertTrue(store.stored.settings.musicEnabled)
+    }
+
+    // MARK: - Onboarding and re-brush reminder (#6)
+
+    @MainActor
+    func testOnboardingIsPendingOnFirstLaunchAndPersistsWhenCompleted() {
+        let (model, _, _, _, _, store) = makeModel()
+        XCTAssertFalse(model.progress.onboardingCompleted)
+
+        model.completeOnboarding()
+        XCTAssertTrue(model.progress.onboardingCompleted)
+        XCTAssertTrue(store.stored.onboardingCompleted)
+        XCTAssertEqual(store.saveCount, 1)
+
+        model.completeOnboarding()
+        XCTAssertEqual(store.saveCount, 1, "completing twice must not save twice")
+    }
+
+    @MainActor
+    func testOnboardingCanBeReplayedFromSettings() {
+        var progress = AppProgress()
+        progress.onboardingCompleted = true
+        let (model, _, _, _, _, store) = makeModel(progress: progress)
+
+        model.replayOnboarding()
+        XCTAssertFalse(model.progress.onboardingCompleted)
+        XCTAssertFalse(store.stored.onboardingCompleted)
+
+        model.replayOnboarding()
+        XCTAssertEqual(store.saveCount, 1)
+    }
+
+    #if DEBUG
+        @MainActor
+        func testUITestFlagSkipsTheOnboardingWithoutWritingTheSave() {
+            let (model, _, _, _, _, store) = makeModel(
+                processInfo: StubProcessInfo(["ZP_UI_TEST_SKIP_ONBOARDING": "1"])
+            )
+            XCTAssertTrue(model.progress.onboardingCompleted)
+            XCTAssertEqual(store.saveCount, 0)
+        }
+    #endif
+
+    @MainActor
+    func testRebrushReminderIsOffByDefaultAndPersists() {
+        let (model, _, _, _, _, store) = makeModel()
+        XCTAssertFalse(model.settings.rebrushReminder)
+
+        model.setRebrushReminder(true)
+        XCTAssertTrue(model.settings.rebrushReminder)
+        XCTAssertTrue(store.stored.settings.rebrushReminder)
+
+        model.setRebrushReminder(true)
+        XCTAssertEqual(store.saveCount, 1)
+    }
+
+    @MainActor
+    func testResetProgressShowsTheOnboardingAgain() {
+        var progress = AppProgress()
+        progress.onboardingCompleted = true
+        let (model, _, _, _, _, _) = makeModel(progress: progress)
+        model.resetProgress()
+        XCTAssertFalse(model.progress.onboardingCompleted)
     }
 
     @MainActor

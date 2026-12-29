@@ -59,6 +59,7 @@ struct SettingsView: View {
                     voiceCard
                     soundCard
                     musicCard
+                    rebrushCard
                     resetCard
                     tipsCard
                     privacyCard
@@ -150,6 +151,40 @@ struct SettingsView: View {
                 identifier: "musicToggle",
                 isOn: Binding(get: { model.settings.musicEnabled }, set: { model.setMusicEnabled($0) })
             )
+        }
+    }
+
+    private var rebrushCard: some View {
+        settingsCard(title: String(localized: "Re-brushing"), icon: "heart.fill") {
+            Toggle(
+                isOn: Binding(
+                    get: { model.settings.rebrushReminder },
+                    set: { model.setRebrushReminder($0) }
+                )
+            ) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Remind parents to re-brush")
+                        .scaledFont(16, weight: .bold, design: .rounded)
+                        .foregroundStyle(Color.ink)
+                    Text("Shows a note for parents after each session.")
+                        .scaledFont(13, weight: .medium, design: .rounded)
+                        .foregroundStyle(Color.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .tint(Color.terracotta)
+            .accessibilityIdentifier("rebrushToggle")
+
+            Button {
+                model.replayOnboarding()
+            } label: {
+                Text("Show the intro again")
+                    .scaledFont(15, weight: .bold, design: .rounded)
+                    .foregroundStyle(Color.terracottaDeep)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("replayOnboardingButton")
         }
     }
 

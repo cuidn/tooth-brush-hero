@@ -11,9 +11,9 @@ and the manual device checklist.
 
 | Layer | What it proves | Runs on |
 | --- | --- | --- |
-| `BrushCore` unit tests (134) | Schedule, rewards, persistence, parent gate. Floor: **90 %** lines | Linux CI container, any Mac |
-| App unit tests (87) | `AppModel`, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
-| UI tests (11) | End-to-end flows through the real app | iOS Simulator |
+| `BrushCore` unit tests (155) | Schedule, rewards, persistence, parent gate. Floor: **90 %** lines | Linux CI container, any Mac |
+| App unit tests (98) | `AppModel`, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
+| UI tests (15) | End-to-end flows through the real app | iOS Simulator |
 | Manual device checklist | Haptics, audio, signing, real hardware ([checklist below](#manual-device-checklist-iphone-12-pro-max)) | iPhone |
 
 Push logic into pure, injectable types and test it in the unit layers. UI tests cover only what
@@ -164,7 +164,7 @@ the class split keeps that a one-flag change.
 | Local pipeline | `scripts/ci_local.sh` | Linux + optional Mac over SSH | see below |
 | Manual device checks | §6 | iPhone 12 Pro Max + Xcode | Xcode Run |
 
-### Core tests (`BrushCore`, 134 tests)
+### Core tests (`BrushCore`, 155 tests)
 
 Coverage groups:
 
@@ -187,17 +187,17 @@ Coverage groups:
 - Coverage floor: **90 % lines** (`bash scripts/ci_coverage_core.sh`); current run is recorded in
   CI job summary.
 
-### App unit tests (`ToothBrushHeroTests`, 87 tests)
+### App unit tests (`ToothBrushHeroTests`, 98 tests)
 
 Using fakes (`TestDoubles.swift`: clock, store, speech, audio, haptics, audio session/events,
 announcement and active-session recorders):
 
-- `AppModelTests` (33): dependency injection/settings, voice/audio forwarding, ducking, voice
+- `AppModelTests` (39): dependency injection/settings, voice/audio forwarding, ducking, voice
   availability, completion/persistence, save/load warnings, workshop/wardrobe mutations, reset,
   clock-derived streak/today state, midnight/timezone notifications, parent-gate persistence and
   lockout across relaunch, active-session lifecycle/expiry, and morning/evening slots, daily cap
   and weekly truce via the model.
-- `SessionOrchestratorTests` (25): start/idempotence, monotonic timing, zone announcements and
+- `SessionOrchestratorTests` (30): start/idempotence, monotonic timing, zone announcements and
   banners, pause/resume/background audio, stop/quit, finish once, coin delay, active-session
   persistence, restored sessions, publish-only-on-visible-change, VoiceOver announcements.
 - `AudioInterruptionPolicyTests` (5) and `AudioCoordinatorTests` (8): interruption decisions,
@@ -206,12 +206,18 @@ announcement and active-session recorders):
 - `SpeechLanguageTests` (2): preferred localization → TTS language mapping and identifiers.
 - `MotionPolicyTests` (5): Reduce Motion resolution (system or UI-test fast mode) and when the
   progress ring's 30 fps timeline is paused (#20).
-- `LaunchOptionsTests` (3): `ZP_UI_TEST_*` parsing, including `ZP_UI_TEST_FAST` (Debug only).
+- `LaunchOptionsTests` (3): `ZP_UI_TEST_*` parsing, including `ZP_UI_TEST_FAST` and
+  `ZP_UI_TEST_SKIP_ONBOARDING` (Debug only).
+- Also in `AppModelTests`/`SessionOrchestratorTests` (#6): onboarding completion/replay/skip flag,
+  re-brush reminder setting, and surface cues (outside first, one cue per step, none while paused,
+  resume mentions the current surface, a new area announces its own first surface).
 
-### UI tests (`ToothBrushHeroUITests`, 11 tests)
+### UI tests (`ToothBrushHeroUITests`, 15 tests)
 
-Split across `SessionFlowUITests` (session lifecycle, 6 tests) and `HomeAndSettingsUITests`
-(5 tests) on a shared `UITestCase` base. Strategy, timings and the flake policy are
+Split across `SessionFlowUITests` (session lifecycle, 6 tests), `HomeAndSettingsUITests`
+(5 tests) and `GuidanceUITests` (4 tests: onboarding walk-through shown once, skip/replay and the
+re-brush reminder, surface guide moving on, en/zh onboarding smoke) on a shared `UITestCase` base.
+The base launches with `ZP_UI_TEST_SKIP_ONBOARDING=1` unless a test is about the intro. Strategy, timings and the flake policy are
 in the sections above.
 
 All tests pin German via `-AppleLanguages (de)` and `-AppleLocale de_DE` where they assert German
@@ -256,7 +262,7 @@ shortens the celebration delay to 0.25 s.
   zh-Hans values; InfoPlist display name localizations exist; Info.plist declares en/de/zh-Hans;
   literal source keys used in Swift/SwiftUI exist in the catalog.
 - GitHub Actions: `core-tests` (Swift container + coverage), `static-checks` (static/localization),
-  `ios-tests` (build, 87 unit tests, 11 UI tests, app coverage ≥ 90 % for the selected app logic
+  `ios-tests` (build, 98 unit tests, 15 UI tests, app coverage ≥ 90 % for the selected app logic
   files, Release hooks/privacy checks).
 - Local pipeline: `bash scripts/ci_local.sh` (core + static), optional `--core-remote HOST`
   (pinned Swift container) and `--mac-host HOST` for the iOS stages; report in

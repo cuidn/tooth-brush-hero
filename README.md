@@ -26,6 +26,9 @@ Screenshots show the German UI; the same screens are available in English and Si
 
 - **Guided brushing**: 3 minutes / 6 areas or 2 minutes / 4 quadrants, a countdown ring, mouth map,
   story gates, voice announcements, transition sounds, haptics and an optional Roman march.
+- **Technique guidance**: every area is split into outside → inside → chewing surfaces (front
+  teeth: outside → inside) with a spoken cue, a hint and a surface indicator; a three-page
+  first-run intro; an optional re-brush reminder for parents.
 - **Rewards with healthy limits**: up to two rewarded sessions per local day; a third session is
   still celebrated but gives no coins and does not change counters. Streak badges and a Roman
   rank album.
@@ -99,7 +102,7 @@ drift.
 swift test --package-path BrushCore
 ```
 
-134 XCTest cases cover schedules, the monotonic session state machine, restorable sessions,
+155 XCTest cases cover schedules, the monotonic session state machine, restorable sessions,
 rewards (daily cap, morning/evening slots, weekly truce, badges), persistence hardening, parent-gate
 lockout, outfits, workshop, and time-zone/DST/midnight edge cases. Coverage floor: **90 % lines**
 (`bash scripts/ci_coverage_core.sh`).
@@ -110,9 +113,9 @@ lockout, outfits, workshop, and time-zone/DST/midnight edge cases. Coverage floo
 bash scripts/ci_ios_test.sh
 ```
 
-This builds the app, runs 87 unit tests in `ToothBrushHeroTests` (AppModel, SessionOrchestrator,
-audio policy/coordinator, speech language, launch options, motion policy, contrast) and 11
-XCUITests (session flow, rewards caps, wardrobe persistence, session recovery, parent-gate
+This builds the app, runs 98 unit tests in `ToothBrushHeroTests` (AppModel, SessionOrchestrator,
+audio policy/coordinator, speech language, launch options, motion policy, contrast) and 15
+XCUITests (session flow, onboarding and surface guidance, rewards caps, wardrobe persistence, session recovery, parent-gate
 lockout, accessibility size, localization smoke, normal-animation smoke). The UI tests run in a
 fast mode (see [docs/testing.md](docs/testing.md)).
 
@@ -141,8 +144,8 @@ GitHub Actions (`.github/workflows/ci.yml`) runs:
   compile, Markdown links, privacy manifest, DEBUG-only test hooks, and the localization catalog check.
 - `ios-tests` (one macOS job, because each macOS job waits separately for a scarce hosted runner):
   XcodeGen drift check (pinned version), signing-configuration check with a placeholder Team ID,
-  a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then the simulator build, 87 app
-  unit tests, 11 UI tests, app logic coverage and the Release hook/privacy checks. It is skipped
+  a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then the simulator build, 98 app
+  unit tests, 15 UI tests, app logic coverage and the Release hook/privacy checks. It is skipped
   for documentation-only changes (`scripts/ci_ios_needed.sh`).
 - `ci-required`: aggregate result of the jobs above; a skipped `ios-tests` counts as success.
 

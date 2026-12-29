@@ -10,17 +10,21 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var soundEnabled: Bool
     /// Roman march during brushing on/off (v1.5, default on).
     public var musicEnabled: Bool
+    /// Show parents a "re-brush together" line after a session (#6). Off by default.
+    public var rebrushReminder: Bool
 
     public init(
         mode: BrushMode = .threeMinutes,
         voiceEnabled: Bool = true,
         soundEnabled: Bool = true,
-        musicEnabled: Bool = true
+        musicEnabled: Bool = true,
+        rebrushReminder: Bool = false
     ) {
         self.mode = mode
         self.voiceEnabled = voiceEnabled
         self.soundEnabled = soundEnabled
         self.musicEnabled = musicEnabled
+        self.rebrushReminder = rebrushReminder
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -28,6 +32,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         case voiceEnabled
         case soundEnabled
         case musicEnabled
+        case rebrushReminder
     }
 
     /// Tolerant decoding: saves from v1.0 - v1.4 have no `musicEnabled` key
@@ -40,6 +45,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         self.voiceEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .voiceEnabled)) ?? true
         self.soundEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .soundEnabled)) ?? true
         self.musicEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .musicEnabled)) ?? true
+        self.rebrushReminder = (try? container.decodeIfPresent(Bool.self, forKey: .rebrushReminder)) ?? false
     }
 }
 
@@ -63,6 +69,10 @@ public struct AppProgress: Codable, Equatable, Sendable {
     public var parentGate: ParentGateGuard
     /// Session in progress, offered for continuation after a relaunch (v1.8, #8).
     public var activeSession: ActiveSessionRecord?
+    /// Whether the first-run intro was shown or skipped (#6). Saves written
+    /// before this field existed count as completed once the player has
+    /// finished a session, so existing players never see the intro.
+    public var onboardingCompleted: Bool
 
     public init(
         schemaVersion: Int = AppProgress.currentSchemaVersion,
@@ -71,7 +81,8 @@ public struct AppProgress: Codable, Equatable, Sendable {
         workshop: WorkshopState = WorkshopState(),
         outfit: MiloOutfit = MiloOutfit(),
         parentGate: ParentGateGuard = ParentGateGuard(),
-        activeSession: ActiveSessionRecord? = nil
+        activeSession: ActiveSessionRecord? = nil,
+        onboardingCompleted: Bool = false
     ) {
         self.schemaVersion = schemaVersion
         self.rewards = rewards
@@ -80,6 +91,7 @@ public struct AppProgress: Codable, Equatable, Sendable {
         self.outfit = outfit
         self.parentGate = parentGate
         self.activeSession = activeSession
+        self.onboardingCompleted = onboardingCompleted
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -90,6 +102,7 @@ public struct AppProgress: Codable, Equatable, Sendable {
         case outfit
         case parentGate
         case activeSession
+        case onboardingCompleted
     }
 
     /// Custom decoding keeps saves from earlier versions readable:
@@ -114,5 +127,8 @@ public struct AppProgress: Codable, Equatable, Sendable {
         self.activeSession =
             (try? container.decodeIfPresent(ActiveSessionRecord.self, forKey: .activeSession))
             ?? nil
+        self.onboardingCompleted =
+            (try? container.decodeIfPresent(Bool.self, forKey: .onboardingCompleted))
+            ?? (self.rewards.completedSessions > 0)
     }
 }

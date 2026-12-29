@@ -13,6 +13,9 @@ struct LaunchOptions: Equatable {
     /// does not wait for animations to go idle, and shortens the celebration
     /// delay. Normal-animation behavior is covered by a dedicated smoke test.
     var fastMode: Bool = false
+    /// `ZP_UI_TEST_SKIP_ONBOARDING=1`: marks the first-run intro as seen so UI
+    /// tests that are not about the intro start on Home (#6).
+    var skipOnboarding: Bool = false
 
     static func current(processInfo: ProcessInfo = .processInfo) -> LaunchOptions {
         #if DEBUG
@@ -21,7 +24,8 @@ struct LaunchOptions: Equatable {
                 resetProgress: environment["ZP_UI_TEST_RESET"] == "1",
                 seedWardrobe: environment["ZP_UI_TEST_SEED_WARDROBE"] == "1",
                 zoneSecondsOverride: environment["ZP_UI_TEST_ZONE_SECONDS"].flatMap { Double($0) },
-                fastMode: environment["ZP_UI_TEST_FAST"] == "1"
+                fastMode: environment["ZP_UI_TEST_FAST"] == "1",
+                skipOnboarding: environment["ZP_UI_TEST_SKIP_ONBOARDING"] == "1"
             )
         #else
             _ = processInfo

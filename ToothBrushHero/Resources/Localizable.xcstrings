@@ -3347,6 +3347,244 @@
           }
         }
       }
+    },
+    "Ave, hero!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ave, Held!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ave，小英雄！"
+          }
+        }
+      }
+    },
+    "Milo the tooth guards the gates against the germ barbarians. Brush every area to liberate all gates – and earn coins and trophies.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milo, der Zahn, bewacht die Tore vor den Bakterien-Barbaren. Putze jeden Bereich, befreie alle Tore – und sammle Münzen und Trophäen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "牙齿小卫士米洛守卫着城门，抵御细菌蛮族。刷干净每个区域，解放所有城门，赢取金币和奖杯。"
+          }
+        }
+      }
+    },
+    "Every area in three steps": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Bereich in drei Schritten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个区域三步走"
+          }
+        }
+      }
+    },
+    "Each area takes 30 seconds: first the outside, then the inside, then the chewing surfaces. Milo tells you when to switch.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Bereich dauert 30 Sekunden: erst außen, dann innen, dann die Kauflächen. Milo sagt dir, wann du wechselst."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个区域刷 30 秒：先刷外侧，再刷内侧，最后刷咀嚼面。米洛会提醒你什么时候换。"
+          }
+        }
+      }
+    },
+    "For parents": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Eltern"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "家长须知"
+          }
+        }
+      }
+    },
+    "Children still need help: take a look and re-brush afterwards. The parent area (behind a short maths question) has settings, a re-brush reminder and tips.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kinder brauchen noch Hilfe: Schaut nach und putzt anschließend nach. Im Eltern-Bereich (hinter einer kurzen Rechenaufgabe) findet ihr Einstellungen, eine Nachputz-Erinnerung und Tipps."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "孩子还需要大人帮忙：请检查并在之后再刷一遍。家长区（需回答一道简单算术题）里有设置、再刷提醒和小贴士。"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过"
+          }
+        }
+      }
+    },
+    "Let's go!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los geht's!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出发！"
+          }
+        }
+      }
+    },
+    "Page %d of %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite %d von %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 页，共 %d 页"
+          }
+        }
+      }
+    },
+    "Grown-ups: take a quick look and re-brush together. Children cannot reach every tooth on their own yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eltern: kurz nachschauen und zusammen nachputzen. Kinder erreichen noch nicht jeden Zahn allein."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "家长请快速检查，并一起再刷一遍。孩子还不能独自刷到每一颗牙。"
+          }
+        }
+      }
+    },
+    "Re-brushing": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachputzen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮忙再刷"
+          }
+        }
+      }
+    },
+    "Remind parents to re-brush": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eltern ans Nachputzen erinnern"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒家长帮忙再刷一遍"
+          }
+        }
+      }
+    },
+    "Shows a note for parents after each session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt nach jedem Putzen einen Hinweis für Eltern."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次刷牙结束后显示给家长的提示。"
+          }
+        }
+      }
+    },
+    "Show the intro again": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einführung erneut zeigen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次查看介绍"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
