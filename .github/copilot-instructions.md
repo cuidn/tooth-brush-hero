@@ -15,7 +15,7 @@ a pointer for Claude Code.
 - Copy is localized in `ToothBrushHero/Resources/Localizable.xcstrings` (English source, German,
   Simplified Chinese) and `InfoPlist.xcstrings` (app name). TTS follows the app language.
 - Key docs: [architecture](../docs/architecture.md), [development](../docs/development.md),
-  [testing](../docs/testing.md), [test plan](../docs/test-plan.md),
+  [testing](../docs/testing.md), [doc index](../docs/README.md),
   [localization](../docs/localization.md), [privacy](../docs/privacy.md),
   [contributing](../CONTRIBUTING.md).
 

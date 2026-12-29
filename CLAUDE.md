@@ -11,7 +11,7 @@ before making any change. GitHub Copilot gets the same guidance from
   on Linux, `ToothBrushHero/` is the app. Xcode 16.4+, XcodeGen 2.49.1, Swift 6.2 for `BrushCore`.
 - Read [AGENTS.md](AGENTS.md), then [docs/architecture.md](docs/architecture.md),
   [docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md) as needed.
-- Manual checklist: [docs/test-plan.md](docs/test-plan.md). Copy workflow:
+- Manual checklist: [docs/testing.md](docs/testing.md#manual-device-checklist-iphone-12-pro-max). Copy workflow:
   [docs/localization.md](docs/localization.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Commands to verify a change

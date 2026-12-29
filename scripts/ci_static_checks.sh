@@ -103,7 +103,7 @@ if ! python3 scripts/check_build_config.py; then
 fi
 
 echo "== Required docs and Markdown links =="
-if ! python3 scripts/check_docs_links.py; then
+if ! python3 scripts/check_docs.py; then
   FAIL=1
 fi
 

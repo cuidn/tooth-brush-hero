@@ -6,8 +6,9 @@ small pull requests are welcome.
 ## Before you start
 
 - Read [AGENTS.md](AGENTS.md) for project conventions, commands and workflow (also linked from
-  [README](README.md)). Product context is in [architecture](docs/architecture.md) and
-  [requirements](docs/requirements.md).
+  [README](README.md)). Product context is in the [documentation index](docs/README.md),
+  [architecture](docs/architecture.md) and [requirements](docs/requirements.md); decisions are
+  recorded in [docs/adr](docs/adr/README.md).
 - For non-trivial changes, open an issue first so the approach can be discussed.
 - Do not include Apple Team IDs, signing profiles, personal certificates, internal hostnames or
   other local/machine-specific information. Signing overrides belong in the gitignored

@@ -31,14 +31,14 @@ before changing anything; it is the source of truth for conventions and workflow
 | `ToothBrushHero/Resources/` | Assets, sounds, `Localizable.xcstrings`, `InfoPlist.xcstrings` |
 | `ToothBrushHeroTests/`, `ToothBrushHeroUITests/` | App unit tests and XCUITests |
 | `scripts/` | CI, lint/format, signing setup, static/localization/docs checks, asset generators |
-| `docs/` | Architecture, requirements, development, testing, test plan, localization, privacy |
+| `docs/` | Documentation index, architecture, requirements, development, testing, localization, privacy, ADRs |
 | `project.yml` | XcodeGen definition — the source for the committed `.xcodeproj` |
 | `Config/Shared.xcconfig` | Committed build config; optionally includes the gitignored local signing file |
 | `.github/` | CI workflows, issue/PR templates, CODEOWNERS, Dependabot, security policy |
 
 Start with [README.md](README.md), [docs/architecture.md](docs/architecture.md),
-[docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md). The manual
-device checklist is in [docs/test-plan.md](docs/test-plan.md).
+[docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md) (which also holds
+the manual device checklist). The documentation index is [docs/README.md](docs/README.md).
 
 ## Commands (run from the repository root)
 
@@ -74,7 +74,7 @@ Other useful commands:
 bash scripts/ci_local.sh --skip-mac   # core + static checks on this machine
 ZP_MAC_HOST=<mac-host> bash scripts/ci_local.sh --require-mac   # adds the macOS stages over SSH
 python3 scripts/check_localization.py
-python3 scripts/check_docs_links.py
+python3 scripts/check_docs.py
 xcodegen generate --spec project.yml # only with XcodeGen 2.49.1; commit the regenerated project
 bash scripts/setup_local_signing.sh <TEAM_ID>  # writes gitignored Config/Local.xcconfig
 bash scripts/ci_screenshots.sh de|en|zh-Hans  # opt-in screenshot capture (macOS)
@@ -224,7 +224,8 @@ A change is done only when all applicable items hold:
 - [docs/architecture.md](docs/architecture.md) — module boundaries, session/reward/persistence model
 - [docs/requirements.md](docs/requirements.md) — product scope and constraints
 - [docs/development.md](docs/development.md) — setup, signing/device, commands, CI, releases
-- [docs/testing.md](docs/testing.md) and [docs/test-plan.md](docs/test-plan.md) — test strategy, timing, flake policy, manual checklist
+- [docs/testing.md](docs/testing.md) — test strategy, timing, flake policy, inventory, manual device checklist
+- [docs/adr/](docs/adr/) — architecture decision records; [ROADMAP.md](ROADMAP.md) — themes and milestones
 - [docs/localization.md](docs/localization.md) — String Catalog workflow
 - [docs/privacy.md](docs/privacy.md), [SECURITY.md](SECURITY.md) — privacy/data and vulnerability reporting
 - [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — collaboration rules

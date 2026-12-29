@@ -205,12 +205,12 @@ tooth-brush-hero/
 ## Documentation
 
 - [Agent instructions](AGENTS.md) — conventions, commands, workflow (also [CLAUDE.md](CLAUDE.md) and [Copilot instructions](.github/copilot-instructions.md))
-- [Architecture](docs/architecture.md)
-- [Requirements](docs/requirements.md)
-- [Development guide](docs/development.md) — setup, signing, real-device install, CI
-- [Test plan](docs/test-plan.md) and [Testing strategy, timing and flake policy](docs/testing.md)
-- [Privacy](docs/privacy.md)
-- [Localization](docs/localization.md)
+- [Documentation index](docs/README.md) lists everything below plus the decision records
+- [Architecture](docs/architecture.md) · [Requirements](docs/requirements.md)
+- [Development guide](docs/development.md) — setup, signing, real-device install, CI, releases
+- [Testing](docs/testing.md) — strategy, timing, flake policy, inventory, manual device checklist
+- [Privacy](docs/privacy.md) · [Localization](docs/localization.md)
+- [Architecture decision records](docs/adr/) · [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Privacy

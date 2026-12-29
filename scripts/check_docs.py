@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Fail when required docs/agent files are missing or a relative Markdown link is broken."""
+"""Documentation checks (#17).
+
+Fails when
+- a required docs/agent file is missing,
+- a relative Markdown link is broken,
+- a document in docs/ (or an ADR) is not listed in docs/README.md (or docs/adr/README.md),
+- a Markdown file still refers to a removed path.
+"""
 import re
 import sys
 from pathlib import Path
@@ -22,6 +29,9 @@ REQUIRED_FILES = (
     "AGENTS.md",
     "CLAUDE.md",
     ".github/copilot-instructions.md",
+    "ROADMAP.md",
+    "docs/README.md",
+    "docs/adr/README.md",
     "docs/architecture.md",
     "docs/requirements.md",
     "docs/development.md",
@@ -29,6 +39,10 @@ REQUIRED_FILES = (
     "docs/localization.md",
     "docs/privacy.md",
 )
+
+
+# Paths that were renamed or removed; mentioning them means a stale reference.
+REMOVED_PATHS = ("test-plan.md", "check_docs_links.py")
 
 
 def markdown_files():
@@ -53,6 +67,26 @@ def broken_links(path):
                 yield lineno, target
 
 
+def unindexed():
+    """Yield docs that the index files do not mention."""
+    for folder, index in (("docs", "docs/README.md"), ("docs/adr", "docs/adr/README.md")):
+        text = (ROOT / index).read_text(encoding="utf-8")
+        for path in sorted((ROOT / folder).glob("*.md")):
+            relative = path.relative_to(ROOT / folder).as_posix()
+            if path.name != "README.md" and relative not in text:
+                yield f"{index}: does not list {path.relative_to(ROOT)}"
+
+
+def stale_references():
+    for path in markdown_files():
+        if path.name == "CHANGELOG.md":
+            continue
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for removed in REMOVED_PATHS:
+                if removed in line:
+                    yield f"{path.relative_to(ROOT)}:{lineno}: stale reference to {removed}"
+
+
 def main():
     missing = [relative for relative in REQUIRED_FILES if not (ROOT / relative).is_file()]
     for relative in missing:
@@ -63,8 +97,9 @@ def main():
         for path in markdown_files()
         for lineno, target in broken_links(path)
     ]
+    failures += list(unindexed()) + list(stale_references())
     for failure in failures:
-        print(failure, file=sys.stderr)
+        print(f"FAIL: {failure}" if not failure.startswith("FAIL") else failure, file=sys.stderr)
     if missing or failures:
         return 1
     print(

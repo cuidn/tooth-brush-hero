@@ -12,6 +12,7 @@ All notable changes are documented here. The format follows
   check for required docs/agent files.
 
 ### Changed
+- Documentation restructured: index (`docs/README.md`), `docs/testing.md` (merged the former test plan), ADRs, `ROADMAP.md`, extended docs checks.
 - App, unit-test and UI-test targets build in Swift 6 language mode with complete strict concurrency.
 - Version bumps are scripted and the version is checked for consistency (`scripts/bump_version.sh`,
   `scripts/check_build_config.py`).
