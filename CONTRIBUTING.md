@@ -77,15 +77,49 @@ All checks must pass:
   system language (use fakes / explicit `-AppleLanguages` in UI tests).
 - New files must be added through the existing XcodeGen source paths and the project regenerated.
 
+## Workflow: issue → branch → pull request → squash merge
+
+1. **Issue first** for bugs, features and any large change. Use the issue templates; small typo or
+   docs fixes can go straight to a PR.
+2. **Branch** from `main` as `type/number-slug`, e.g. `fix/42-timer-pause`, `feat/7-parent-insights`,
+   `docs/17-restructure`, `chore/19-release-0.2.0`. Types: `feat`, `fix`, `docs`, `test`, `refactor`,
+   `perf`, `ci`, `chore`.
+3. **Commit** with [Conventional Commits](https://www.conventionalcommits.org/):
+   `<type>: <description>` (for example `fix: keep the timer paused while a call is active`).
+4. **Open a pull request** using the template; link the issue (`Closes #42`), describe how you
+   tested it and add screenshots for UI changes.
+5. **CI**: the `ci-required` check must be green (it aggregates the Linux and macOS jobs; docs-only
+   changes skip the macOS job). Conversations must be resolved. Dependabot PRs follow the same rule.
+6. **Squash-merge** (the only merge method). The head branch is deleted on merge.
+
+`main` is protected by a repository ruleset: force-pushes and deletion are blocked, and changes
+arrive through pull requests with the `ci-required` check. The maintainer is the only person with
+write access and may bypass the PR requirement for trivial maintenance; everyone else contributes
+from a fork or branch via PR (first-time fork workflows need maintainer approval).
+
 ## Pull requests
 
 - Keep PRs scoped to one issue/feature; describe what changed, why, and how you tested it.
 - Include screenshots for UI changes when practical.
-- Update docs (`README.md`, `docs/`) when user-facing behaviour, setup or tests change.
+- Update docs (`README.md`, `docs/`) and `CHANGELOG.md` (`[Unreleased]`) when user-facing behaviour,
+  setup or tests change.
 - By contributing you agree that your contributions are licensed under the MIT License.
+
+## Triage and releases
+
+- New issues are triaged by the maintainer, who labels them (`bug`, `enhancement`, `maintenance`)
+  and asks for missing information; issues without a reply for 30 days after such a request may be
+  closed.
+- Releases are cut by the maintainer: pre-1.0, features bump MINOR and fixes bump PATCH, tags are
+  `vX.Y.Z`, and the GitHub Release notes come from `CHANGELOG.md`. The steps are in
+  [docs/development.md](docs/development.md#releases-and-versioning).
 
 ## Reporting issues
 
 Use the issue templates; include the app version, iOS version/device (or simulator), language and
-steps to reproduce. Do not attach personal data. For security/privacy issues, avoid posting
-secrets publicly and open a minimal issue asking for a private channel.
+steps to reproduce. Do not attach personal data.
+
+## Security
+
+Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md). Never post secrets or
+personal data in public issues.

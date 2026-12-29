@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow the pre-1.0 rules in
+[docs/development.md](docs/development.md#releases-and-versioning).
+
+## [Unreleased]
+
+### Added
+- Opt-in screenshot workflow, test/coverage job summary, issue and PR templates, security policy.
+
+### Changed
+- Faster, more reliable UI tests (fast mode); stricter lint, warning and analysis gates in CI.
+
+### Fixed
+- Voice availability is looked up off the main thread (first lookup could block for tens of seconds).
+
+## [0.1.0]
+
+- Initial version.

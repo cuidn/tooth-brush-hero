@@ -1,0 +1,24 @@
+name: Task (maintainer)
+description: Internal maintenance, CI, docs or refactoring work
+title: "[Maintenance] "
+labels: ["maintenance"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope / tasks
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true

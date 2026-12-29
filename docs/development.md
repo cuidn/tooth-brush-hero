@@ -221,9 +221,33 @@ UI tests (about 600 s) remain the dominant cost; see the test-quality ticket (#2
 ## Releases and versioning
 
 Version numbers live in `project.yml` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`) and are
-regenerated into the committed project. Before a release, update the version, regenerate, run the
-checks above, update `CHANGELOG.md` (when present) and tag the release (e.g. `v0.2.0`). See
-`CONTRIBUTING.md` for the issue → branch → pull request → CI → squash merge workflow.
+regenerated into the committed project. Pre-1.0 rules: a release with new features bumps MINOR
+(`0.2.0`), a release with only fixes bumps PATCH (`0.1.1`); `1.0.0` marks the first App Store
+release. Breaking changes to saved data need a migration and a MINOR bump.
+
+Release steps:
+
+1. `bash scripts/bump_version.sh 0.2.0` (edits `project.yml`, increments the build number and
+   regenerates the project with XcodeGen).
+2. Move the `## [Unreleased]` entries of `CHANGELOG.md` under a new `## [0.2.0]` heading.
+3. Open a PR `chore/<issue>-release-0.2.0`; wait for the required `ci-required` check; squash-merge.
+4. Tag the merge commit and publish the GitHub Release with the changelog section as notes:
+
+   ```bash
+   git tag -a v0.2.0 -m "v0.2.0" && git push origin v0.2.0
+   gh release create v0.2.0 --title v0.2.0 --notes-file <(sed -n '/^## \[0.2.0\]/,/^## \[/p' CHANGELOG.md | sed '$d')
+   ```
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for the issue → branch → pull request → CI → squash merge
+workflow. Automating the build number in CI is tracked in #10.
+
+### Dependency updates
+
+Dependabot opens weekly PRs for the SHA-pinned GitHub Actions. Merge them when `ci-required` is
+green; close with a comment if an update is incompatible. Dependabot cannot update container
+images used by workflow jobs, so the digest of `swift:6.2-noble` in `ci.yml` is **refreshed
+manually** (at least once per Swift release): pull the new multi-arch digest, update `ci.yml` and
+the Swift-format version note, and run the Linux job.
 
 ## Troubleshooting
 

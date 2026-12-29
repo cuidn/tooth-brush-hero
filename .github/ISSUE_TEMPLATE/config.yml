@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/cuidn/tooth-brush-hero/security/advisories/new
+    about: Use GitHub private vulnerability reporting. Do not post vulnerabilities, secrets or personal data in a public issue.

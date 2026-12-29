@@ -194,7 +194,9 @@ tooth-brush-hero/
 ├── project.yml                 # XcodeGen definition
 ├── ToothBrushHero.xcodeproj/   # committed generated Xcode project
 ├── LICENSE                     # MIT
-└── CONTRIBUTING.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── CHANGELOG.md
 ```
 
 ## Documentation
@@ -205,7 +207,7 @@ tooth-brush-hero/
 - [Test plan](docs/test-plan.md) and [Testing strategy, timing and flake policy](docs/testing.md)
 - [Privacy](docs/privacy.md)
 - [Localization](docs/localization.md)
-- [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Privacy
 
