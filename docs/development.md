@@ -184,6 +184,20 @@ xcodebuild log, test results and the device/analyze logs as the `ios-test-result
 signed build and install on physical hardware cannot be done by CI and stays a manual acceptance
 step on the iPhone.
 
+Measured job times (GitHub-hosted, excluding queue time; 2026-12-29):
+
+| Job | Before (#18 gates added, two macOS jobs) | After (one macOS job) |
+| --- | --- | --- |
+| `ios-tests` | 745 s | 786 s (adds device build 80 s + analyze 42 s, drift ~0 s) |
+| `device-build` | 64 s, separate runner | merged into `ios-tests` |
+| `core-tests` (incl. strict lint) | 43 s | 46 s |
+| `static-checks` (incl. ShellCheck) | 13 s | 17 s |
+| `changes` + `ci-required` | - | 6 s + 2 s |
+
+Wall time is about the same (the two macOS jobs ran in parallel before), but a pull request now
+waits for one scarce macOS runner instead of two, and docs-only changes wait for none. The Simulator
+UI tests (about 600 s) remain the dominant cost; see the test-quality ticket (#20).
+
 ## Releases and versioning
 
 Version numbers live in `project.yml` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`) and are
