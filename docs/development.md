@@ -136,7 +136,9 @@ Expectations for every change:
   so a compiler warning fails the build. Discard unused results explicitly (`_ = call()`).
 - **Shell and Python:** `scripts/*.sh` pass ShellCheck (install with `brew install shellcheck`;
   CI requires it) and `scripts/*.py` compile.
-- **Docs:** relative Markdown links must resolve (`scripts/check_docs_links.py`).
+- **Docs:** required docs/agent files (including `AGENTS.md`, `CLAUDE.md` and
+  `.github/copilot-instructions.md`) must exist and relative Markdown links must resolve
+  (`scripts/check_docs_links.py`).
 - **Project file:** `ToothBrushHero.xcodeproj` must match `project.yml`. After editing `project.yml`
   run `xcodegen generate --spec project.yml` with XcodeGen 2.49.1 (the version pinned in
   `scripts/ci_xcodegen_drift.sh`) and commit the result.

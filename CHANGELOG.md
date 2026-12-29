@@ -8,6 +8,8 @@ All notable changes are documented here. The format follows
 
 ### Added
 - Opt-in screenshot workflow, test/coverage job summary, issue and PR templates, security policy.
+- AI agent instructions (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) and a static
+  check for required docs/agent files.
 
 ### Changed
 - Faster, more reliable UI tests (fast mode); stricter lint, warning and analysis gates in CI.
