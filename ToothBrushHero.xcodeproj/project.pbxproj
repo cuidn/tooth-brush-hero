@@ -595,6 +595,7 @@
 		};
 		2D43060064848780FD105B9F /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B1A7923C277E56550FC45074 /* Shared.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -748,6 +749,7 @@
 		};
 		F08552B7179452DB7B3F4178 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B1A7923C277E56550FC45074 /* Shared.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
