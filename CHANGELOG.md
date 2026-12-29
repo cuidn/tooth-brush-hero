@@ -26,6 +26,8 @@ All notable changes are documented here. The format follows
 - CI runs the macOS job in two tiers: pushes to `main` run the unit tests and a three-test UI smoke
   list; pull requests, a nightly run and manual dispatches run the full suite, device build, analysis
   and Release checks (`ZP_TEST_TIER`, `scripts/ui_smoke_tests.txt`).
+- The macOS CI jobs pin the Xcode version (`.xcode-version`, `scripts/ci_select_xcode.sh`) instead of
+  relying on the runner image default.
 
 ### Fixed
 - Resetting progress also removes any saved recovery copies.

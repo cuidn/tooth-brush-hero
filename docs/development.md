@@ -305,6 +305,16 @@ images used by workflow jobs, so the digest of `swift:6.2-noble` in `ci.yml` is 
 manually** (at least once per Swift release): pull the new multi-arch digest, update `ci.yml` and
 the Swift-format version note, and run the Linux job.
 
+### Pinned Xcode version
+
+The macOS jobs (CI and Screenshots) use the Xcode version in [`.xcode-version`](../.xcode-version)
+(currently `16.4`, the minimum supported version), selected by `scripts/ci_select_xcode.sh`, instead
+of whatever the `macos-15` image makes the default. Local builds may use a newer Xcode; CI is the
+baseline that proves the minimum toolchain. GitHub eventually removes old Xcode versions from the
+runner image; the job then fails in the "Select pinned Xcode" step and lists the installed versions.
+To upgrade, change `.xcode-version` to an installed version, update the minimum in the README,
+CONTRIBUTING and this guide, and run the full tier (Actions -> CI -> Run workflow).
+
 ## Troubleshooting
 
 ### "Signing for 'ToothBrushHero' requires a development team"

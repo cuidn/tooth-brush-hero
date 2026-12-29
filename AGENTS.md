@@ -216,7 +216,8 @@ A change is done only when all applicable items hold:
   strings. Do not re-enable it unless the catalog keys become valid Swift symbols.
 - **Dependabot action updates:** review the version, merge when `ci-required` is green, or close
   with a comment if incompatible. The `swift:6.2-noble` container digest in `ci.yml` is updated
-  manually (Dependabot cannot update `container:` images).
+  manually (Dependabot cannot update `container:` images). The macOS jobs use the Xcode version in
+  `.xcode-version` (`scripts/ci_select_xcode.sh`); change it deliberately, never to "latest".
 - **Cannot run Xcode on Linux:** that is expected. Run `ci_local.sh --skip-mac`, push a branch and
   let GitHub Actions run the macOS job; do not report iOS tests as passed without a green run.
 
