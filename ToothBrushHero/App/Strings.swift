@@ -115,6 +115,10 @@ enum Strings {
         String(format: String(localized: "Now: %@. Gate %d of %d."), zone, gate, total)
     }
 
+    static func voiceOverWithSurface(_ announcement: String, surface: BrushSurface) -> String {
+        String(format: String(localized: "%@ %@"), announcement, surface.spokenCue)
+    }
+
     static var voiceOverPause: String {
         String(localized: "Pause. Your toothbrush is waiting for you.")
     }

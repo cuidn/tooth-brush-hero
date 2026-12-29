@@ -131,7 +131,11 @@ final class SessionOrchestrator: ObservableObject {
         speech.announceStart(firstZone: snapshot.zone.id, surface: snapshot.surface)
         showBanner(BannerMessage(text: Strings.defendFirstGate, icon: "shield.fill"))
         haptics.button()
-        announce(Strings.voiceOverStart(zone: snapshot.zone.id.displayName, gateCount: schedule.count))
+        announce(
+            Strings.voiceOverWithSurface(
+                Strings.voiceOverStart(zone: snapshot.zone.id.displayName, gateCount: schedule.count),
+                surface: snapshot.surface
+            ))
     }
 
     /// Advances the session to the current monotonic time (~5 Hz).
@@ -159,7 +163,10 @@ final class SessionOrchestrator: ObservableObject {
         session.resume(now: clock.uptime)
         update(at: clock.uptime)
         persistActiveSession()
-        announce(Strings.voiceOverResume(zone: snapshot.zone.id.displayName))
+        announce(
+            Strings.voiceOverWithSurface(
+                Strings.voiceOverResume(zone: snapshot.zone.id.displayName), surface: snapshot.surface
+            ))
     }
 
     /// The app left the foreground: pause the session, save the in-progress
@@ -246,7 +253,11 @@ final class SessionOrchestrator: ObservableObject {
         }
         audio.zoneHorn()
         haptics.zoneChange()
-        announce(Strings.voiceOverZone(zone: zone.displayName, gate: gateNumber, total: schedule.count))
+        announce(
+            Strings.voiceOverWithSurface(
+                Strings.voiceOverZone(zone: zone.displayName, gate: gateNumber, total: schedule.count),
+                surface: snapshot.surface
+            ))
         persistActiveSession()
     }
 

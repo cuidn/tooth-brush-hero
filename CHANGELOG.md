@@ -30,6 +30,7 @@ All notable changes are documented here. The format follows
   relying on the runner image default.
 
 ### Fixed
+- Restored brushing sessions resume music and VoiceOver announces the current surface.
 - Resetting progress also removes any saved recovery copies.
 - Badge and wardrobe unlock text now derives from the same thresholds as unlock logic.
 - Voice availability is looked up off the main thread (first lookup could block for tens of seconds).

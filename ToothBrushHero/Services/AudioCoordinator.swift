@@ -116,6 +116,7 @@ final class AudioCoordinator: AudioPlaying {
 
     private let session: AudioSessionProviding
     private let events: AudioSessionEventProviding
+    private let makeMusicPlayer: () -> AVAudioPlayer?
 
     private var effectPlayers: [String: AVAudioPlayer] = [:]
     private var musicPlayer: AVAudioPlayer?
@@ -129,9 +130,14 @@ final class AudioCoordinator: AudioPlaying {
 
     init(
         session: AudioSessionProviding = SystemAudioSession(),
-        events: AudioSessionEventProviding? = nil
+        events: AudioSessionEventProviding? = nil,
+        makeMusicPlayer: @escaping () -> AVAudioPlayer? = {
+            guard let url = Bundle.main.url(forResource: "march", withExtension: "wav") else { return nil }
+            return try? AVAudioPlayer(contentsOf: url)
+        }
     ) {
         self.session = session
+        self.makeMusicPlayer = makeMusicPlayer
         let resolvedEvents = events ?? SystemAudioSessionEvents()
         self.events = resolvedEvents
         resolvedEvents.onInterruptionBegan = { [weak self] in self?.interruptionBegan() }
@@ -212,9 +218,7 @@ final class AudioCoordinator: AudioPlaying {
         guard musicEnabled else { return }
         activateSession()
         if musicPlayer == nil {
-            guard let url = Bundle.main.url(forResource: "march", withExtension: "wav"),
-                let player = try? AVAudioPlayer(contentsOf: url)
-            else {
+            guard let player = makeMusicPlayer() else {
                 return
             }
             player.numberOfLoops = -1
@@ -230,9 +234,7 @@ final class AudioCoordinator: AudioPlaying {
     }
 
     func resumeMarch() {
-        guard musicEnabled else { return }
-        activateSession()
-        musicPlayer?.play()
+        startMarch()
     }
 
     /// Stops the march and rewinds it for the next session.

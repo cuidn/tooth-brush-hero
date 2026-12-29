@@ -148,6 +148,20 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.speech.announcedSurfaces.last, .inner)
     }
 
+    func testRestoredResumeAnnouncesSavedSurfaceWithVoiceDisabled() {
+        let record = ActiveSessionRecord(
+            schedule: BrushSchedule(mode: .threeMinutes, zoneDuration: 9),
+            elapsed: 4,
+            savedAt: TestCalendar.date(2025, 5, 12, 20, 0)
+        )
+        let h = makeHarness(restoring: record)
+        h.speech.enabled = false
+        h.orchestrator.start()
+        XCTAssertTrue(h.announcements.messages.isEmpty)
+        h.orchestrator.resume()
+        XCTAssertTrue(h.announcements.messages.last?.contains(BrushSurface.inner.spokenCue) == true)
+    }
+
     // MARK: - Timing (#14)
 
     func testTickAdvancesElapsedUsingMonotonicUptime() {
@@ -540,11 +554,13 @@ final class SessionOrchestratorTests: XCTestCase {
 
     func testStartZoneChangeAndFinishPostAccessibilityAnnouncements() {
         let h = makeHarness()
+        h.speech.enabled = false
         h.orchestrator.start()
         let firstZone = h.schedule.zones[0].id.displayName
         XCTAssertEqual(
             h.announcements.messages.first,
-            Strings.voiceOverStart(zone: firstZone, gateCount: h.schedule.count)
+            Strings.voiceOverWithSurface(
+                Strings.voiceOverStart(zone: firstZone, gateCount: h.schedule.count), surface: .outer)
         )
 
         h.clock.advanceUptime(10.1)
@@ -552,7 +568,8 @@ final class SessionOrchestratorTests: XCTestCase {
         let secondZone = h.schedule.zones[1].id.displayName
         XCTAssertTrue(
             h.announcements.messages.contains(
-                Strings.voiceOverZone(zone: secondZone, gate: 2, total: h.schedule.count)
+                Strings.voiceOverWithSurface(
+                    Strings.voiceOverZone(zone: secondZone, gate: 2, total: h.schedule.count), surface: .outer)
             ),
             "Unexpected announcements: \(h.announcements.messages)"
         )
@@ -567,13 +584,15 @@ final class SessionOrchestratorTests: XCTestCase {
 
     func testPauseAndResumePostAccessibilityAnnouncements() {
         let h = makeHarness()
+        h.speech.enabled = false
         h.orchestrator.start()
         h.orchestrator.pause()
         XCTAssertTrue(h.announcements.messages.contains(Strings.voiceOverPause))
         h.orchestrator.resume()
         XCTAssertTrue(
             h.announcements.messages.contains(
-                Strings.voiceOverResume(zone: h.schedule.zones[0].id.displayName)
+                Strings.voiceOverWithSurface(
+                    Strings.voiceOverResume(zone: h.schedule.zones[0].id.displayName), surface: .outer)
             )
         )
     }

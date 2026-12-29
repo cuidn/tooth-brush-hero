@@ -101,6 +101,23 @@ final class AudioCoordinatorTests: XCTestCase {
         coordinator.duckMusic(false)
     }
 
+    func testFreshResumeAttemptsToCreateMarchOnlyWhenEnabled() {
+        let session = FakeAudioSession()
+        var attempts = 0
+        let coordinator = AudioCoordinator(session: session, events: FakeAudioSessionEvents()) {
+            attempts += 1
+            return nil
+        }
+        XCTAssertEqual(attempts, 0)
+        coordinator.setMusicEnabled(false)
+        coordinator.resumeMarch()
+        XCTAssertEqual(attempts, 0)
+        coordinator.setMusicEnabled(true)
+        coordinator.resumeMarch()
+        XCTAssertEqual(attempts, 1)
+        XCTAssertEqual(session.setActiveCalls.last?.active, true)
+    }
+
     func testInterruptionBeganWithoutMusicMarksSessionInactiveButDoesNotResume() {
         let (coordinator, session, events) = makeCoordinator()
         coordinator.activateSession()
