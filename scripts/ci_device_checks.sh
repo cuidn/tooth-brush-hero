@@ -74,8 +74,8 @@ if ! grep -Eq '^[[:space:]]*DEVELOPMENT_TEAM = TESTTEAM01$' build/device-setting
   grep -n 'DEVELOPMENT_TEAM' build/device-settings.log | head -5 >&2 || true
   exit 1
 fi
-if ! grep -Eq '^[[:space:]]*SDKROOT = iphoneos$' build/device-settings.log; then
-  echo "FAIL: build settings did not target the iOS device SDK (SDKROOT = iphoneos)." >&2
+if ! grep -Eq '^[[:space:]]*PLATFORM_NAME = iphoneos$' build/device-settings.log; then
+  echo "FAIL: build settings did not target the iOS device platform (PLATFORM_NAME = iphoneos)." >&2
   exit 1
 fi
 echo "OK: DEVELOPMENT_TEAM resolves to the dummy Team ID for generic/platform=iOS."
