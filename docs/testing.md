@@ -93,6 +93,32 @@ within 1 s locally without the smoke test) and the job is about 4 min over. Meas
    now does the lookup off the main thread (started at launch and when Settings opens) and
    publishes the result.
 
+### CI runtime experiments (#12): what did not help
+
+`ci_ios_test.sh` records `simulator-boot`, `build-for-testing` and `tests` phase times and the
+job summary shows them next to the test counts, so every run documents itself. Two ideas were
+measured on GitHub's `macos-15` runner (3 cores) and **not kept**:
+
+| Run | Variant | boot | build | tests | `ios-tests` job |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | DerivedData cache, miss | 94 s | 251 s | 266 s | 870 s |
+| 2 | DerivedData cache, exact hit | 109 s | 183 s | 300 s | 894 s |
+| 3 | boot started early, blocking | hidden | 44 s | 195 s | 558 s |
+| 4 | boot started early, blocking | 73 s step | 63 s | 257 s | 904 s |
+| 5 | boot started early, in background | hidden | 53 s | 304 s | 915 s |
+
+- **DerivedData cache** (restored with file mtimes reset to commit times): even with identical
+  sources it only cut the build phase from 251 s to 183 s, and the job total was unchanged
+  (870 s vs 894 s). Not worth a 10 GB cache and the extra moving parts.
+- **Overlapping the simulator boot** with the device build/analyze/compile: the boot disappears
+  from its own phase, but the device build then took 238-316 s instead of 53-108 s because the
+  booting simulator competes for the 3 cores. The work shifts between steps and the total stays
+  about the same.
+- **Runner variance dominates.** The same workload ran 558 s once and 870-915 s four times;
+  single phases vary by 2-5x. Compare several runs, never one, before attributing a change to a
+  cause. Reducing the amount of work (fast mode, fewer waits, #20) is the reliable lever; a larger
+  runner is the other.
+
 ### Parallel testing: evaluated, not enabled
 
 Xcode runs test **classes** in parallel, so the UI tests were split into `SessionFlowUITests`

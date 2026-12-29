@@ -198,6 +198,12 @@ xcodebuild log, test results and the device/analyze logs as the `ios-test-result
 signed build and install on physical hardware cannot be done by CI and stays a manual acceptance
 step on the iPhone.
 
+Every run also writes a **job summary** (test counts, simulator/build/test phase times from
+`scripts/ci_test_summary.py`, BrushCore test count and coverage, app-logic coverage). The manual
+**Screenshots** workflow (`workflow_dispatch`) regenerates the docs screenshots as an artifact; see
+[Regenerating screenshots](#regenerating-screenshots). Caching and simulator-boot overlap were
+measured and rejected, see [testing.md](testing.md#ci-runtime-experiments-12-what-did-not-help).
+
 Measured job times (GitHub-hosted, excluding queue time; 2026-12-29):
 
 | Job | Before (#18 gates added, two macOS jobs) | After (one macOS job) |

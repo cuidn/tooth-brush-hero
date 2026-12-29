@@ -102,11 +102,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Cold simulator boots take ~100 s on hosted runners and nothing needs the
-      # simulator until the tests, so start booting now and overlap it with the
-      # drift/device/analyze checks and the compile (#12).
-      - name: Start simulator boot
-        run: bash scripts/ci_ios_test.sh --boot-only
       - name: Verify XcodeGen project is in sync with project.yml
         run: bash scripts/ci_xcodegen_drift.sh
       - name: Verify device signing config and build for iOS device SDK
