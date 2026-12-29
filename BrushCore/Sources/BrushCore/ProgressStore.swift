@@ -67,6 +67,9 @@ public final class UserDefaultsProgressStore: ProgressStore {
             throw ProgressStoreError.encodingFailed
         }
         defaults.set(data, forKey: key)
+        // Flush synchronously so a session-in-progress record survives an
+        // immediate termination right after backgrounding.
+        defaults.synchronize()
     }
 
     public func reset() {

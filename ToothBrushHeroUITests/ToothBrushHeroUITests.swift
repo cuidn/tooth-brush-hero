@@ -51,6 +51,28 @@ final class ToothBrushHeroUITests: XCTestCase {
         XCTAssertEqual(result, .completed, "Expected label '\(expected)', got '\(element.label)'")
     }
 
+    /// Polls until the element exists and is hittable. UI transitions (e.g.
+    /// dismissing a full-screen cover) can briefly leave elements in the
+    /// hierarchy before they accept taps; waiting avoids flaky AX scroll errors.
+    private func waitForHittable(
+        _ element: XCUIElement,
+        timeout: TimeInterval = 15,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if element.exists && element.isHittable { return }
+            Thread.sleep(forTimeInterval: 0.2)
+        }
+        XCTAssertTrue(
+            element.exists && element.isHittable,
+            "Element should be hittable: \(element)",
+            file: file,
+            line: line
+        )
+    }
+
     // MARK: - Tests
 
     /// Home -> short session -> celebration -> reward -> home reflects coin,
@@ -93,10 +115,12 @@ final class ToothBrushHeroUITests: XCTestCase {
         // "Weiter" only appears after the ~3 s animation.
         let continueButton = app.buttons["continueButton"]
         XCTAssertTrue(continueButton.waitForExistence(timeout: 10), "Continue button should appear")
+        waitForHittable(continueButton)
         continueButton.tap()
 
         // Back on the home screen with updated stats.
         XCTAssertTrue(startButton.waitForExistence(timeout: 10), "Should return to the home screen")
+        waitForHittable(startButton)
         waitForLabel(app.staticTexts["coinTotal"], toEqual: "1")
         waitForLabel(app.staticTexts["streakTotal"], toEqual: "1")
         waitForLabel(app.staticTexts["todayStatus"], toEqual: "Heute schon 1× geputzt")
@@ -104,6 +128,7 @@ final class ToothBrushHeroUITests: XCTestCase {
         // Rewards screen shows the unlocked sticker and the coin balance.
         let rewardsButton = app.buttons["rewardsButton"]
         XCTAssertTrue(rewardsButton.waitForExistence(timeout: 5))
+        waitForHittable(rewardsButton)
         rewardsButton.tap()
 
         XCTAssertTrue(app.staticTexts["Legionär"].waitForExistence(timeout: 10))
@@ -113,11 +138,13 @@ final class ToothBrushHeroUITests: XCTestCase {
         // Mosaic workshop: place an unlocked sticker and verify it persists.
         let workshopButton = app.buttons["workshopButton"]
         XCTAssertTrue(workshopButton.waitForExistence(timeout: 5), "Workshop entry should exist")
+        waitForHittable(workshopButton)
         workshopButton.tap()
 
         let trayBadge = app.buttons["tray-badge-ersteBuerste"]
         XCTAssertTrue(trayBadge.waitForExistence(timeout: 10), "Unlocked sticker should be offered")
         waitForLabel(app.staticTexts["workshopCount"], toEqual: "0 Sticker auf dem Mosaik")
+        waitForHittable(trayBadge)
         trayBadge.tap()
         waitForLabel(app.staticTexts["workshopCount"], toEqual: "1 Sticker auf dem Mosaik")
 
@@ -378,7 +405,9 @@ final class ToothBrushHeroUITests: XCTestCase {
         // then leave the app (saves the record) and terminate it.
         Thread.sleep(forTimeInterval: 1.5)
         XCUIDevice.shared.press(.home)
-        Thread.sleep(forTimeInterval: 1.0)
+        // Give the app time to handle the background transition and flush
+        // the saved session before terminating it.
+        Thread.sleep(forTimeInterval: 2.0)
         app.terminate()
 
         let relaunched = launchApp(reset: false, zoneSeconds: "10")
@@ -387,6 +416,7 @@ final class ToothBrushHeroUITests: XCTestCase {
             resumeOffer.waitForExistence(timeout: 15),
             "A saved session should offer 'Weiterputzen?' after relaunch"
         )
+        waitForHittable(resumeOffer)
         resumeOffer.tap()
 
         // A restored session starts paused; the child confirms to continue.
@@ -395,6 +425,7 @@ final class ToothBrushHeroUITests: XCTestCase {
             resumeButton.waitForExistence(timeout: 10),
             "The restored session should wait on the pause overlay"
         )
+        waitForHittable(resumeButton)
         resumeButton.tap()
         XCTAssertTrue(
             relaunched.buttons["pauseButton"].waitForExistence(timeout: 5),
