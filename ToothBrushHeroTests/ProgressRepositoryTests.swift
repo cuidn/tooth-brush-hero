@@ -31,11 +31,11 @@ final class ProgressRepositoryTests: XCTestCase {
         let repository = makeRepository(store: store)
         store.saveError = TestError.saveFailed
 
-        repository.mode = .twoMinutes
+        repository.setMode(.twoMinutes)
         repository.persist()
         XCTAssertEqual(repository.storageWarning, Strings.saveWarning)
 
-        repository.mode = .threeMinutes
+        repository.setMode(.threeMinutes)
         repository.persist()
         XCTAssertEqual(repository.storageWarning, Strings.saveWarning)
     }
@@ -107,17 +107,19 @@ final class ProgressRepositoryTests: XCTestCase {
     func testPersistWritesEverySlice() {
         let store = FakeStore()
         let repository = makeRepository(store: store)
-        repository.rewards.coins = 7
-        repository.mode = .twoMinutes
-        repository.voiceEnabled = false
-        repository.soundEnabled = false
-        repository.musicEnabled = false
-        repository.rebrushReminder = true
-        repository.onboardingCompleted = true
-        repository.outfit.head = .laurel
-        repository.workshop = WorkshopState(placements: [
-            MosaicPlacement(badge: .ersteBuerste, x: 0.5, y: 0.5)
-        ])
+        repository.updateRewards { $0.coins = 7 }
+        repository.setMode(.twoMinutes)
+        repository.setVoiceEnabled(false)
+        repository.setSoundEnabled(false)
+        repository.setMusicEnabled(false)
+        repository.setRebrushReminder(true)
+        repository.setOnboardingCompleted(true)
+        repository.updateOutfit { $0.head = .laurel }
+        repository.updateWorkshop { workshop in
+            workshop = WorkshopState(placements: [
+                MosaicPlacement(badge: .ersteBuerste, x: 0.5, y: 0.5)
+            ])
+        }
 
         repository.persist()
 

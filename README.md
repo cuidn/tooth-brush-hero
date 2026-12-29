@@ -113,7 +113,7 @@ lockout, outfits, workshop, and time-zone/DST/midnight edge cases. Coverage floo
 bash scripts/ci_ios_test.sh
 ```
 
-This builds the app, runs 134 unit tests in `ToothBrushHeroTests` (AppModel/stores, SessionOrchestrator,
+This builds the app, runs 133 unit tests in `ToothBrushHeroTests` (AppModel/stores, SessionOrchestrator,
 audio policy/coordinator, speech language, launch options, motion policy, contrast) and 15
 XCUITests (session flow, onboarding and surface guidance, rewards caps, wardrobe persistence, session recovery, parent-gate
 lockout, accessibility size, localization smoke, normal-animation smoke). The UI tests run in a
@@ -146,7 +146,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs:
   compile, Markdown links, privacy manifest, DEBUG-only test hooks, and the localization catalog check.
 - `ios-tests` (one macOS job, because each macOS job waits separately for a scarce hosted runner):
   XcodeGen drift check (pinned version), signing-configuration check with a placeholder Team ID,
-  a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then the simulator build, 134 app
+  a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then the simulator build, 133 app
   unit tests, 15 UI tests, app logic coverage and the Release hook/privacy checks. It is skipped
   for documentation-only changes (`scripts/ci_ios_needed.sh`).
 - `ci-required`: aggregate result of the jobs above; a skipped `ios-tests` counts as success.

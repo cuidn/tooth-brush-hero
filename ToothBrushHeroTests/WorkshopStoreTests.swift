@@ -16,15 +16,15 @@ final class WorkshopStoreTests: XCTestCase {
         let dateContext = AppDateContext(clock: FakeClock(), calendar: TestCalendar.berlin())
         let rewards = RewardsStore(
             repository: repository, dateContext: dateContext, clock: FakeClock())
-        let workshop = WorkshopStore(repository: repository, rewards: rewards)
+        let workshop = WorkshopStore(repository: repository)
         return (workshop, rewards, repository, store)
     }
 
     func testPlaceOnlyUnlockedBadgeAndPersists() {
         var progress = AppProgress()
         progress.rewards.unlockedBadges = [.ersteBuerste]
-        let (workshop, _, repository, store) = makeStore(progress: progress)
-        XCTAssertEqual(workshop.unlockedBadgeList, [.ersteBuerste])
+        let (workshop, rewards, repository, store) = makeStore(progress: progress)
+        XCTAssertEqual(rewards.unlockedBadgeList, [.ersteBuerste])
 
         let placement = workshop.place(.ersteBuerste, atX: 0.4, y: 0.6)
         XCTAssertNotNil(placement)

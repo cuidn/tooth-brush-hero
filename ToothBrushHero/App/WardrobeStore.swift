@@ -28,9 +28,9 @@ final class WardrobeStore {
     func selectHeadgear(_ gear: Headgear) -> Bool {
         guard gear.isUnlocked(by: repository.rewards) else { return false }
         guard repository.outfit.head != gear else { return true }
-        var outfit = repository.outfit
-        outfit.head = gear
-        repository.outfit = outfit
+        repository.updateOutfit { outfit in
+            outfit.head = gear
+        }
         repository.persist()
         return true
     }
@@ -39,9 +39,9 @@ final class WardrobeStore {
     func selectBackgear(_ gear: Backgear) -> Bool {
         guard gear.isUnlocked(by: repository.rewards) else { return false }
         guard repository.outfit.back != gear else { return true }
-        var outfit = repository.outfit
-        outfit.back = gear
-        repository.outfit = outfit
+        repository.updateOutfit { outfit in
+            outfit.back = gear
+        }
         repository.persist()
         return true
     }
@@ -50,9 +50,9 @@ final class WardrobeStore {
     func selectExtragear(_ gear: ExtraGear) -> Bool {
         guard gear.isUnlocked(by: repository.rewards) else { return false }
         guard repository.outfit.extra != gear else { return true }
-        var outfit = repository.outfit
-        outfit.extra = gear
-        repository.outfit = outfit
+        repository.updateOutfit { outfit in
+            outfit.extra = gear
+        }
         repository.persist()
         return true
     }

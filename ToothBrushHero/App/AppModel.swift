@@ -13,7 +13,7 @@ final class AppModel {
     let workshop: WorkshopStore
     let wardrobe: WardrobeStore
     let sessionRecovery: SessionRecoveryStore
-    let persistence: ProgressRepository
+    private let persistence: ProgressRepository
     let dateContext: AppDateContext
     let clock: AppClock
     let speech: SpeechAnnouncing
@@ -45,7 +45,7 @@ final class AppModel {
             repository: persistence, dateContext: dateContext, clock: resolvedClock)
         let settings = SettingsStore(
             repository: persistence, speech: resolvedSpeech, audio: resolvedAudio, clock: resolvedClock)
-        let workshop = WorkshopStore(repository: persistence, rewards: rewards)
+        let workshop = WorkshopStore(repository: persistence)
         let wardrobe = WardrobeStore(repository: persistence)
         let sessionRecovery = SessionRecoveryStore(repository: persistence, clock: resolvedClock)
 
@@ -79,6 +79,9 @@ final class AppModel {
 
     /// True when debug UI-test fast mode forces Reduce Motion on.
     var forcesReducedMotion: Bool { options.fastMode }
+
+    /// Read-only storage warning for the parent settings card (#13).
+    var storageWarning: String? { persistence.storageWarning }
 
     /// Clears all rewards and restores the default settings.
     func resetProgress() {

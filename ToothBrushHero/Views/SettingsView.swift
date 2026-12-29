@@ -52,7 +52,7 @@ struct SettingsView: View {
             AppBackground()
             ScrollView {
                 VStack(spacing: 16) {
-                    if let warning = model.persistence.storageWarning {
+                    if let warning = model.storageWarning {
                         storageWarningCard(warning)
                     }
                     durationCard

@@ -60,16 +60,16 @@ final class SettingsStore {
 
     func setMode(_ mode: BrushMode) {
         guard repository.mode != mode else { return }
-        repository.mode = mode
+        repository.setMode(mode)
         // A pending session for the old duration must not be offered after
         // the parent changed the mode (#8).
-        repository.activeSession = nil
+        repository.setActiveSession(nil)
         repository.persist()
     }
 
     func setVoiceEnabled(_ enabled: Bool) {
         guard repository.voiceEnabled != enabled else { return }
-        repository.voiceEnabled = enabled
+        repository.setVoiceEnabled(enabled)
         speech.enabled = enabled
         if !enabled { speech.stop() }
         repository.persist()
@@ -77,7 +77,7 @@ final class SettingsStore {
 
     func setSoundEnabled(_ enabled: Bool) {
         guard repository.soundEnabled != enabled else { return }
-        repository.soundEnabled = enabled
+        repository.setSoundEnabled(enabled)
         audio.enabled = enabled
         repository.persist()
     }
@@ -85,7 +85,7 @@ final class SettingsStore {
     /// Roman march during brushing on/off (v1.5).
     func setMusicEnabled(_ enabled: Bool) {
         guard repository.musicEnabled != enabled else { return }
-        repository.musicEnabled = enabled
+        repository.setMusicEnabled(enabled)
         audio.setMusicEnabled(enabled)
         repository.persist()
     }
@@ -93,7 +93,7 @@ final class SettingsStore {
     /// Re-brush reminder for parents on the celebration screen (#6).
     func setRebrushReminder(_ enabled: Bool) {
         guard repository.rebrushReminder != enabled else { return }
-        repository.rebrushReminder = enabled
+        repository.setRebrushReminder(enabled)
         repository.persist()
     }
 
@@ -102,14 +102,14 @@ final class SettingsStore {
     /// The first-run intro was finished or skipped.
     func completeOnboarding() {
         guard !repository.onboardingCompleted else { return }
-        repository.onboardingCompleted = true
+        repository.setOnboardingCompleted(true)
         repository.persist()
     }
 
     /// Shows the intro again (parent settings).
     func replayOnboarding() {
         guard repository.onboardingCompleted else { return }
-        repository.onboardingCompleted = false
+        repository.setOnboardingCompleted(false)
         repository.persist()
     }
 
@@ -124,18 +124,18 @@ final class SettingsStore {
     /// returns the lockout duration that applies (0 = retry immediately).
     @discardableResult
     func registerParentGateFailure() -> TimeInterval {
-        var guardState = repository.parentGate
-        let lock = guardState.registerFailure(at: clock.now)
-        repository.parentGate = guardState
+        let lock = repository.updateParentGate { guardState in
+            guardState.registerFailure(at: clock.now)
+        }
         repository.persist()
         return lock
     }
 
     /// Clears the failure counter and any lockout after a correct answer.
     func registerParentGateSuccess() {
-        var guardState = repository.parentGate
-        guardState.registerSuccess()
-        repository.parentGate = guardState
+        repository.updateParentGate { guardState in
+            guardState.registerSuccess()
+        }
         repository.persist()
     }
 

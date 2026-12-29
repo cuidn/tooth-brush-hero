@@ -16,17 +16,17 @@ final class ProgressRepository {
     /// Non-nil when the saved progress could not be read or written (#13).
     private(set) var storageWarning: String?
 
-    var rewards: RewardState
-    var mode: BrushMode
-    var voiceEnabled: Bool
-    var soundEnabled: Bool
-    var musicEnabled: Bool
-    var rebrushReminder: Bool
-    var onboardingCompleted: Bool
-    var parentGate: ParentGateGuard
-    var workshop: WorkshopState
-    var outfit: MiloOutfit
-    var activeSession: ActiveSessionRecord?
+    private(set) var rewards: RewardState
+    private(set) var mode: BrushMode
+    private(set) var voiceEnabled: Bool
+    private(set) var soundEnabled: Bool
+    private(set) var musicEnabled: Bool
+    private(set) var rebrushReminder: Bool
+    private(set) var onboardingCompleted: Bool
+    private(set) var parentGate: ParentGateGuard
+    private(set) var workshop: WorkshopState
+    private(set) var outfit: MiloOutfit
+    private(set) var activeSession: ActiveSessionRecord?
 
     @ObservationIgnored private let store: ProgressStore
     @ObservationIgnored private let logger = Logger(
@@ -96,6 +96,40 @@ final class ProgressRepository {
             save(effective)
         }
     }
+
+    /// Controlled mutations for the focused stores. The slices stay
+    /// read-only to callers so a view cannot assign persisted state and bypass
+    /// store rules such as unlock checks (#8).
+    @discardableResult
+    func updateRewards<R>(_ body: (inout RewardState) -> R) -> R {
+        body(&rewards)
+    }
+
+    @discardableResult
+    func updateWorkshop<R>(_ body: (inout WorkshopState) -> R) -> R {
+        body(&workshop)
+    }
+
+    @discardableResult
+    func updateOutfit<R>(_ body: (inout MiloOutfit) -> R) -> R {
+        body(&outfit)
+    }
+
+    @discardableResult
+    func updateParentGate<R>(_ body: (inout ParentGateGuard) -> R) -> R {
+        body(&parentGate)
+    }
+
+    func setActiveSession(_ record: ActiveSessionRecord?) {
+        activeSession = record
+    }
+
+    func setMode(_ mode: BrushMode) { self.mode = mode }
+    func setVoiceEnabled(_ enabled: Bool) { voiceEnabled = enabled }
+    func setSoundEnabled(_ enabled: Bool) { soundEnabled = enabled }
+    func setMusicEnabled(_ enabled: Bool) { musicEnabled = enabled }
+    func setRebrushReminder(_ enabled: Bool) { rebrushReminder = enabled }
+    func setOnboardingCompleted(_ completed: Bool) { onboardingCompleted = completed }
 
     /// The current settings as the model value used for persistence.
     var settings: AppSettings {

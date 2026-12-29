@@ -27,20 +27,14 @@ final class SessionRecoveryStore {
 
     /// Saves a lightweight session-in-progress record (paused or running).
     func setActiveSession(_ record: ActiveSessionRecord) {
-        repository.activeSession = record
+        repository.setActiveSession(record)
         repository.persist()
     }
 
     /// Clears the saved session (quit, fresh start or consumed on completion).
     func clearActiveSession() {
         guard repository.activeSession != nil else { return }
-        repository.activeSession = nil
+        repository.setActiveSession(nil)
         repository.persist()
-    }
-
-    /// Clears the record without writing; used for cross-store operations that
-    /// persist once afterwards (RewardsStore.completeSession and mode changes).
-    func clearWithoutPersisting() {
-        repository.activeSession = nil
     }
 }

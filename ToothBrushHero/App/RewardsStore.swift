@@ -73,14 +73,14 @@ final class RewardsStore {
     /// can never be resumed and awarded twice (#8).
     @discardableResult
     func completeSession(at date: Date) -> CompletionReward {
-        var rewards = repository.rewards
-        let reward = RewardEngine.recordCompletion(
-            state: &rewards,
-            at: date,
-            calendar: dateContext.calendar
-        )
-        repository.rewards = rewards
-        repository.activeSession = nil
+        let reward = repository.updateRewards { rewards in
+            RewardEngine.recordCompletion(
+                state: &rewards,
+                at: date,
+                calendar: dateContext.calendar
+            )
+        }
+        repository.setActiveSession(nil)
         repository.persist()
         return reward
     }

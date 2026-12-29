@@ -79,7 +79,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(audio.calls.contains("setMusicEnabled:false"))
         // Loading a save must not write it back.
         XCTAssertEqual(store.saveCount, 0)
-        XCTAssertNil(model.persistence.storageWarning)
+        XCTAssertNil(model.storageWarning)
     }
 
     @MainActor
@@ -186,11 +186,11 @@ final class AppModelTests: XCTestCase {
 
         model.settings.setMode(.twoMinutes)
         XCTAssertEqual(store.saveCount, 1)
-        XCTAssertNotNil(model.persistence.storageWarning)
-        XCTAssertEqual(model.persistence.storageWarning, Strings.saveWarning)
+        XCTAssertNotNil(model.storageWarning)
+        XCTAssertEqual(model.storageWarning, Strings.saveWarning)
         // A later failure keeps the first warning valid.
         model.settings.setMode(.threeMinutes)
-        XCTAssertEqual(model.persistence.storageWarning, Strings.saveWarning)
+        XCTAssertEqual(model.storageWarning, Strings.saveWarning)
     }
 
     @MainActor
@@ -203,8 +203,8 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(model.rewards.state, RewardState())
         XCTAssertEqual(model.settings.mode, AppSettings().mode)
         XCTAssertFalse(model.settings.onboardingCompleted)
-        XCTAssertNotNil(model.persistence.storageWarning)
-        XCTAssertEqual(model.persistence.storageWarning, Strings.loadWarning)
+        XCTAssertNotNil(model.storageWarning)
+        XCTAssertEqual(model.storageWarning, Strings.loadWarning)
     }
 
     // MARK: - Worksheet / outfit persistence
@@ -294,7 +294,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(model.rewards.state, RewardState())
         XCTAssertEqual(model.settings.mode, AppSettings().mode)
         XCTAssertFalse(model.settings.onboardingCompleted)
-        XCTAssertNil(model.persistence.storageWarning)
+        XCTAssertNil(model.storageWarning)
         XCTAssertTrue(speech.calls.contains("stop"))
         XCTAssertTrue(audio.calls.contains("stopMarch"))
         XCTAssertTrue(store.stored.settings.musicEnabled)

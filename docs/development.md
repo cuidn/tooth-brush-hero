@@ -215,7 +215,7 @@ dispatches:
 | `core-tests` | ubuntu-24.04, pinned `swift:6.2-noble` container | `swift-format` strict lint, BrushCore tests + coverage floor |
 | `static-checks` | ubuntu-24.04 | Swift parse, shell syntax + ShellCheck, Python compile, Markdown links, signing isolation, privacy/DEBUG checks, localization |
 | `changes` | ubuntu-24.04 | Classifies changed files (`scripts/ci_ios_needed.sh`); decides whether `ios-tests` runs |
-| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1), placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then Simulator build, 134 app unit tests, 15 UI tests, app coverage, Release checks |
+| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1), placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, then Simulator build, 133 app unit tests, 15 UI tests, app coverage, Release checks |
 | `ci-required` | ubuntu-24.04 | Aggregate of all jobs; `skipped` counts as success, `failure`/`cancelled` do not |
 
 macOS hosted runners are scarce and queue for minutes, so CI uses a single macOS job (one queue wait

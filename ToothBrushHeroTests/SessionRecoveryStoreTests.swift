@@ -53,14 +53,4 @@ final class SessionRecoveryStoreTests: XCTestCase {
         clock.advanceWallClock(ActiveSessionRecord.restoreWindow + 1)
         XCTAssertNil(recovery.restorableSession)
     }
-
-    func testClearWithoutPersistingDoesNotSave() {
-        let (recovery, store, clock) = makeStore()
-        recovery.setActiveSession(record(savedAt: clock.now))
-        let saves = store.saveCount
-
-        recovery.clearWithoutPersisting()
-        XCTAssertNil(recovery.restorableSession)
-        XCTAssertEqual(store.saveCount, saves)
-    }
 }

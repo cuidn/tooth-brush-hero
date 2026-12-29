@@ -12,7 +12,7 @@ and the manual device checklist.
 | Layer | What it proves | Runs on |
 | --- | --- | --- |
 | `BrushCore` unit tests (155) | Schedule, rewards, persistence, parent gate. Floor: **90 %** lines | Linux CI container, any Mac |
-| App unit tests (134) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
+| App unit tests (133) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
 | UI tests (15) | End-to-end flows through the real app | iOS Simulator |
 | Manual device checklist | Haptics, audio, signing, real hardware ([checklist below](#manual-device-checklist-iphone-12-pro-max)) | iPhone |
 
@@ -188,7 +188,7 @@ Coverage groups:
 - Coverage floor: **90 % lines** (`bash scripts/ci_coverage_core.sh`); current run is recorded in
   CI job summary.
 
-### App unit tests (`ToothBrushHeroTests`, 134 tests)
+### App unit tests (`ToothBrushHeroTests`, 133 tests)
 
 Using fakes (`TestDoubles.swift`: clock, store, speech, audio, haptics, audio session/events,
 announcement and active-session recorders):
@@ -206,7 +206,7 @@ announcement and active-session recorders):
 - `SettingsStoreTests` (7): initial service wiring and ducking, per-setting forwarding and no-op
   saves, mode clears the pending session, onboarding, parent-gate escalation, async voice lookup
   and reset-service synchronization.
-- `WorkshopStoreTests` (2), `WardrobeStoreTests` (4), `SessionRecoveryStoreTests` (3): locked-item
+- `WorkshopStoreTests` (2), `WardrobeStoreTests` (4), `SessionRecoveryStoreTests` (2): locked-item
   rejection, persistence counts, sanitised outfit, restore-window expiry and no-save clears.
 - `ObservationIsolationTests` (3): with `withObservationTracking`, workshop reads are unaffected by
   reward/settings writes, reward reads are unaffected by workshop/voice writes, and a mode read is
@@ -276,7 +276,7 @@ shortens the celebration delay to 0.25 s.
   zh-Hans values; InfoPlist display name localizations exist; Info.plist declares en/de/zh-Hans;
   literal source keys used in Swift/SwiftUI exist in the catalog.
 - GitHub Actions: `core-tests` (Swift container + coverage), `static-checks` (static/localization),
-  `ios-tests` (build, 134 unit tests, 15 UI tests, app coverage ≥ 90 % for the selected app logic
+  `ios-tests` (build, 133 unit tests, 15 UI tests, app coverage ≥ 90 % for the selected app logic
   files, Release hooks/privacy checks).
 - Local pipeline: `bash scripts/ci_local.sh` (core + static), optional `--core-remote HOST`
   (pinned Swift container) and `--mac-host HOST` for the iOS stages; report in
