@@ -97,7 +97,7 @@ done
 rm -rf "$PYC_DIR"
 if [ "$PYC_FAIL" -ne 0 ]; then FAIL=1; else echo "OK: Python scripts compile"; fi
 
-echo "== Markdown links =="
+echo "== Required docs and Markdown links =="
 if ! python3 scripts/check_docs_links.py; then
   FAIL=1
 fi

@@ -190,7 +190,10 @@ tooth-brush-hero/
 ├── ToothBrushHeroUITests/      # XCUITests
 ├── Config/                     # Shared.xcconfig + Local.xcconfig.example (Local.xcconfig is gitignored)
 ├── scripts/                    # asset generators, CI scripts, signing setup, local CI, static/localization checks
-├── docs/                       # architecture, requirements, development, test plan, privacy, localization, screenshots
+├── docs/                       # architecture, requirements, development, testing, test plan, privacy, localization, screenshots
+├── .github/                    # CI workflows, issue/PR templates, Copilot instructions, CODEOWNERS, Dependabot
+├── AGENTS.md                   # instructions for AI agents and contributors (source of truth)
+├── CLAUDE.md                   # pointer for Claude Code -> AGENTS.md
 ├── project.yml                 # XcodeGen definition
 ├── ToothBrushHero.xcodeproj/   # committed generated Xcode project
 ├── LICENSE                     # MIT
@@ -201,6 +204,7 @@ tooth-brush-hero/
 
 ## Documentation
 
+- [Agent instructions](AGENTS.md) — conventions, commands, workflow (also [CLAUDE.md](CLAUDE.md) and [Copilot instructions](.github/copilot-instructions.md))
 - [Architecture](docs/architecture.md)
 - [Requirements](docs/requirements.md)
 - [Development guide](docs/development.md) — setup, signing, real-device install, CI
