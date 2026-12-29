@@ -6,8 +6,9 @@
 #   static - Swift parse, shell -n, XcodeGen drift, privacy manifest and
 #            DEBUG-only test-hook checks
 #   mac    - optional: rsync to a macOS host and run the iOS build/unit/UI
-#            tests, app coverage and Release checks over SSH; skipped when no
-#            macOS host is configured or reachable.
+#            tests, app coverage, Release checks and the real-device SDK build/
+#            signing checks over SSH; skipped when no macOS host is configured
+#            or reachable.
 #
 # Reports are written to build/local-ci/<UTC timestamp>/ (with a `latest`
 # symlink to the newest run).
@@ -167,19 +168,22 @@ run_core() {
 }
 
 # Syncs the working tree to a macOS host and runs the same scripts as the
-# GitHub ios-tests job. Returns non-zero on the first failing stage.
+# GitHub ios-tests and device-build jobs. Returns non-zero on the first failing
+# stage. Config/Local.xcconfig is excluded so a local Team ID is never copied
+# to the macOS host; ci_device_checks.sh writes and removes its own dummy file.
 run_mac_stage() {
   local host="$1"
   echo "Syncing working tree to $host:$MAC_DIR"
   ssh -o BatchMode=yes "$host" "mkdir -p '$MAC_DIR'" || return 1
   rsync -az --delete \
     --exclude '.git' --exclude 'build' --exclude 'BrushCore/.build' --exclude '.build' \
+    --exclude 'Config/Local.xcconfig' \
     "$ROOT/" "$host:$MAC_DIR/" || return 1
 
   local mac_log="$REPORT/mac.log"
   : > "$mac_log"
   local stage
-  for stage in ios-test coverage-ios release-checks; do
+  for stage in ios-test coverage-ios release-checks device-checks; do
     local cmd
     case "$stage" in
       ios-test)
@@ -188,6 +192,8 @@ run_mac_stage() {
         cmd="bash scripts/ci_coverage_ios.sh" ;;
       release-checks)
         cmd="bash scripts/ci_release_checks.sh" ;;
+      device-checks)
+        cmd="bash scripts/ci_device_checks.sh" ;;
     esac
     echo ""
     echo "--- macOS stage: $stage ---"
@@ -200,6 +206,8 @@ run_mac_stage() {
   # Fetch logs/artifacts for local inspection (best effort).
   rsync -az "$host:$MAC_DIR/build/xcodebuild.log" "$REPORT/xcodebuild.log" 2>/dev/null || true
   rsync -az "$host:$MAC_DIR/build/TestResults.xcresult" "$REPORT/" 2>/dev/null || true
+  rsync -az "$host:$MAC_DIR/build/device-settings.log" "$REPORT/device-settings.log" 2>/dev/null || true
+  rsync -az "$host:$MAC_DIR/build/device-build.log" "$REPORT/device-build.log" 2>/dev/null || true
   return 0
 }
 

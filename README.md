@@ -60,24 +60,25 @@ cd tooth-brush-hero
 open ToothBrushHero.xcodeproj
 ```
 
-### Local signing (not committed)
+### Local signing and real-device install (not committed)
 
-The repository intentionally contains **no Apple Team ID**. Copy the example local config and fill
-in your own Team ID (the file is gitignored):
+The repository intentionally contains **no Apple Team ID**. From the repository root run:
 
 ```bash
-cp Config/Local.xcconfig.example Config/Local.xcconfig
-# edit Config/Local.xcconfig:
-# DEVELOPMENT_TEAM = YOUR_APPLE_TEAM_ID
-open ToothBrushHero.xcodeproj
+bash scripts/setup_local_signing.sh <YOUR_APPLE_TEAM_ID>
 ```
 
-`Config/Shared.xcconfig` is committed and optionally includes `Config/Local.xcconfig`
-(`#include? "Local.xcconfig"`). If you prefer, select your Team in Xcode's Signing & Capabilities
-panel instead; do not commit local signing values. Simulator builds and CI do not sign.
+The script validates the 10-character Team ID, writes the gitignored `Config/Local.xcconfig`
+without echoing the value, and leaves `Config/Shared.xcconfig` (which includes it optionally) in
+place. You can also copy `Config/Local.xcconfig.example`, or select your Team in Xcode's Signing &
+Capabilities panel for a one-off build; do not commit local signing values.
 
-Choose an iPhone simulator or a connected iPhone and press **Run** (⌘R). For a physical device,
-enable Developer Mode on the iPhone and trust the developer certificate on first launch.
+To run on a physical iPhone (reference device: iPhone 12 Pro Max), connect and trust the phone,
+enable **Settings → Privacy & Security → Developer Mode**, select the device and the
+**ToothBrushHero** scheme in Xcode, confirm the Team under Signing & Capabilities, and press
+**Run** (⌘R). Trust the developer certificate on first launch. Step-by-step instructions, the
+real-device smoke checklist and troubleshooting are in [docs/development.md](docs/development.md).
+Simulator builds and CI do not sign.
 
 ### Regenerating the Xcode project
 
@@ -118,6 +119,17 @@ App logic coverage is read from the xcresult by `scripts/ci_coverage_ios.sh` and
 **≥ 80 %** for `AppModel`, `SessionOrchestrator` and `AudioInterruptionPolicy` (views and
 AVFoundation/UIKit/time wrappers are excluded).
 
+### Real-device build and signing checks (macOS)
+
+```bash
+bash scripts/ci_device_checks.sh
+```
+
+This backs up and restores any real `Config/Local.xcconfig`, writes a placeholder Team ID, asserts
+`DEVELOPMENT_TEAM` resolves for `generic/platform=iOS`, and compiles the app for the iPhone SDK
+unsigned. It needs macOS with Xcode (the Linux CI machine cannot run it). A signed install on a
+physical iPhone remains a manual check; see [docs/development.md](docs/development.md).
+
 ### CI and local pipeline
 
 GitHub Actions (`.github/workflows/ci.yml`) runs:
@@ -125,6 +137,8 @@ GitHub Actions (`.github/workflows/ci.yml`) runs:
 - `core-tests`: BrushCore tests + coverage floor in the pinned `swift:6.2-noble` container.
 - `static-checks`: Swift syntax parse (when Swift is available), shell checks, XcodeGen drift,
   privacy manifest, DEBUG-only test hooks, and the localization catalog check.
+- `device-build`: macOS signing-configuration check with a placeholder Team ID and a
+  `generic/platform=iOS` device-SDK build, in parallel with `ios-tests`.
 - `ios-tests`: macOS build, 77 app unit tests, 10 UI tests, app logic coverage and the Release
   hook/privacy checks.
 
@@ -133,7 +147,7 @@ The same steps can run locally without GitHub Actions:
 ```bash
 bash scripts/ci_local.sh                          # core + static/localization on this machine
 bash scripts/ci_local.sh --core-remote <docker-host>  # core in the pinned Swift container on a Docker host
-ZP_MAC_HOST=<mac-host> bash scripts/ci_local.sh --require-mac  # add iOS build/unit/UI/coverage/release checks
+ZP_MAC_HOST=<mac-host> bash scripts/ci_local.sh --require-mac  # add iOS build/unit/UI/coverage/release/device checks
 ```
 
 Reports are written to `build/local-ci/latest/summary.md`. Linux hosts cannot compile SwiftUI/UIKit
@@ -171,8 +185,8 @@ tooth-brush-hero/
 ├── ToothBrushHeroTests/        # app unit tests with fakes
 ├── ToothBrushHeroUITests/      # XCUITests
 ├── Config/                     # Shared.xcconfig + Local.xcconfig.example (Local.xcconfig is gitignored)
-├── scripts/                    # asset generators, CI scripts, local CI, static/localization checks
-├── docs/                       # architecture, requirements, test plan, privacy, localization, screenshots
+├── scripts/                    # asset generators, CI scripts, signing setup, local CI, static/localization checks
+├── docs/                       # architecture, requirements, development, test plan, privacy, localization, screenshots
 ├── project.yml                 # XcodeGen definition
 ├── ToothBrushHero.xcodeproj/   # committed generated Xcode project
 ├── LICENSE                     # MIT
@@ -183,6 +197,7 @@ tooth-brush-hero/
 
 - [Architecture](docs/architecture.md)
 - [Requirements](docs/requirements.md)
+- [Development guide](docs/development.md) — setup, signing, real-device install, CI
 - [Test plan](docs/test-plan.md)
 - [Privacy](docs/privacy.md)
 - [Localization](docs/localization.md)

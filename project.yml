@@ -40,6 +40,12 @@ targets:
           - Info.plist
     dependencies:
       - package: BrushCore
+    # Target-level base configuration so DEVELOPMENT_TEAM is resolved from the
+    # gitignored Config/Local.xcconfig for app builds (device signing). The
+    # committed Config/Shared.xcconfig only contains the optional local include.
+    configFiles:
+      Debug: Config/Shared.xcconfig
+      Release: Config/Shared.xcconfig
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.cuidn.toothbrushhero
