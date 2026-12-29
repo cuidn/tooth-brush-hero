@@ -74,15 +74,24 @@ public final class UserDefaultsProgressStore: ProgressStore {
 
     public func reset() {
         defaults.removeObject(forKey: key)
+        removeCorruptBackups()
+    }
+
+    private var corruptBackupPrefix: String {
+        key + Self.corruptBackupMarker
+    }
+
+    private func removeCorruptBackups() {
+        for existingKey in defaults.dictionaryRepresentation().keys where existingKey.hasPrefix(corruptBackupPrefix) {
+            defaults.removeObject(forKey: existingKey)
+        }
     }
 
     /// Copies the unreadable raw payload to `<key>.corrupt.<timestamp>`,
     /// keeping only the newest backup, and returns the backup key.
     private func storeCorruptBackup(_ data: Data) -> String {
-        let prefix = key + Self.corruptBackupMarker
-        for existingKey in defaults.dictionaryRepresentation().keys where existingKey.hasPrefix(prefix) {
-            defaults.removeObject(forKey: existingKey)
-        }
+        removeCorruptBackups()
+        let prefix = corruptBackupPrefix
         let stamp = Int(now().timeIntervalSince1970)
         var backupKey = prefix + String(stamp)
         var suffix = 1

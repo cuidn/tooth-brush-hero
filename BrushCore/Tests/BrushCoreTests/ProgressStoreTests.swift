@@ -102,6 +102,34 @@ final class ProgressStoreTests: XCTestCase {
         XCTAssertEqual(try store.load(), AppProgress())
     }
 
+    func testResetRemovesOnlyThisStoresRecoveryCopies() throws {
+        let key = UserDefaultsProgressStore.defaultKey
+        let otherKey = key + ".other"
+        let otherStore = UserDefaultsProgressStore(defaults: defaults, key: otherKey)
+        let raw = Data(#"{"rewards":{"coins":10},"workshop":false}"#.utf8)
+        defaults.set(raw, forKey: key)
+        defaults.set(raw, forKey: otherKey)
+        defaults.set(true, forKey: "unrelatedPreference")
+
+        XCTAssertThrowsError(try store.load())
+        XCTAssertThrowsError(try otherStore.load())
+        let prefix = key + UserDefaultsProgressStore.corruptBackupMarker
+        let otherPrefix = otherKey + UserDefaultsProgressStore.corruptBackupMarker
+        let backup = try XCTUnwrap(defaults.dictionaryRepresentation().keys.first { $0.hasPrefix(prefix) })
+        let otherBackup = try XCTUnwrap(defaults.dictionaryRepresentation().keys.first { $0.hasPrefix(otherPrefix) })
+        let extraBackup = backup + "-1"
+        defaults.set(raw, forKey: extraBackup)
+
+        store.reset()
+
+        XCTAssertNil(defaults.data(forKey: key))
+        XCTAssertNil(defaults.data(forKey: backup))
+        XCTAssertNil(defaults.data(forKey: extraBackup))
+        XCTAssertEqual(defaults.data(forKey: otherKey), raw)
+        XCTAssertEqual(defaults.data(forKey: otherBackup), raw)
+        XCTAssertTrue(defaults.bool(forKey: "unrelatedPreference"))
+    }
+
     // P5
     func testStoresAreIndependentByKey() throws {
         let other = UserDefaultsProgressStore(defaults: defaults, key: "other.key")

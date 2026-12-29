@@ -24,7 +24,7 @@ analytics or advertising SDKs.
 
 ## 2. Deleting data
 
-- Parents → "Reset progress" clears all progress data.
+- Parents → "Reset progress" clears all progress data, including any recovery copies.
 - Deleting the app removes all locally stored data.
 - The app does not create a cloud backup; device backups (iCloud/iTunes) are controlled by the
   device owner.

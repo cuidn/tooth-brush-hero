@@ -21,6 +21,7 @@ All notable changes are documented here. The format follows
 - Faster, more reliable UI tests (fast mode); stricter lint, warning and analysis gates in CI.
 
 ### Fixed
+- Resetting progress also removes any saved recovery copies.
 - Badge and wardrobe unlock text now derives from the same thresholds as unlock logic.
 - Voice availability is looked up off the main thread (first lookup could block for tens of seconds).
 
