@@ -212,8 +212,8 @@ schedule and manual dispatches. The macOS job runs in one of two **tiers**:
 
 | Tier | When | macOS work |
 | --- | --- | --- |
-| `fast` | every push to `main` | XcodeGen drift, simulator build, all app unit tests, the UI smoke list ([`scripts/ui_smoke_tests.txt`](../scripts/ui_smoke_tests.txt)), app coverage floor |
-| `full` | pull requests, nightly (03:17 UTC on `main`), manual dispatch (default) | everything in `fast` plus every UI test, the device-SDK build, `xcodebuild analyze` and the Release checks |
+| `fast` | every push to `main` | `ios-tests` only: XcodeGen drift, simulator build, all app unit tests, the UI smoke list ([`scripts/ui_smoke_tests.txt`](../scripts/ui_smoke_tests.txt)), app coverage floor |
+| `full` | pull requests, nightly (03:17 UTC on `main`), manual dispatch (default) | `ios-tests` with every UI test, plus `ios-static-builds` in parallel: device-SDK build, `xcodebuild analyze`, Release checks |
 
 A push to `main` is verified after the fact (the maintainer's admin bypass skips the pull-request
 gate), so it gets the quick tier; a pull request is where `ci-required` really blocks a merge, so it
@@ -228,13 +228,15 @@ to the full tier; `ZP_TEST_TIER=fast` selects the smoke tier) after changing any
 | `core-tests` | ubuntu-24.04, pinned `swift:6.2-noble` container | `swift-format` strict lint, BrushCore tests + coverage floor |
 | `static-checks` | ubuntu-24.04 | Swift parse, shell syntax + ShellCheck, Python compile, Markdown links, signing isolation, privacy/DEBUG checks, localization |
 | `changes` | ubuntu-24.04 | Classifies changed files (`scripts/ci_ios_needed.sh`); decides whether `ios-tests` runs |
-| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1); `full` tier only: placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`; then Simulator build, 133 app unit tests, 15 UI tests (smoke list only in the `fast` tier), app coverage; `full` tier only: Release checks |
+| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1), Simulator build, 133 app unit tests, 15 UI tests (smoke list only in the `fast` tier), app coverage |
+| `ios-static-builds` | macos-15 | `full` tier only, parallel to `ios-tests`: placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, Release hook/privacy checks |
 | `ci-required` | ubuntu-24.04 | Aggregate of all jobs; `skipped` counts as success, `failure`/`cancelled` do not |
 
 macOS hosted runners are scarce and queue for minutes, so CI uses a single macOS job (one queue wait
 instead of two) and skips it when every changed file is documentation (`*.md`, `docs/**`, `LICENSE`,
 issue templates, `CODEOWNERS`). Anything else, or an unknown diff, runs it. The job uploads the
-xcodebuild log, test results and the device/analyze logs as the `ios-test-results` artifact. A real
+xcodebuild log and test results as the `ios-test-results` artifact; `ios-static-builds` uploads the
+device/analyze logs as `ios-static-results`. A real
 signed build and install on physical hardware cannot be done by CI and stays a manual acceptance
 step on the iPhone.
 
@@ -358,4 +360,4 @@ or the uploaded log.
   paths. `Config/Local.xcconfig` is gitignored and `scripts/ci_static_checks.sh` guards the tracked
   project files against a hard-coded `DEVELOPMENT_TEAM`.
 - Prefer `scripts/setup_local_signing.sh` over pasting the Team ID; it avoids echoing the value.
-- The CI device checks (part of `ios-tests`) use only a placeholder Team ID and builds unsigned.
+- The CI device checks (the `ios-static-builds` job) use only a placeholder Team ID and builds unsigned.

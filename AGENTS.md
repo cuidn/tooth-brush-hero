@@ -152,8 +152,8 @@ run and manual dispatches run the **full** tier (see [docs/testing.md](docs/test
    PR fully completes it), state what changed, why, and how you tested it. Add screenshots for UI
    changes.
 5. **CI:** wait for the `ci-required` aggregate check to be green (it requires `changes`,
-   `core-tests`, `static-checks` and `ios-tests`; a skipped `ios-tests` counts as success for
-   docs-only changes). Resolve review conversations. The `main-requires-pr-and-ci` and
+   `core-tests`, `static-checks`, `ios-tests` and `ios-static-builds`; skipped macOS jobs count as
+   success for docs-only changes, and `ios-static-builds` only runs in the full tier). Resolve review conversations. The `main-requires-pr-and-ci` and
    `protect-main` rulesets require a PR, resolved conversations, squash merge and the
    `ci-required` check; deletion and force-push of `main` are blocked. Do not bypass rules or push
    directly to `main` — even the maintainer's bypass is for trivial maintenance only, not for agent

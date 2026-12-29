@@ -314,14 +314,15 @@ shortens the celebration delay to 0.25 s.
   literal source keys used in Swift/SwiftUI exist in the catalog.
 - GitHub Actions: `core-tests` (Swift container + coverage), `static-checks` (static/localization),
   `ios-tests` (build, 133 unit tests, 15 UI tests, app coverage ≥ 90 % for the selected app logic
-  files, Release hooks/privacy checks).
+  files) and `ios-static-builds` (device-SDK build, analyze, Release hooks/privacy checks; full
+  tier, in parallel).
 - Local pipeline: `bash scripts/ci_local.sh` (core + static), optional `--core-remote HOST`
   (pinned Swift container) and `--mac-host HOST` for the iOS stages; report in
   `build/local-ci/latest/summary.md`.
 
 ## Manual device checklist (iPhone 12 Pro Max)
 
-CI cannot replace a signed install on physical hardware. The device checks in the CI `ios-tests` job prove that
+CI cannot replace a signed install on physical hardware. The device checks in the CI `ios-static-builds` job prove that
 `DEVELOPMENT_TEAM` resolves from the gitignored `Config/Local.xcconfig` and that the app compiles
 for the device SDK; the steps below are the owner acceptance pass on the iPhone.
 
@@ -330,7 +331,7 @@ for the device SDK; the steps below are the owner acceptance pass on the iPhone.
 - [ ] `bash scripts/setup_local_signing.sh <TEAM_ID>` (or an existing local `Config/Local.xcconfig`)
       is used; no Team ID or certificate is committed.
 - [ ] Xcode signs a Debug build for the iPhone 12 Pro Max; the app installs and launches.
-- [ ] `bash scripts/ci_device_checks.sh` passes locally (or the CI `ios-tests` job is green);
+- [ ] `bash scripts/ci_device_checks.sh` passes locally (or the CI `ios-static-builds` job is green);
       the placeholder Team ID does not leak into tracked files.
 - [ ] Setup, Developer Mode, trust and troubleshooting steps in
       [development guide](development.md) match the actual device experience.

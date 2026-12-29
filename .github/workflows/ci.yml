@@ -39,6 +39,8 @@ jobs:
     timeout-minutes: 5
     outputs:
       ios: ${{ steps.filter.outputs.ios }}
+      # push -> fast; manual dispatch -> the chosen input; everything else -> full.
+      tier: ${{ (github.event_name == 'push' && 'fast') || (github.event_name == 'workflow_dispatch' && inputs.tier) || 'full' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -106,8 +108,8 @@ jobs:
           ZP_REQUIRE_TOOLS: "1"
         run: bash scripts/ci_static_checks.sh
 
-  # One macOS job (not two): each macOS job waits separately for a scarce hosted
-  # runner. Fast checks run first so cheap failures surface early.
+  # Simulator build and tests (both tiers). The slow part of CI; the checks that do
+  # not need a simulator run in parallel in `ios-static-builds` (full tier only).
   ios-tests:
     name: iOS build + UI tests (macOS)
     needs: changes
@@ -115,8 +117,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 45
     env:
-      # push -> fast; manual dispatch -> the chosen input; everything else -> full.
-      ZP_TEST_TIER: ${{ (github.event_name == 'push' && 'fast') || (github.event_name == 'workflow_dispatch' && inputs.tier) || 'full' }}
+      ZP_TEST_TIER: ${{ needs.changes.outputs.tier }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -129,21 +130,12 @@ jobs:
           echo "### Test tier: \`${ZP_TEST_TIER}\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Verify XcodeGen project is in sync with project.yml
         run: bash scripts/ci_xcodegen_drift.sh
-      - name: Verify device signing config and build for iOS device SDK
-        if: env.ZP_TEST_TIER == 'full'
-        run: bash scripts/ci_device_checks.sh
-      - name: Static analysis (xcodebuild analyze)
-        if: env.ZP_TEST_TIER == 'full'
-        run: bash scripts/ci_analyze.sh
       - name: Show simulator runtimes
         run: xcrun simctl list runtimes
       - name: Build and test on iOS Simulator
         run: bash scripts/ci_ios_test.sh
       - name: Check app logic coverage
         run: bash scripts/ci_coverage_ios.sh
-      - name: Release hooks + privacy manifest checks
-        if: env.ZP_TEST_TIER == 'full'
-        run: bash scripts/ci_release_checks.sh
       - name: Upload xcodebuild logs and test results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -152,6 +144,35 @@ jobs:
           path: |
             build/xcodebuild.log
             build/TestResults.xcresult
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Full tier only, on its own runner so it overlaps with `ios-tests`: the iOS
+  # device-SDK build, static analysis and the Release checks do not need a simulator.
+  ios-static-builds:
+    name: iOS device build, analyze, Release checks (macOS)
+    needs: changes
+    if: needs.changes.outputs.ios == 'true' && needs.changes.outputs.tier == 'full'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select pinned Xcode
+        run: bash scripts/ci_select_xcode.sh
+      - name: Verify device signing config and build for iOS device SDK
+        run: bash scripts/ci_device_checks.sh
+      - name: Static analysis (xcodebuild analyze)
+        run: bash scripts/ci_analyze.sh
+      - name: Release hooks + privacy manifest checks
+        run: bash scripts/ci_release_checks.sh
+      - name: Upload device, analyze and Release logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-static-results
+          path: |
             build/device-settings.log
             build/device-build.log
             build/analyze.log
@@ -164,7 +185,7 @@ jobs:
   ci-required:
     name: ci-required
     if: always()
-    needs: [changes, core-tests, static-checks, ios-tests]
+    needs: [changes, core-tests, static-checks, ios-tests, ios-static-builds]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
