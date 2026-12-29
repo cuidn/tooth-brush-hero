@@ -9,7 +9,7 @@
 | UI smoke tests | `ToothBrushHeroUITests` | iOS Simulator / CI macOS | `bash scripts/ci_ios_test.sh` |
 | Static & localization checks | `scripts/ci_static_checks.sh`, `scripts/check_localization.py` | Linux/macOS | `bash scripts/ci_static_checks.sh` |
 | Local pipeline | `scripts/ci_local.sh` | Linux + optional Mac over SSH | see below |
-| Manual device checks | §5 | iPhone 12 Pro Max + Xcode | Xcode Run |
+| Manual device checks | §6 | iPhone 12 Pro Max + Xcode | Xcode Run |
 
 ## 2. Core tests (`BrushCore`, 134 tests)
 
@@ -100,6 +100,20 @@ and checked by `scripts/ci_release_checks.sh`).
   `build/local-ci/latest/summary.md`.
 
 ## 6. Manual device checklist (iPhone 12 Pro Max)
+
+CI cannot replace a signed install on physical hardware. The CI `device-build` job proves that
+`DEVELOPMENT_TEAM` resolves from the gitignored `Config/Local.xcconfig` and that the app compiles
+for the device SDK; the steps below are the owner acceptance pass on the iPhone.
+
+### Build and install
+
+- [ ] `bash scripts/setup_local_signing.sh <TEAM_ID>` (or an existing local `Config/Local.xcconfig`)
+      is used; no Team ID or certificate is committed.
+- [ ] Xcode signs a Debug build for the iPhone 12 Pro Max; the app installs and launches.
+- [ ] `bash scripts/ci_device_checks.sh` passes locally (or the CI `device-build` job is green);
+      the placeholder Team ID does not leak into tracked files.
+- [ ] Setup, Developer Mode, trust and troubleshooting steps in
+      [docs/development.md](development.md) match the actual device experience.
 
 ### Core flows
 

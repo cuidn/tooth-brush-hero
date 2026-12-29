@@ -15,9 +15,13 @@ small pull requests are welcome.
 ## Local development
 
 ```bash
-cp Config/Local.xcconfig.example Config/Local.xcconfig   # set DEVELOPMENT_TEAM locally
+bash scripts/setup_local_signing.sh <YOUR_APPLE_TEAM_ID>   # writes gitignored Config/Local.xcconfig
 open ToothBrushHero.xcodeproj
 ```
+
+Real-device signing, installation on an iPhone, and troubleshooting are covered in
+[docs/development.md](docs/development.md). `Config/Local.xcconfig` is gitignored and must never be
+committed; the script does not echo the Team ID.
 
 If you change `project.yml`, regenerate the committed project with XcodeGen:
 
@@ -42,6 +46,7 @@ bash scripts/ci_static_checks.sh
 bash scripts/ci_ios_test.sh
 bash scripts/ci_coverage_ios.sh
 bash scripts/ci_release_checks.sh
+bash scripts/ci_device_checks.sh   # placeholder Team ID resolution + generic/platform=iOS build
 ```
 
 All checks must pass:
@@ -50,6 +55,7 @@ All checks must pass:
 - localization catalog has English/German/Simplified Chinese values for every key
 - XcodeGen project is in sync with `project.yml`
 - privacy manifest and release-hook checks pass
+- device build and signing-configuration checks pass (`ci_device_checks.sh`, macOS only)
 
 ## Code guidelines
 
