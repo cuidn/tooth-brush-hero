@@ -1,12 +1,22 @@
 #!/usr/bin/env bash
 # Build the app and run the UI smoke tests on an available iPhone simulator.
 # Used by GitHub Actions (macos-15 runner) and usable locally on a Mac.
+# Usage: bash scripts/ci_ios_test.sh [--boot-only]
+#   --boot-only  select the simulator and start booting it, then exit. CI runs
+#                this first so the ~100 s cold boot overlaps other work.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+BOOT_ONLY=0
+if [ "${1:-}" = "--boot-only" ]; then
+  BOOT_ONLY=1
+fi
+
 mkdir -p build
-rm -rf build/TestResults.xcresult
+if [ "$BOOT_ONLY" -eq 0 ]; then
+  rm -rf build/TestResults.xcresult
+fi
 
 echo "== Xcode =="
 xcodebuild -version
@@ -76,17 +86,19 @@ if [ -z "$SIM_UDID" ]; then
 fi
 echo "Simulator UDID: ${SIM_UDID}"
 
+# `simctl boot` only starts the boot and returns; it is a no-op (non-zero exit)
+# when the device is already booting or booted.
+xcrun simctl boot "$SIM_UDID" 2>/dev/null || true
+if [ "$BOOT_ONLY" -eq 1 ]; then
+  echo "Simulator boot started."
+  exit 0
+fi
+
 TIMINGS="build/ci-timings.txt"
 : > "$TIMINGS"
 record_phase() { echo "$1 $((SECONDS - $2))" >> "$TIMINGS"; }
 
 set -o pipefail
-
-# Phase 1: boot the simulator on its own so the time is visible (a cold boot on
-# a hosted runner can take over a minute).
-phase_start=$SECONDS
-xcrun simctl bootstatus "$SIM_UDID" -b
-record_phase "simulator-boot" "$phase_start"
 
 XCODEBUILD_ARGS=(
   -project ToothBrushHero.xcodeproj
@@ -97,13 +109,18 @@ XCODEBUILD_ARGS=(
   CODE_SIGNING_ALLOWED=NO
 )
 
-# Phase 2: compile app + test bundles. DerivedData can be restored from a CI
-# cache before this step, which turns it into an incremental build.
+# Phase 1: compile app + test bundles (the simulator keeps booting meanwhile).
 phase_start=$SECONDS
 xcodebuild build-for-testing "${XCODEBUILD_ARGS[@]}" 2>&1 | tee build/xcodebuild.log
 record_phase "build-for-testing" "$phase_start"
 
-# Phase 3: run unit + UI tests.
+# Phase 2: wait for the simulator (booting since the start of the script or of
+# the CI job), then run unit + UI tests. "simulator-wait" is only the part of
+# the boot that was not hidden behind the build.
+phase_start=$SECONDS
+xcrun simctl bootstatus "$SIM_UDID" -b
+record_phase "simulator-wait" "$phase_start"
+
 phase_start=$SECONDS
 xcodebuild test-without-building "${XCODEBUILD_ARGS[@]}" \
   -resultBundlePath build/TestResults.xcresult \

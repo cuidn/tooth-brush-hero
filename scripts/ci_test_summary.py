@@ -57,9 +57,6 @@ def main():
             lines += [f"| {name} | {seconds} |" for name, seconds in rows]
     except OSError as exc:
         lines.append(f"- Phase timings unavailable: {exc}")
-    cache = os.environ.get("ZP_CACHE_STATUS")
-    if cache:
-        lines += ["", f"- DerivedData cache: **{cache}**"]
     text = "\n".join(lines) + "\n\n"
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:

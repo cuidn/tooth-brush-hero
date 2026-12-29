@@ -102,8 +102,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Full history: scripts/ci_restore_mtime.sh needs each file's last commit time.
-          fetch-depth: 0
+      # Cold simulator boots take ~100 s on hosted runners and nothing needs the
+      # simulator until the tests, so start booting now and overlap it with the
+      # drift/device/analyze checks and the compile (#12).
+      - name: Start simulator boot
+        run: bash scripts/ci_ios_test.sh --boot-only
       - name: Verify XcodeGen project is in sync with project.yml
         run: bash scripts/ci_xcodegen_drift.sh
       - name: Verify device signing config and build for iOS device SDK
@@ -112,24 +115,7 @@ jobs:
         run: bash scripts/ci_analyze.sh
       - name: Show simulator runtimes
         run: xcrun simctl list runtimes
-      # Experiment (#12): restore the previous DerivedData so build-for-testing is
-      # incremental. The key hashes the sources, so a code change falls back to
-      # the newest cache via restore-keys; the saved cache is the one of the
-      # last successful run on that key.
-      - name: Restore DerivedData cache
-        id: deriveddata
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: build/DerivedData
-          key: deriveddata-${{ runner.os }}-${{ runner.arch }}-${{ env.ImageVersion }}-${{ hashFiles('project.yml', 'BrushCore/Package.swift', 'ToothBrushHero/**', 'ToothBrushHeroTests/**', 'ToothBrushHeroUITests/**', 'BrushCore/Sources/**', 'BrushCore/Tests/**') }}
-          restore-keys: |
-            deriveddata-${{ runner.os }}-${{ runner.arch }}-${{ env.ImageVersion }}-
-      - name: Restore file modification times
-        if: steps.deriveddata.outputs.cache-matched-key != ''
-        run: python3 scripts/ci_restore_mtime.py
       - name: Build and test on iOS Simulator
-        env:
-          ZP_CACHE_STATUS: ${{ steps.deriveddata.outputs.cache-hit == 'true' && 'exact hit' || (steps.deriveddata.outputs.cache-matched-key != '' && 'restored from older key' || 'miss') }}
         run: bash scripts/ci_ios_test.sh
       - name: Check app logic coverage
         run: bash scripts/ci_coverage_ios.sh
