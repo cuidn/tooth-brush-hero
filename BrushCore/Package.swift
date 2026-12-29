@@ -8,7 +8,7 @@ let package = Package(
         .macOS(.v14),
     ],
     products: [
-        .library(name: "BrushCore", targets: ["BrushCore"]),
+        .library(name: "BrushCore", targets: ["BrushCore"])
     ],
     targets: [
         .target(

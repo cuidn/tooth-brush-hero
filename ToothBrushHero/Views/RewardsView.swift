@@ -1,6 +1,6 @@
-import SwiftUI
-import Foundation
 import BrushCore
+import Foundation
+import SwiftUI
 
 /// Coin balance, streak stats, Roman trophy album and the last 14 brushing days.
 struct RewardsView: View {

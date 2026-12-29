@@ -1,9 +1,9 @@
+import BrushCore
+import Combine
 import Foundation
 import SwiftUI
-import Combine
 import UIKit
 import os
-import BrushCore
 
 /// Global app state: persisted progress, settings, reward bookkeeping and
 /// the audio services used by the views.
@@ -93,7 +93,8 @@ final class AppModel: ObservableObject {
         }
         // Discard a stale "session in progress" record on launch (#8). The
         // cleared state is persisted so the offer does not reappear.
-        let discardedStaleSession = effective.activeSession != nil
+        let discardedStaleSession =
+            effective.activeSession != nil
             && !(effective.activeSession?.isRestorable(at: resolvedClock.now) ?? false)
         if discardedStaleSession {
             effective.activeSession = nil
@@ -326,12 +327,14 @@ final class AppModel: ObservableObject {
     /// Adds a sticker for an unlocked trophy and persists the new mosaic.
     @discardableResult
     func placeSticker(_ badge: BadgeID, atX x: Double, y: Double) -> MosaicPlacement? {
-        guard let placement = progress.workshop.place(
-            badge: badge,
-            x: x,
-            y: y,
-            unlockedBadges: progress.rewards.unlockedBadges
-        ) else {
+        guard
+            let placement = progress.workshop.place(
+                badge: badge,
+                x: x,
+                y: y,
+                unlockedBadges: progress.rewards.unlockedBadges
+            )
+        else {
             return nil
         }
         persist()

@@ -1,6 +1,6 @@
+import BrushCore
 import Foundation
 import UIKit
-import BrushCore
 
 /// Transient story banner shown at the top of the session screen.
 struct BannerMessage: Identifiable, Equatable {

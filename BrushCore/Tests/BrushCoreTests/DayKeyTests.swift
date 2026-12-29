@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import BrushCore
 
 final class DayKeyTests: XCTestCase {
@@ -30,7 +31,7 @@ final class DayKeyTests: XCTestCase {
         XCTAssertEqual(TestSupport.day(2024, 2, 28).days(until: TestSupport.day(2024, 3, 1)), 2)
         XCTAssertEqual(TestSupport.day(2024, 2, 29).days(until: TestSupport.day(2024, 3, 1)), 1)
         XCTAssertEqual(TestSupport.day(2023, 2, 28).days(until: TestSupport.day(2023, 3, 1)), 1)
-        XCTAssertEqual(TestSupport.day(2100, 2, 28).days(until: TestSupport.day(2100, 3, 1)), 1) // 2100 is not a leap year
+        XCTAssertEqual(TestSupport.day(2100, 2, 28).days(until: TestSupport.day(2100, 3, 1)), 1)  // 2100 is not a leap year
     }
 
     // D4
@@ -49,12 +50,14 @@ final class DayKeyTests: XCTestCase {
             TestSupport.day(2025, 1, 1),
         ]
         let sorted = keys.sorted()
-        XCTAssertEqual(sorted, [
-            TestSupport.day(2024, 2, 29),
-            TestSupport.day(2025, 1, 1),
-            TestSupport.day(2025, 12, 31),
-            TestSupport.day(2026, 1, 1),
-        ])
+        XCTAssertEqual(
+            sorted,
+            [
+                TestSupport.day(2024, 2, 29),
+                TestSupport.day(2025, 1, 1),
+                TestSupport.day(2025, 12, 31),
+                TestSupport.day(2026, 1, 1),
+            ])
         XCTAssertTrue(TestSupport.day(2025, 1, 1) < TestSupport.day(2025, 1, 2))
         XCTAssertFalse(TestSupport.day(2025, 1, 2) < TestSupport.day(2025, 1, 2))
     }
@@ -85,13 +88,15 @@ final class DayKeyTests: XCTestCase {
         let now = TestSupport.date(2025, 3, 3, hour: 9, calendar: calendar)
         let days = RewardEngine.recentDays(endingAt: now, count: 5, calendar: calendar)
         XCTAssertEqual(days.count, 5)
-        XCTAssertEqual(days.map(\.day), [
-            TestSupport.day(2025, 2, 27),
-            TestSupport.day(2025, 2, 28),
-            TestSupport.day(2025, 3, 1),
-            TestSupport.day(2025, 3, 2),
-            TestSupport.day(2025, 3, 3),
-        ])
+        XCTAssertEqual(
+            days.map(\.day),
+            [
+                TestSupport.day(2025, 2, 27),
+                TestSupport.day(2025, 2, 28),
+                TestSupport.day(2025, 3, 1),
+                TestSupport.day(2025, 3, 2),
+                TestSupport.day(2025, 3, 3),
+            ])
         XCTAssertTrue(RewardEngine.recentDays(endingAt: now, count: 0, calendar: calendar).isEmpty)
     }
 }

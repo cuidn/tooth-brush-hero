@@ -17,7 +17,7 @@ struct ConfettiPiece {
     static func makePieces(count: Int, seed: UInt64 = 0x5EED) -> [ConfettiPiece] {
         var state = seed
         func next() -> Double {
-            state = state &* 6364136223846793005 &+ 1442695040888963407
+            state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
             return Double((state >> 33) & 0xFFFF) / Double(0xFFFF)
         }
         let colors: [Color] = [
@@ -63,7 +63,8 @@ struct ConfettiView: View {
                         for piece in pieces {
                             let progress = (time * piece.speed + piece.offset)
                                 .truncatingRemainder(dividingBy: 1.0)
-                            let x = piece.x * size.width
+                            let x =
+                                piece.x * size.width
                                 + sin(time * piece.swaySpeed + piece.phase) * piece.sway
                             let y = -40 + progress * (size.height + 80)
 

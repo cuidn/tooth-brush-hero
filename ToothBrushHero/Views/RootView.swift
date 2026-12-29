@@ -1,5 +1,5 @@
-import SwiftUI
 import BrushCore
+import SwiftUI
 
 enum HomeRoute: Hashable {
     case rewards

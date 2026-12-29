@@ -1,5 +1,5 @@
-import SwiftUI
 import BrushCore
+import SwiftUI
 
 /// Full-screen celebration shown after a finished session: confetti, Milo,
 /// the earned coin, streak and any newly unlocked trophy.

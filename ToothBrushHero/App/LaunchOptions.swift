@@ -12,15 +12,15 @@ struct LaunchOptions: Equatable {
 
     static func current(processInfo: ProcessInfo = .processInfo) -> LaunchOptions {
         #if DEBUG
-        let environment = processInfo.environment
-        return LaunchOptions(
-            resetProgress: environment["ZP_UI_TEST_RESET"] == "1",
-            seedWardrobe: environment["ZP_UI_TEST_SEED_WARDROBE"] == "1",
-            zoneSecondsOverride: environment["ZP_UI_TEST_ZONE_SECONDS"].flatMap { Double($0) }
-        )
+            let environment = processInfo.environment
+            return LaunchOptions(
+                resetProgress: environment["ZP_UI_TEST_RESET"] == "1",
+                seedWardrobe: environment["ZP_UI_TEST_SEED_WARDROBE"] == "1",
+                zoneSecondsOverride: environment["ZP_UI_TEST_ZONE_SECONDS"].flatMap { Double($0) }
+            )
         #else
-        _ = processInfo
-        return LaunchOptions()
+            _ = processInfo
+            return LaunchOptions()
         #endif
     }
 }

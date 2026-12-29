@@ -1,5 +1,5 @@
-import SwiftUI
 import BrushCore
+import SwiftUI
 
 /// A child-friendly mouth map: two rows of tooth groups. Every area is one
 /// Roman gate ("Tor") guarded by a barbarian bacterium; the gate currently

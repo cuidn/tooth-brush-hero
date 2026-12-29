@@ -1,5 +1,5 @@
-import SwiftUI
 import BrushCore
+import SwiftUI
 
 /// "Milos Garderobe": unlockable Roman gear for Milo in three slots
 /// (headgear, cloak, extra). Selecting an unlocked item updates the preview

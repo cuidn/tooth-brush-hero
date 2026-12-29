@@ -1,6 +1,6 @@
-import SwiftUI
-import Combine
 import BrushCore
+import Combine
+import SwiftUI
 
 /// Parental gate: a small multiplication question before settings can be
 /// changed. Wrong answers are throttled (#21): after three failures the gate
@@ -75,12 +75,16 @@ struct ParentGateView: View {
                         }
 
                         if locked {
-                            Text(String(format: String(localized: "Too many attempts. Please wait %d seconds."), Int(lockRemaining.rounded(.up))))
-                                .scaledFont(14, weight: .semibold, design: .rounded)
-                                .foregroundStyle(Color.textAlert)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityIdentifier("parentGateLocked")
+                            Text(
+                                String(
+                                    format: String(localized: "Too many attempts. Please wait %d seconds."),
+                                    Int(lockRemaining.rounded(.up)))
+                            )
+                            .scaledFont(14, weight: .semibold, design: .rounded)
+                            .foregroundStyle(Color.textAlert)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("parentGateLocked")
                         } else if showError {
                             Text("That was not the right answer.")
                                 .scaledFont(14, weight: .semibold, design: .rounded)

@@ -1,6 +1,6 @@
 import AVFoundation
-import Foundation
 import BrushCore
+import Foundation
 
 /// Voice guidance using the system TTS voice in the app's current language.
 enum SpeechLanguage: String, CaseIterable {
@@ -19,7 +19,8 @@ enum SpeechLanguage: String, CaseIterable {
     }
 
     static var current: SpeechLanguage {
-        let preferred = Bundle.main.preferredLocalizations.first
+        let preferred =
+            Bundle.main.preferredLocalizations.first
             ?? Locale.preferredLanguages.first
             ?? "en"
         return forPreferredLocalization(preferred)
@@ -52,7 +53,9 @@ final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing
         let candidates = AVSpeechSynthesisVoice.speechVoices().filter {
             $0.language.hasPrefix(language.baseCode)
         }
-        if let best = candidates.max(by: { Self.score($0, preferredCode: languageCode) < Self.score($1, preferredCode: languageCode) }) {
+        if let best = candidates.max(by: {
+            Self.score($0, preferredCode: languageCode) < Self.score($1, preferredCode: languageCode)
+        }) {
             return best
         }
         return AVSpeechSynthesisVoice(language: languageCode)

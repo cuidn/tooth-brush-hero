@@ -1,5 +1,5 @@
-import SwiftUI
 import BrushCore
+import SwiftUI
 
 /// Free-play "Mosaik-Werkstatt": place unlocked trophy stickers on a Roman
 /// mosaic arena. No scoring, no time limit – the layout is persisted.
@@ -193,7 +193,9 @@ private struct PlacedSticker: View {
                 .contentShape(Rectangle())
                 .gesture(dragGesture)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(String(format: String(localized: "%@, sticker on the mosaic"), placement.badge.title))
+                .accessibilityLabel(
+                    String(format: String(localized: "%@, sticker on the mosaic"), placement.badge.title)
+                )
                 .accessibilityHint("Double-tap and hold for actions: move or remove.")
                 .accessibilityActions {
                     Button("Move left") { move(byX: -0.06, y: 0) }
@@ -241,9 +243,11 @@ private struct PlacedSticker: View {
             .onEnded { value in
                 let moved = abs(value.translation.width) > 2 || abs(value.translation.height) > 2
                 if moved {
-                    let newX = (placement.x * canvasSize.width + value.translation.width)
+                    let newX =
+                        (placement.x * canvasSize.width + value.translation.width)
                         / max(1, canvasSize.width)
-                    let newY = (placement.y * canvasSize.height + value.translation.height)
+                    let newY =
+                        (placement.y * canvasSize.height + value.translation.height)
                         / max(1, canvasSize.height)
                     haptics.button()
                     onMove(placement.id, newX, newY)

@@ -1,5 +1,5 @@
-import Foundation
 import BrushCore
+import Foundation
 
 /// Abstraction over the German voice coach (#17) so orchestration can be
 /// unit-tested with a fake.

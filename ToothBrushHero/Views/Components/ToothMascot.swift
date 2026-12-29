@@ -1,5 +1,5 @@
-import SwiftUI
 import BrushCore
+import SwiftUI
 
 /// The mood of Milo, the tooth mascot.
 enum MascotMood {

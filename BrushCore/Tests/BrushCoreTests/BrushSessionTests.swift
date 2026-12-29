@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import BrushCore
 
 final class BrushSessionTests: XCTestCase {
@@ -125,31 +126,31 @@ final class BrushSessionTests: XCTestCase {
     func testMultiplePauseResumeCycles() {
         var session = BrushSession(schedule: .standardThreeMinutes, now: base)
         session.pause(now: at(10))
-        session.resume(now: at(20))       // +10s paused
+        session.resume(now: at(20))  // +10s paused
         session.pause(now: at(25))
-        session.resume(now: at(60))       // +35s paused
-        XCTAssertEqual(session.elapsed(at: at(70)), 25, accuracy: 0.0001) // 70 - 45
+        session.resume(now: at(60))  // +35s paused
+        XCTAssertEqual(session.elapsed(at: at(70)), 25, accuracy: 0.0001)  // 70 - 45
         XCTAssertEqual(session.state, .running)
     }
 
     func testPauseAndResumeAreNoOpsInWrongState() {
         var session = BrushSession(schedule: .standardThreeMinutes, now: base)
-        session.resume(now: at(10)) // not paused
+        session.resume(now: at(10))  // not paused
         XCTAssertEqual(session.state, .running)
         XCTAssertEqual(session.elapsed(at: at(10)), 10)
 
         session.pause(now: at(20))
-        session.pause(now: at(30)) // second pause ignored
+        session.pause(now: at(30))  // second pause ignored
         XCTAssertEqual(session.elapsed(at: at(50)), 20)
 
         // While paused the timer is frozen, so the session cannot finish.
         XCTAssertFalse(session.finishIfDue(at: at(200)))
         XCTAssertEqual(session.state, .paused)
 
-        session.resume(now: at(200)) // 180s were spent paused
+        session.resume(now: at(200))  // 180s were spent paused
         XCTAssertEqual(session.elapsed(at: at(200)), 20)
-        XCTAssertTrue(session.finishIfDue(at: at(360))) // 360 - 180 = 180
-        session.pause(now: at(370)) // finishing ignores further pauses
+        XCTAssertTrue(session.finishIfDue(at: at(360)))  // 360 - 180 = 180
+        session.pause(now: at(370))  // finishing ignores further pauses
         XCTAssertEqual(session.state, .finished)
         XCTAssertEqual(session.elapsed(at: at(370)), 180)
     }
@@ -194,7 +195,7 @@ final class BrushSessionTests: XCTestCase {
         var session = BrushSession(schedule: .standardThreeMinutes, restoringElapsed: 75, now: 500)!
         // While paused after the restore, time does not advance.
         XCTAssertEqual(session.snapshot(at: 900).elapsed, 75, accuracy: 0.0001)
-        session.resume(now: 900) // 400 s pause after restore
+        session.resume(now: 900)  // 400 s pause after restore
         XCTAssertEqual(session.snapshot(at: 903).elapsed, 78, accuracy: 0.0001)
         XCTAssertEqual(session.snapshot(at: 903).remaining, 102, accuracy: 0.0001)
     }

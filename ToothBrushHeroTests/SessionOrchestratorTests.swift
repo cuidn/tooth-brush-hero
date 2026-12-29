@@ -1,6 +1,7 @@
-import XCTest
-import Combine
 import BrushCore
+import Combine
+import XCTest
+
 @testable import ToothBrushHero
 
 /// Tests for the extracted session orchestration (#14, #15, #17): timer
@@ -235,14 +236,14 @@ final class SessionOrchestratorTests: XCTestCase {
     @MainActor
     func testPauseAndResumeAreIgnoredInTheWrongState() {
         let h = makeHarness()
-        h.orchestrator.resume() // not paused yet
+        h.orchestrator.resume()  // not paused yet
         XCTAssertEqual(h.orchestrator.snapshot.state, .running)
         XCTAssertTrue(h.audio.calls.isEmpty)
 
         h.orchestrator.start()
         h.orchestrator.pause()
         let callsAfterPause = h.audio.calls
-        h.orchestrator.pause() // already paused
+        h.orchestrator.pause()  // already paused
         XCTAssertEqual(h.audio.calls, callsAfterPause)
         XCTAssertEqual(h.orchestrator.snapshot.state, .paused)
     }
@@ -479,7 +480,7 @@ final class SessionOrchestratorTests: XCTestCase {
     func testInvalidRestoreRecordFallsBackToAFreshSession() {
         let record = ActiveSessionRecord(
             schedule: BrushSchedule(mode: .threeMinutes, zoneDuration: 10),
-            elapsed: 60, // at total: invalid
+            elapsed: 60,  // at total: invalid
             savedAt: TestCalendar.date(2025, 5, 12, 20, 0)
         )
         let h = makeHarness(restoring: record)

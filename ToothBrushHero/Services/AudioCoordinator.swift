@@ -51,8 +51,8 @@ final class SystemAudioSessionEvents: AudioSessionEventProviding {
                 queue: .main
             ) { [weak self] notification in
                 guard let info = notification.userInfo,
-                      let rawType = info[AVAudioSessionInterruptionTypeKey] as? UInt,
-                      let type = AVAudioSession.InterruptionType(rawValue: rawType)
+                    let rawType = info[AVAudioSessionInterruptionTypeKey] as? UInt,
+                    let type = AVAudioSession.InterruptionType(rawValue: rawType)
                 else { return }
                 switch type {
                 case .began:
@@ -73,8 +73,8 @@ final class SystemAudioSessionEvents: AudioSessionEventProviding {
                 queue: .main
             ) { [weak self] notification in
                 guard let info = notification.userInfo,
-                      let rawReason = info[AVAudioSessionRouteChangeReasonKey] as? UInt,
-                      let reason = AVAudioSession.RouteChangeReason(rawValue: rawReason)
+                    let rawReason = info[AVAudioSessionRouteChangeReasonKey] as? UInt,
+                    let reason = AVAudioSession.RouteChangeReason(rawValue: rawReason)
                 else { return }
                 if reason == .oldDeviceUnavailable {
                     self?.onOldDeviceUnavailable?()
@@ -183,7 +183,8 @@ final class AudioCoordinator: AudioPlaying {
             return cached
         }
         guard let url = Bundle.main.url(forResource: name, withExtension: "wav"),
-              let player = try? AVAudioPlayer(contentsOf: url) else {
+            let player = try? AVAudioPlayer(contentsOf: url)
+        else {
             return nil
         }
         player.prepareToPlay()
@@ -200,7 +201,8 @@ final class AudioCoordinator: AudioPlaying {
         activateSession()
         if musicPlayer == nil {
             guard let url = Bundle.main.url(forResource: "march", withExtension: "wav"),
-                  let player = try? AVAudioPlayer(contentsOf: url) else {
+                let player = try? AVAudioPlayer(contentsOf: url)
+            else {
                 return
             }
             player.numberOfLoops = -1

@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import BrushCore
 
 /// Shared helpers for the BrushCore test suite.

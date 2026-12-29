@@ -106,11 +106,13 @@ public struct AppProgress: Codable, Equatable, Sendable {
         self.settings = try container.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
         self.workshop = try container.decodeIfPresent(WorkshopState.self, forKey: .workshop) ?? WorkshopState()
         self.outfit = try container.decodeIfPresent(MiloOutfit.self, forKey: .outfit) ?? MiloOutfit()
-        self.parentGate = (try? container.decodeIfPresent(ParentGateGuard.self, forKey: .parentGate))
+        self.parentGate =
+            (try? container.decodeIfPresent(ParentGateGuard.self, forKey: .parentGate))
             ?? ParentGateGuard()
         // A malformed active-session record must never invalidate the whole
         // save: ignore it and start fresh (#8).
-        self.activeSession = (try? container.decodeIfPresent(ActiveSessionRecord.self, forKey: .activeSession))
+        self.activeSession =
+            (try? container.decodeIfPresent(ActiveSessionRecord.self, forKey: .activeSession))
             ?? nil
     }
 }

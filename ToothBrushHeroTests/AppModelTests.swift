@@ -1,5 +1,6 @@
-import XCTest
 import BrushCore
+import XCTest
+
 @testable import ToothBrushHero
 
 /// App-layer tests for `AppModel`: dependency injection, settings, reward
@@ -63,7 +64,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(speech.calls, ["stop"])
         XCTAssertFalse(store.stored.settings.voiceEnabled)
 
-        model.setVoiceEnabled(false) // no-op
+        model.setVoiceEnabled(false)  // no-op
         XCTAssertEqual(store.saveCount, 1)
 
         model.setVoiceEnabled(true)
@@ -288,7 +289,7 @@ final class AppModelTests: XCTestCase {
         _ = model.completeSession()
         let before = model.dayRevision
 
-        clock.advanceWallClock(120) // 2025-05-13 00:01
+        clock.advanceWallClock(120)  // 2025-05-13 00:01
         XCTAssertEqual(model.dayRevision, before)
         XCTAssertEqual(model.todaySessions, 0)
         XCTAssertEqual(model.activeStreak, 1)
@@ -401,7 +402,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertNil(model.restorableSession)
         XCTAssertNil(store.stored.activeSession)
         let saves = store.saveCount
-        model.clearActiveSession() // no-op when already clear
+        model.clearActiveSession()  // no-op when already clear
         XCTAssertEqual(store.saveCount, saves)
     }
 
@@ -483,13 +484,13 @@ final class AppModelTests: XCTestCase {
         XCTAssertFalse(model.morningDoneToday)
         XCTAssertFalse(model.eveningDoneToday)
 
-        _ = model.completeSession() // 08:00 -> morning
+        _ = model.completeSession()  // 08:00 -> morning
         XCTAssertTrue(model.morningDoneToday)
         XCTAssertFalse(model.eveningDoneToday)
         XCTAssertEqual(model.todaySessions, 1)
         XCTAssertEqual(model.activeStreak, 1)
 
-        clock.advanceWallClock(12 * 60 * 60) // 20:00 -> evening
+        clock.advanceWallClock(12 * 60 * 60)  // 20:00 -> evening
         let second = model.completeSession()
         XCTAssertEqual(second.dayPart, .evening)
         XCTAssertEqual(second.coinsEarned, 1)
@@ -497,7 +498,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(model.eveningDoneToday)
         XCTAssertEqual(model.todaySessions, 2)
 
-        clock.advanceWallClock(12 * 60 * 60) // next day 08:00
+        clock.advanceWallClock(12 * 60 * 60)  // next day 08:00
         XCTAssertFalse(model.morningDoneToday)
         XCTAssertFalse(model.eveningDoneToday)
         XCTAssertEqual(model.todaySessions, 0)
@@ -536,10 +537,10 @@ final class AppModelTests: XCTestCase {
         let clock = FakeClock(now: TestCalendar.date(2025, 5, 5, 8, 0), uptime: 100)
         let (model, _, _, _, _, _) = makeModel(clock: clock)
 
-        _ = model.completeSession() // Mon May 5
+        _ = model.completeSession()  // Mon May 5
         clock.advanceWallClock(24 * 60 * 60)
-        _ = model.completeSession() // Tue May 6
-        clock.advanceWallClock(2 * 24 * 60 * 60) // Thu May 8, May 7 missed
+        _ = model.completeSession()  // Tue May 6
+        clock.advanceWallClock(2 * 24 * 60 * 60)  // Thu May 8, May 7 missed
         let forgiven = model.completeSession()
         XCTAssertTrue(forgiven.isStreakForgiven)
         XCTAssertEqual(forgiven.currentStreak, 3)
@@ -547,7 +548,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(model.bestStreak, 3)
 
         // Two more days missed -> the next completion restarts the streak.
-        clock.advanceWallClock(4 * 24 * 60 * 60) // Mon May 12
+        clock.advanceWallClock(4 * 24 * 60 * 60)  // Mon May 12
         let reset = model.completeSession()
         XCTAssertTrue(reset.streakWasReset)
         XCTAssertFalse(reset.isStreakForgiven)
