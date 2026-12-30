@@ -261,12 +261,18 @@ private struct SessionHeaderView: View {
 private struct ShrinkableRingSlot<Content: View>: View {
     private static var nominal: CGFloat { 286 }
     private static var minimumScale: CGFloat { 0.5 }
+    /// Even with room to spare the ring stays a little smaller than its 286 pt design size,
+    /// so its glow keeps clear of the zone bar below and the surface chips above.
+    private static var maximumHeight: CGFloat { 262 }
+    /// Empty margin kept inside the slot above and below the ring.
+    private static var breathingRoom: CGFloat { 6 }
 
     @ViewBuilder let content: Content
 
     var body: some View {
         GeometryReader { geometry in
-            let scale = min(1, max(Self.minimumScale, geometry.size.height / Self.nominal))
+            let available = geometry.size.height - 2 * Self.breathingRoom
+            let scale = min(1, max(Self.minimumScale, available / Self.nominal))
             content
                 .frame(width: Self.nominal, height: Self.nominal)
                 .scaleEffect(scale)
@@ -274,8 +280,8 @@ private struct ShrinkableRingSlot<Content: View>: View {
         }
         .frame(
             minHeight: Self.nominal * Self.minimumScale,
-            idealHeight: Self.nominal,
-            maxHeight: Self.nominal
+            idealHeight: Self.maximumHeight,
+            maxHeight: Self.maximumHeight
         )
         .layoutPriority(-1)
     }
