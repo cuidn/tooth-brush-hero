@@ -29,10 +29,10 @@ struct OnboardingView: View {
             ),
             Page(
                 symbol: "mouth.fill",
-                title: String(localized: "Every area in three steps"),
+                title: String(localized: "Brush each surface"),
                 message: String(
                     localized:
-                        "Each area takes 30 seconds: first the outside, then the inside, then the chewing surfaces. Milo tells you when to switch."
+                        "Each area takes 30 seconds. Brush the outside and inside, and the chewing surfaces where needed. Milo tells you when to switch."
                 )
             ),
             Page(
@@ -40,7 +40,7 @@ struct OnboardingView: View {
                 title: String(localized: "For parents"),
                 message: String(
                     localized:
-                        "Children still need help: take a look and re-brush afterwards. The parent area (behind a short maths question) has settings, a re-brush reminder and tips."
+                        "Check how brushing went and help clean any missed areas. The parent area (behind a short maths question) has settings, a re-brush reminder and tips."
                 )
             ),
         ]

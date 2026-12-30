@@ -4,7 +4,7 @@ import Foundation
 public enum BrushMode: String, Codable, CaseIterable, Sendable {
     /// 4 quadrants x 30 seconds = 2 minutes.
     case twoMinutes
-    /// 6 areas x 30 seconds = 3 minutes (default, dentist recommendation).
+    /// 6 areas x 30 seconds = 3 minutes (default).
     case threeMinutes
 
     public var totalDuration: TimeInterval {

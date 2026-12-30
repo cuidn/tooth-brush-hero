@@ -32,7 +32,7 @@ roughly 7–8, with a parent area protected by a math gate.
   progress (`Gate x of y`), surface guide, mouth map, mosaic frieze.
 - Technique guidance (#6): each 30 s area is divided into equal steps, outside → inside → chewing
   surfaces (thirds; the two front areas have no chewing surface and use halves). The surface
-  guide shows the three steps with the current one highlighted and a one-line hint. Each step
+  guide shows the applicable steps with the current one highlighted and a one-line hint. Each step
   change gives a short spoken cue (voice guidance on), a light haptic and a VoiceOver
   announcement; the zone announcement already names the first surface. The surface derives from
   the time inside the area, so pausing, restoring and the schedule are unaffected.
