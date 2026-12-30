@@ -26,7 +26,7 @@ All documentation is in English. The app itself is localized (English, German, S
 
 | Document | Contents |
 | --- | --- |
-| [adr/](adr/) | Architecture decision records ([0001](adr/0001-monotonic-session-timer.md), [0002](adr/0002-local-signing-xcconfig.md), [0003](adr/0003-string-catalog-localization.md)) |
+| [adr/](adr/) | Architecture decision records ([0001](adr/0001-monotonic-session-timer.md), [0002](adr/0002-local-signing-xcconfig.md), [0003](adr/0003-string-catalog-localization.md), [0004](adr/0004-ci-test-tiers.md)) |
 | [../ROADMAP.md](../ROADMAP.md) | Themes and milestones, linked to issues |
 | [../CHANGELOG.md](../CHANGELOG.md) | What changed in each release |
 
