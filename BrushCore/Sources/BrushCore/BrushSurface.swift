@@ -1,8 +1,6 @@
 import Foundation
 
-/// The tooth surface to brush inside an area (KAI method: outer, inner,
-/// chewing). Dentists teach brushing the surfaces one after another; the
-/// inner and chewing surfaces are the ones children skip most often (#6).
+/// The tooth surface to brush inside an area: outer, inner, or chewing (#6).
 ///
 /// Display and spoken copy live in the app target, like the zone names.
 public enum BrushSurface: String, Codable, CaseIterable, Sendable, Hashable {

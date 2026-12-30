@@ -141,7 +141,7 @@ enum Strings {
     static var rebrushReminder: String {
         String(
             localized:
-                "Grown-ups: take a quick look and re-brush together. Children cannot reach every tooth on their own yet."
+                "Grown-ups: check how brushing went and help clean any missed areas."
         )
     }
 

@@ -224,7 +224,7 @@ struct SettingsView: View {
     private var tipsCard: some View {
         settingsCard(title: String(localized: "Tip for parents"), icon: "heart.fill") {
             Text(
-                "Brushing twice a day for two minutes is better than once for three minutes. Brush together when you can and praise every round – even if it was not perfect. Milo is a motivation helper and does not replace a dental check-up."
+                "Brush twice a day, including before bed. Brush together when you can and praise every round – even if it was not perfect. Milo is a motivation helper and does not replace a dental check-up."
             )
             .scaledFont(14, weight: .medium, design: .rounded)
             .foregroundStyle(Color.textTertiary)

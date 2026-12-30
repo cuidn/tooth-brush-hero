@@ -75,13 +75,17 @@ Settings). There is no in-app language picker.
 ## Guidance copy pending review
 
 The surface names, hints, spoken cues, onboarding pages and the parent re-brush note (#6) are
-drafts written for this project; they make no age or medical claims, but a dentist or pedagogue
-should review wording and the German, English and Chinese versions before a store release. Keys
+drafts written for this project. A dental professional should review the guidance and the German,
+English and Chinese versions before a store release. Keys
 to review: `Outside`, `Inside`, `Chewing surfaces`, `Small circles, gentle pressure.`,
 `Little circles on the inside too – don't skip it!`, `Scrub gently back and forth.`,
 `Outside first!`, `Now the inside!`, `Now the chewing surfaces!`, the onboarding texts
-(`Ave, hero!`, `Every area in three steps`, `For parents` and their bodies), and
-`Grown-ups: take a quick look and re-brush together. Children cannot reach every tooth on their own yet.`
+(`Ave, hero!`, `Brush each surface`, `For parents` and their bodies), and
+`Grown-ups: check how brushing went and help clean any missed areas.`
+
+For the twice-daily and caregiver guidance, see the [NHS advice on children's teeth](https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/)
+and [German KAIplus guidance](https://www.kindergesundheit-info.de/themen/risiken-vorbeugen/alltagstipps/zahngesundheit/zaehneputzen-mit-kai/).
+The app's current surface order differs from KAI and remains subject to dental review (#37).
 
 ## Screenshots
 

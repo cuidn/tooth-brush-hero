@@ -2947,19 +2947,19 @@
         }
       }
     },
-    "Brushing twice a day for two minutes is better than once for three minutes. Brush together when you can and praise every round – even if it was not perfect. Milo is a motivation helper and does not replace a dental check-up.": {
+    "Brush twice a day, including before bed. Brush together when you can and praise every round – even if it was not perfect. Milo is a motivation helper and does not replace a dental check-up.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zweimal täglich zwei Minuten sind besser als einmal drei Minuten. Putzt am besten gemeinsam und lobt jede Runde – auch wenn sie nicht perfekt war. Milo ist ein Motivationshelfer und ersetzt keine zahnärztliche Kontrolle."
+            "value": "Putzt zweimal am Tag, auch vor dem Schlafengehen. Putzt am besten gemeinsam und lobt jede Runde – auch wenn sie nicht perfekt war. Milo ist ein Motivationshelfer und ersetzt keine zahnärztliche Kontrolle."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每天刷两次、每次两分钟，比一次刷三分钟更好。尽量一起刷，并表扬每一次——即使不够完美。米洛只是激励小助手，不能代替牙医检查。"
+            "value": "每天刷牙两次，其中一次在睡前。尽量一起刷，并表扬每一次——即使不够完美。米洛只是激励小助手，不能代替牙医检查。"
           }
         }
       }
@@ -3389,36 +3389,36 @@
         }
       }
     },
-    "Every area in three steps": {
+    "Brush each surface": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeder Bereich in drei Schritten"
+            "value": "Alle Zahnflächen putzen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每个区域三步走"
+            "value": "刷净每个牙面"
           }
         }
       }
     },
-    "Each area takes 30 seconds: first the outside, then the inside, then the chewing surfaces. Milo tells you when to switch.": {
+    "Each area takes 30 seconds. Brush the outside and inside, and the chewing surfaces where needed. Milo tells you when to switch.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeder Bereich dauert 30 Sekunden: erst außen, dann innen, dann die Kauflächen. Milo sagt dir, wann du wechselst."
+            "value": "Jeder Bereich dauert 30 Sekunden. Putze außen und innen sowie die Kauflächen, wo es welche gibt. Milo sagt dir, wann du wechselst."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每个区域刷 30 秒：先刷外侧，再刷内侧，最后刷咀嚼面。米洛会提醒你什么时候换。"
+            "value": "每个区域刷 30 秒。刷外侧和内侧，有咀嚼面的地方也要刷。米洛会提醒你什么时候换。"
           }
         }
       }
@@ -3440,19 +3440,19 @@
         }
       }
     },
-    "Children still need help: take a look and re-brush afterwards. The parent area (behind a short maths question) has settings, a re-brush reminder and tips.": {
+    "Check how brushing went and help clean any missed areas. The parent area (behind a short maths question) has settings, a re-brush reminder and tips.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kinder brauchen noch Hilfe: Schaut nach und putzt anschließend nach. Im Eltern-Bereich (hinter einer kurzen Rechenaufgabe) findet ihr Einstellungen, eine Nachputz-Erinnerung und Tipps."
+            "value": "Schaut nach dem Putzen nach und helft bei Stellen, die noch nicht sauber sind. Im Eltern-Bereich (hinter einer kurzen Rechenaufgabe) findet ihr Einstellungen, eine Nachputz-Erinnerung und Tipps."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "孩子还需要大人帮忙：请检查并在之后再刷一遍。家长区（需回答一道简单算术题）里有设置、再刷提醒和小贴士。"
+            "value": "刷牙后请检查，并帮助刷干净遗漏的地方。家长区（需回答一道简单算术题）里有设置、再刷提醒和小贴士。"
           }
         }
       }
@@ -3508,19 +3508,19 @@
         }
       }
     },
-    "Grown-ups: take a quick look and re-brush together. Children cannot reach every tooth on their own yet.": {
+    "Grown-ups: check how brushing went and help clean any missed areas.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eltern: kurz nachschauen und zusammen nachputzen. Kinder erreichen noch nicht jeden Zahn allein."
+            "value": "Eltern: Schaut nach dem Putzen nach und helft bei Stellen, die noch nicht sauber sind."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "家长请快速检查，并一起再刷一遍。孩子还不能独自刷到每一颗牙。"
+            "value": "家长请检查刷牙情况，并帮助刷干净遗漏的地方。"
           }
         }
       }

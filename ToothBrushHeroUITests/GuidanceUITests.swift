@@ -23,7 +23,16 @@ final class GuidanceUITests: UITestCase {
         waitForLabel(title, toEqual: "Ave, Held!")
 
         app.buttons["onboardingNext"].tap()
-        waitForLabel(title, toEqual: "Jeder Bereich in drei Schritten")
+        waitForLabel(title, toEqual: "Alle Zahnflächen putzen")
+        waitForLabel(
+            app.staticTexts["onboardingMessage"],
+            toEqual:
+                "Jeder Bereich dauert 30 Sekunden. Putze außen und innen sowie die Kauflächen, wo es welche gibt. Milo sagt dir, wann du wechselst."
+        )
+        let guidanceScreenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        guidanceScreenshot.name = "onboarding-guidance"
+        guidanceScreenshot.lifetime = .keepAlways
+        add(guidanceScreenshot)
         app.buttons["onboardingNext"].tap()
         waitForLabel(title, toEqual: "Für Eltern")
         XCTAssertFalse(app.buttons["onboardingSkip"].exists, "The last page has nothing left to skip")
@@ -38,6 +47,27 @@ final class GuidanceUITests: UITestCase {
         let relaunched = launchApp(reset: false, skipOnboarding: false)
         XCTAssertTrue(relaunched.buttons["startButton"].appears(timeout: 15))
         XCTAssertFalse(relaunched.staticTexts["onboardingTitle"].exists, "The intro is shown only once")
+    }
+
+    @MainActor
+    func testGuidanceOnboardingFitsAtAccessibilityTextSize() throws {
+        let app = launchApp(
+            reset: true, contentSizeCategory: "UICTContentSizeCategoryAccessibilityL", skipOnboarding: false)
+        let next = app.buttons["onboardingNext"]
+        XCTAssertTrue(next.appears(timeout: 15))
+        next.tap()
+        let message = app.staticTexts["onboardingMessage"]
+        waitForLabel(
+            message,
+            toEqual:
+                "Jeder Bereich dauert 30 Sekunden. Putze außen und innen sowie die Kauflächen, wo es welche gibt. Milo sagt dir, wann du wechselst."
+        )
+        XCTAssertTrue(app.windows.firstMatch.frame.contains(message.frame), "The guidance text should fit on screen")
+        XCTAssertTrue(next.isHittable, "The next button should remain reachable")
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "onboarding-guidance-accessibility"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
     }
 
     /// Skipping closes the intro at once; the parent settings can replay it and
@@ -76,6 +106,9 @@ final class GuidanceUITests: UITestCase {
             app.staticTexts["rebrushReminder"].appears(timeout: 40),
             "The celebration should remind parents to re-brush"
         )
+        waitForLabel(
+            app.staticTexts["rebrushReminder"],
+            toEqual: "Eltern: Schaut nach dem Putzen nach und helft bei Stellen, die noch nicht sauber sind.")
     }
 
     /// The session names the surface to brush and moves on every third of an area.
@@ -120,13 +153,36 @@ final class GuidanceUITests: UITestCase {
         let enTitle = english.staticTexts["onboardingTitle"]
         XCTAssertTrue(enTitle.appears(timeout: 15))
         waitForLabel(enTitle, toEqual: "Ave, hero!")
+        english.buttons["onboardingNext"].tap()
+        waitForLabel(enTitle, toEqual: "Brush each surface")
+        waitForLabel(
+            english.staticTexts["onboardingMessage"],
+            toEqual:
+                "Each area takes 30 seconds. Brush the outside and inside, and the chewing surfaces where needed. Milo tells you when to switch."
+        )
+        english.buttons["onboardingNext"].tap()
+        waitForLabel(
+            english.staticTexts["onboardingMessage"],
+            toEqual:
+                "Check how brushing went and help clean any missed areas. The parent area (behind a short maths question) has settings, a re-brush reminder and tips."
+        )
         english.terminate()
 
-        let chinese = launchApp(reset: true, zoneSeconds: "9", language: "zh-Hans", skipOnboarding: false)
+        // This checks the initial cue only; leave time for a slow simulator to settle.
+        let chinese = launchApp(reset: true, zoneSeconds: "300", language: "zh-Hans", skipOnboarding: false)
         let zhTitle = chinese.staticTexts["onboardingTitle"]
         XCTAssertTrue(zhTitle.appears(timeout: 15))
         waitForLabel(zhTitle, toEqual: "Ave，小英雄！")
-        chinese.buttons["onboardingSkip"].tap()
+        chinese.buttons["onboardingNext"].tap()
+        waitForLabel(zhTitle, toEqual: "刷净每个牙面")
+        waitForLabel(
+            chinese.staticTexts["onboardingMessage"],
+            toEqual: "每个区域刷 30 秒。刷外侧和内侧，有咀嚼面的地方也要刷。米洛会提醒你什么时候换。")
+        chinese.buttons["onboardingNext"].tap()
+        waitForLabel(
+            chinese.staticTexts["onboardingMessage"],
+            toEqual: "刷牙后请检查，并帮助刷干净遗漏的地方。家长区（需回答一道简单算术题）里有设置、再刷提醒和小贴士。")
+        chinese.buttons["onboardingStart"].tap()
         XCTAssertTrue(chinese.buttons["startButton"].appears(timeout: 15))
         chinese.buttons["startButton"].tap()
         let zhGuide = chinese.otherElements["surfaceGuide"]
