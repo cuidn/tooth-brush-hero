@@ -23,12 +23,18 @@ public struct BattleProgress: Equatable, Sendable {
     public let activeGateIndex: Int
     /// True once the session reached its total duration.
     public let isFinished: Bool
+    /// How far through the active gate the child is (0...1); 1 once the session is
+    /// finished. Drives the gradual mosaic reveal (#39).
+    public let activeGateProgress: Double
 
     public init(snapshot: SessionSnapshot) {
         let count = max(1, snapshot.zoneCount)
         self.gateCount = count
         self.activeGateIndex = min(max(0, snapshot.zoneIndex), count - 1)
         self.isFinished = snapshot.state == .finished
+        let raw = snapshot.zoneProgress
+        self.activeGateProgress =
+            snapshot.state == .finished ? 1 : (raw.isFinite ? min(1, max(0, raw)) : 0)
     }
 
     /// One-based number of the gate currently being defended (1...gateCount).

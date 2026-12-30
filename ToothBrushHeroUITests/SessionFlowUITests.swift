@@ -272,4 +272,28 @@ final class SessionFlowUITests: UITestCase {
         waitForLabel(app.staticTexts["coinTotal"], toEqual: "1", timeout: 15)
         app.terminate()
     }
+
+    /// The in-session mosaic names the active picture and moves on to the next piece
+    /// when a gate is liberated (#39).
+    @MainActor
+    func testMosaicNamesTheActivePieceAndMovesOnPerGate() throws {
+        let app = launchApp(reset: true, zoneSeconds: "6")
+        let startButton = app.buttons["startButton"]
+        XCTAssertTrue(startButton.appears(timeout: 15))
+        startButton.tap()
+
+        let mosaic = app.descendants(matching: .any)["mosaicFrieze"]
+        XCTAssertTrue(mosaic.appears(timeout: 15), "The session should show the mosaic")
+        waitForLabel(mosaic, toEqual: "Dein Mosaik: 0 von 6 Teilen fertig", timeout: 5)
+        XCTAssertTrue(
+            (mosaic.value as? String ?? "").hasPrefix("Lorbeerkranz"),
+            "The first piece is the laurel wreath, got \(String(describing: mosaic.value))"
+        )
+
+        waitForLabel(mosaic, toEqual: "Dein Mosaik: 1 von 6 Teilen fertig", timeout: 15)
+        XCTAssertTrue(
+            (mosaic.value as? String ?? "").hasPrefix("Legionärshelm"),
+            "The second piece is the helmet, got \(String(describing: mosaic.value))"
+        )
+    }
 }

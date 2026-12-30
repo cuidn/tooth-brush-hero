@@ -114,7 +114,7 @@ struct SessionView: View {
         ZStack {
             AppBackground()
 
-            VStack(spacing: 14) {
+            VStack(spacing: 10) {
                 SessionHeaderView(schedule: orchestrator.schedule) {
                     model.haptics.button()
                     orchestrator.pause()
@@ -125,18 +125,20 @@ struct SessionView: View {
                     surfaces: orchestrator.snapshot.zone.id.surfaces,
                     activeIndex: orchestrator.snapshot.surfaceIndex
                 )
-                SessionRingSection(
-                    state: orchestrator.snapshot.state,
-                    remaining: orchestrator.snapshot.remaining,
-                    zoneName: orchestrator.snapshot.zone.id.displayName,
-                    surfaceName: orchestrator.snapshot.surface.displayName,
-                    gateText: String(
-                        Strings.gateProgress(battle.activeGateNumber, total: battle.gateCount)
-                    ),
-                    outfit: model.wardrobe.outfit,
-                    isPaused: orchestrator.snapshot.state != .running,
-                    progress: { orchestrator.progressNow() }
-                )
+                ShrinkableRingSlot {
+                    SessionRingSection(
+                        state: orchestrator.snapshot.state,
+                        remaining: orchestrator.snapshot.remaining,
+                        zoneName: orchestrator.snapshot.zone.id.displayName,
+                        surfaceName: orchestrator.snapshot.surface.displayName,
+                        gateText: String(
+                            Strings.gateProgress(battle.activeGateNumber, total: battle.gateCount)
+                        ),
+                        outfit: model.wardrobe.outfit,
+                        isPaused: orchestrator.snapshot.state != .running,
+                        progress: { orchestrator.progressNow() }
+                    )
+                }
                 SessionZoneBarView(
                     zoneCount: orchestrator.schedule.count,
                     state: orchestrator.snapshot.state,
@@ -151,7 +153,8 @@ struct SessionView: View {
                 MosaicFrieze(
                     gateCount: battle.gateCount,
                     conqueredCount: battle.conqueredCount,
-                    activeGateIndex: battle.activeGateIndex
+                    activeGateIndex: battle.activeGateIndex,
+                    activeProgress: battle.activeGateProgress
                 )
                 Spacer(minLength: 0)
             }
@@ -252,6 +255,32 @@ private struct SessionHeaderView: View {
 /// own `TimelineView`, while the text only changes when the orchestrator
 /// publishes a new displayed second (#11). VoiceOver sees this as one
 /// element with the remaining time as its value (#9).
+/// A flexible slot for the 286 pt timer ring (#39). On a tall screen the ring keeps its
+/// full size; on a short one (small iPhone, larger text) the slot gets less height and
+/// the ring is scaled down to fit, so the mosaic below the mouth map keeps its room.
+private struct ShrinkableRingSlot<Content: View>: View {
+    private static var nominal: CGFloat { 286 }
+    private static var minimumScale: CGFloat { 0.5 }
+
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        GeometryReader { geometry in
+            let scale = min(1, max(Self.minimumScale, geometry.size.height / Self.nominal))
+            content
+                .frame(width: Self.nominal, height: Self.nominal)
+                .scaleEffect(scale)
+                .frame(width: geometry.size.width, height: geometry.size.height)
+        }
+        .frame(
+            minHeight: Self.nominal * Self.minimumScale,
+            idealHeight: Self.nominal,
+            maxHeight: Self.nominal
+        )
+        .layoutPriority(-1)
+    }
+}
+
 private struct SessionRingSection: View {
     let state: SessionState
     let remaining: TimeInterval

@@ -11,9 +11,9 @@ and the manual device checklist.
 
 | Layer | What it proves | Runs on |
 | --- | --- | --- |
-| `BrushCore` unit tests (155) | Schedule, rewards, persistence, parent gate. Floor: **90 %** lines | Linux CI container, any Mac |
-| App unit tests (133) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
-| UI tests (15) | End-to-end flows through the real app | iOS Simulator |
+| `BrushCore` unit tests (168) | Schedule, rewards, persistence, parent gate. Floor: **90 %** lines | Linux CI container, any Mac |
+| App unit tests (136) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
+| UI tests (16) | End-to-end flows through the real app | iOS Simulator |
 | Manual device checklist | Haptics, audio, signing, real hardware ([checklist below](#manual-device-checklist-iphone-12-pro-max)) | iPhone |
 
 Push logic into pure, injectable types and test it in the unit layers. UI tests cover only what
@@ -211,7 +211,7 @@ the class split keeps that a one-flag change.
 | Local pipeline | `scripts/ci_local.sh` | Linux + optional Mac over SSH | see below |
 | Manual device checks | §6 | iPhone 12 Pro Max + Xcode | Xcode Run |
 
-### Core tests (`BrushCore`, 155 tests)
+### Core tests (`BrushCore`, 168 tests)
 
 Coverage groups:
 
@@ -229,12 +229,14 @@ Coverage groups:
   for all models, lossy/clamped workshop with 40-sticker cap, legacy fixtures, round trips.
 - **Parent gate**: question range/determinism, guard lockout (30/60/300 s), escalation, reset,
   persistence with progress, legacy save fallback.
+- **Mosaic (#39)**: motif sequences for 1/4/6/8 gates, reveal counts at the edges, monotonic and
+  non-finite progress, deterministic scatter order; `BattleProgress.activeGateProgress`.
 - **Other models**: `BattleProgress`, `WorkshopState`, `MiloOutfit`, `AppSettings`,
   `ActiveSessionRecord`, `DayKey`.
 - Coverage floor: **90 % lines** (`bash scripts/ci_coverage_core.sh`); current run is recorded in
   CI job summary.
 
-### App unit tests (`ToothBrushHeroTests`, 133 tests)
+### App unit tests (`ToothBrushHeroTests`, 136 tests)
 
 Using fakes (`TestDoubles.swift`: clock, store, speech, audio, haptics, audio session/events,
 announcement and active-session recorders):
@@ -272,9 +274,9 @@ announcement and active-session recorders):
   re-brush reminder setting, and surface cues (outside first, one cue per step, none while paused,
   resume mentions the current surface, a new area announces its own first surface).
 
-### UI tests (`ToothBrushHeroUITests`, 15 tests)
+### UI tests (`ToothBrushHeroUITests`, 16 tests)
 
-Split across `SessionFlowUITests` (session lifecycle, 6 tests), `HomeAndSettingsUITests`
+Split across `SessionFlowUITests` (session lifecycle, 7 tests), `HomeAndSettingsUITests`
 (5 tests) and `GuidanceUITests` (4 tests: onboarding walk-through shown once, skip/replay and the
 re-brush reminder, surface guide moving on, en/zh onboarding smoke) on a shared `UITestCase` base.
 The base launches with `ZP_UI_TEST_SKIP_ONBOARDING=1` unless a test is about the intro. Strategy, timings and the flake policy are
@@ -301,6 +303,8 @@ copy, except the localization smoke test.
   no coin, Home shows 2 coins / 2 sessions today; slot elements exist.
 - `testEnglishAndChineseLocalization`: launch in English and Simplified Chinese; start button,
   parents button and today status show localized copy.
+- `testMosaicNamesTheActivePieceAndMovesOnPerGate`: the mosaic reports 0 of 6 pieces with the
+  laurel wreath active, then 1 of 6 with the helmet active after the first gate (#39).
 - `testNormalAnimationsSmoke`: the only test without fast mode; real animations and the full 3 s
   celebration delay still lead from a finished session back to Home.
 
@@ -322,7 +326,7 @@ shortens the celebration delay to 0.25 s.
   zh-Hans values; InfoPlist display name localizations exist; Info.plist declares en/de/zh-Hans;
   literal source keys used in Swift/SwiftUI exist in the catalog.
 - GitHub Actions: `core-tests` (Swift container + coverage), `static-checks` (static/localization),
-  `ios-tests` (build, 133 unit tests, 15 UI tests, app coverage ≥ 90 % for the selected app logic
+  `ios-tests` (build, 136 unit tests, 16 UI tests, app coverage ≥ 90 % for the selected app logic
   files) and `ios-static-builds` (device-SDK build, analyze, Release hooks/privacy checks; full
   tier, in parallel).
 - Local pipeline: `bash scripts/ci_local.sh` (core + static), optional `--core-remote HOST`

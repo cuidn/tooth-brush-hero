@@ -129,6 +129,27 @@ final class BattleProgressTests: XCTestCase {
         XCTAssertEqual(battle.state(ofGateAt: 99), .waiting)
     }
 
+    // B9: the gradual mosaic reveal follows the progress inside the active gate (#39).
+    func testActiveGateProgressTracksTheCurrentGate() {
+        XCTAssertEqual(BattleProgress(snapshot: snapshot(at: 0)).activeGateProgress, 0, accuracy: 0.001)
+        XCTAssertEqual(BattleProgress(snapshot: snapshot(at: 15)).activeGateProgress, 0.5, accuracy: 0.001)
+        // 45 s = 15 s into the second 30 s gate.
+        let second = BattleProgress(snapshot: snapshot(at: 45))
+        XCTAssertEqual(second.activeGateNumber, 2)
+        XCTAssertEqual(second.activeGateProgress, 0.5, accuracy: 0.001)
+    }
+
+    func testActiveGateProgressIsOneWhenFinished() {
+        let battle = BattleProgress(snapshot: snapshot(at: 180, finished: true))
+        XCTAssertEqual(battle.activeGateProgress, 1)
+    }
+
+    func testActiveGateProgressHoldsWhilePaused() {
+        let battle = BattleProgress(snapshot: snapshot(at: 100, pausedAt: 10))
+        XCTAssertEqual(battle.activeGateNumber, 1)
+        XCTAssertEqual(battle.activeGateProgress, 10.0 / 30.0, accuracy: 0.001)
+    }
+
     // B8
     func testFinishedTwoMinuteSession() {
         let battle = BattleProgress(

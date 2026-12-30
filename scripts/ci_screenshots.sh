@@ -23,7 +23,8 @@ RESULT="build/Screenshots-$LANGUAGE.xcresult"
 rm -rf "$OUT" "$RESULT" "build/screenshot-attachments"
 mkdir -p "$OUT" build
 
-SIM_NAME="$(xcrun simctl list devices available -j | python3 -c '
+SIM_NAME="${ZP_SCREENSHOT_DEVICE:-}"
+[ -n "$SIM_NAME" ] || SIM_NAME="$(xcrun simctl list devices available -j | python3 -c '
 import json, sys
 names = sorted({d["name"] for runtime, devices in json.load(sys.stdin)["devices"].items()
                 if "iOS" in runtime for d in devices if d["name"].startswith("iPhone")})
@@ -39,7 +40,7 @@ TEST_RUNNER_ZP_SCREENSHOT_RUN=1 TEST_RUNNER_ZP_SCREENSHOT_LANGUAGE="$LANGUAGE" \
   -destination "platform=iOS Simulator,name=${SIM_NAME},OS=latest" \
   -derivedDataPath build/DerivedData \
   -resultBundlePath "$RESULT" \
-  -only-testing:ToothBrushHeroUITests/ScreenshotUITests \
+  "-only-testing:ToothBrushHeroUITests/ScreenshotUITests${ZP_SCREENSHOT_ONLY:+/$ZP_SCREENSHOT_ONLY}" \
   CODE_SIGNING_ALLOWED=NO \
   > "build/screenshots-$LANGUAGE.log" 2>&1 || {
   echo "FAIL: screenshot UI test failed; see build/screenshots-$LANGUAGE.log" >&2

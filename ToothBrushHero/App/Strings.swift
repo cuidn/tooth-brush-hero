@@ -392,3 +392,26 @@ extension MiloOutfit {
         "\(head.displayName) · \(back.displayName) · \(extra.displayName)"
     }
 }
+
+// MARK: - Mosaic motifs (#39)
+
+extension MosaicMotif {
+    /// Name of the picture behind a gate, read out by VoiceOver.
+    var displayName: String {
+        switch self {
+        case .laurel: String(localized: "Laurel wreath")
+        case .helmet: String(localized: "Legionary helmet")
+        case .eagle: String(localized: "Golden eagle")
+        case .shield: String(localized: "Roman shield")
+        case .amphora: String(localized: "Amphora")
+        case .colosseum: String(localized: "Colosseum")
+        }
+    }
+}
+
+extension Strings {
+    /// VoiceOver value of the mosaic while a piece is being uncovered.
+    static func mosaicActivePiece(_ name: String, percentUncovered: Int) -> String {
+        String(format: String(localized: "%@: %d%% uncovered"), name, percentUncovered)
+    }
+}

@@ -13,6 +13,12 @@ All notable changes are documented here. The format follows
   check for required docs/agent files.
 
 ### Changed
+- The brushing mosaic (#39) is now one recognizable Roman picture per gate (laurel wreath, helmet,
+  eagle, shield, amphora, Colosseum) instead of slices of one wide image. The active piece uncovers
+  tile by tile as its gate is brushed; upcoming pieces show their gate number, completed ones a
+  check seal. Completed, active and upcoming differ by shape and glyph, not only by color; the
+  completion flourish respects Reduce Motion; VoiceOver names the active piece and its progress.
+  On short screens the timer ring scales down so the mosaic stays visible.
 - Brushing guidance now pairs the active area and surface and announces the action first.
 - The Home brushing summary reflects the actual schedule duration and area count.
 - Documentation restructured: index (`docs/README.md`), `docs/testing.md` (merged the former test plan), ADRs, `ROADMAP.md`, extended docs checks.

@@ -44,6 +44,12 @@ final class ScreenshotUITests: UITestCase {
         )
     }
 
+    /// The first number in the mosaic label is the count of completed pieces in
+    /// every language ("... 3 von 6 ...", "... 3 of 6 ...", "...已完成 3 / 6 块").
+    private func completedPieces(in label: String) -> Int {
+        label.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }.first ?? 0
+    }
+
     private func tap(_ app: XCUIApplication, _ identifier: String, timeout: TimeInterval = 15) {
         let button = app.buttons[identifier]
         XCTAssertTrue(button.appears(timeout: timeout), "\(identifier) should appear")
@@ -117,19 +123,6 @@ final class ScreenshotUITests: UITestCase {
         XCTAssertTrue(app.staticTexts["wardrobeSelection"].appears(timeout: 10))
         capture("wardrobe")
 
-        // Brushing session in progress.
-        app.terminate()
-        app = launch(reset: false, zoneSeconds: "60")
-        tap(app, "startButton")
-        let ring = app.descendants(matching: .any)["timerRing"]
-        XCTAssertTrue(ring.appears(timeout: 15))
-        let initial = ring.value as? String
-        let deadline = Date().addingTimeInterval(10)
-        while (ring.value as? String) == initial && Date() < deadline {
-            Thread.sleep(forTimeInterval: 0.1)
-        }
-        capture("session")
-
         // Parent gate and settings.
         app.terminate()
         app = launch(reset: false)
@@ -159,6 +152,37 @@ final class ScreenshotUITests: UITestCase {
         solveParentGate(in: app, accessibilitySize: true)
         XCTAssertTrue(app.switches["voiceToggle"].appears(timeout: 15))
         capture("settings-accessibility")
+        app.terminate()
+    }
+
+    /// Only the session screens (early and late), for quick layout reviews on a
+    /// small iPhone: `ZP_SCREENSHOT_ONLY=testCaptureSession bash scripts/ci_screenshots.sh en`.
+    @MainActor
+    func testCaptureSession() throws {
+        // Brushing session in progress.
+        var app = launch(reset: true, zoneSeconds: "60")
+        tap(app, "startButton")
+        let ring = app.descendants(matching: .any)["timerRing"]
+        XCTAssertTrue(ring.appears(timeout: 15))
+        let initial = ring.value as? String
+        let deadline = Date().addingTimeInterval(10)
+        while (ring.value as? String) == initial && Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.1)
+        }
+        capture("session")
+
+        // Late in a session: several pieces done, one uncovering (#39).
+        app.terminate()
+        app = launch(reset: false, zoneSeconds: "6")
+        tap(app, "startButton")
+        let mosaic = app.descendants(matching: .any)["mosaicFrieze"]
+        XCTAssertTrue(mosaic.appears(timeout: 15))
+        let lateDeadline = Date().addingTimeInterval(40)
+        while completedPieces(in: mosaic.label) < 3 && Date() < lateDeadline {
+            Thread.sleep(forTimeInterval: 0.1)
+        }
+        Thread.sleep(forTimeInterval: 2.5)  // let the active piece uncover a little
+        capture("session-late")
         app.terminate()
     }
 }

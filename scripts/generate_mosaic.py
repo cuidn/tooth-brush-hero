@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the two procedural Roman mosaic images for ToothBrushHero.
+"""Generate the procedural Roman mosaic images for ToothBrushHero.
 
-  - MosaicFrieze: wide frieze revealed gate by gate during a session
-                  (160 x 40 tesserae -> 1280 x 320 px, 4:1)
+  - MosaicPiece-<motif>: six small pictures, one revealed per gate during a
+                  session (24 x 24 tesserae -> 240 x 240 px each; see MosaicMotif)
   - MosaicArena:  square arena backdrop for the "Mosaik-Werkstatt"
                   (100 x 100 tesserae -> 1000 x 1000 px)
 
@@ -59,41 +59,6 @@ GROUT = hx("#2E2118")
 # ---------------------------------------------------------------------------
 # Geometry helpers
 # ---------------------------------------------------------------------------
-
-def bezier(p0, p1, p2, p3, steps: int = 40):
-    pts = []
-    for i in range(steps + 1):
-        t = i / steps
-        mt = 1 - t
-        x = mt**3 * p0[0] + 3 * mt**2 * t * p1[0] + 3 * mt * t**2 * p2[0] + t**3 * p3[0]
-        y = mt**3 * p0[1] + 3 * mt**2 * t * p1[1] + 3 * mt * t**2 * p2[1] + t**3 * p3[1]
-        pts.append((x, y))
-    return pts
-
-
-TOOTH_SEGMENTS = [
-    ((50, 16), (62, 6), (84, 10), (84, 32)),
-    ((84, 32), (84, 48), (78, 60), (76, 72)),
-    ((76, 72), (74, 84), (68, 90), (62, 88)),
-    ((62, 88), (56, 86), (54, 74), (50, 62)),
-    ((50, 62), (46, 74), (44, 86), (38, 88)),
-    ((38, 88), (32, 90), (26, 84), (24, 72)),
-    ((24, 72), (22, 60), (16, 48), (16, 32)),
-    ((16, 32), (16, 10), (38, 6), (50, 16)),
-]
-
-
-def tooth_points(cx: float, top: float, height: float):
-    """Tooth outline in cell coordinates (same silhouette as the app)."""
-    pts = []
-    for p0, p1, p2, p3 in TOOTH_SEGMENTS:
-        pts.extend(bezier(p0, p1, p2, p3, steps=40))
-    scale = height / 72.0  # source silhouette spans y = 16...88
-    return [
-        (cx + (x - 50) * scale, top + (y - 16) * scale)
-        for x, y in pts
-    ]
-
 
 def gradient_rows(width: int, height: int, top, bottom):
     """RGB image with a vertical gradient."""
@@ -170,165 +135,156 @@ def draw_arches(draw: ImageDraw.ImageDraw, x0: float, x1: float, y_top: float, y
         x += arch_w + gap
 
 
-def draw_tooth(img: Image.Image, cx: float, top: float, height: float, s: int,
-               outline_width: float = 0.55) -> Image.Image:
-    """Draw Milo (helmeted tooth) in cell coordinates on a scene image."""
-    scale_t = height / 72.0
+# ---------------------------------------------------------------------------
+# Motif pieces (session reveal): one 24 x 24 tesserae picture per gate (#39)
+# ---------------------------------------------------------------------------
+# Each piece must read on its own at about 48 pt, so the silhouettes are bold
+# and high-contrast on a light ground. Coordinates are in tesserae units
+# (0...24); the scene is drawn at MOTIF_SCALE pixels per tessera and then
+# rendered as tesserae. The story order and the gate -> motif mapping live in
+# BrushCore/Sources/BrushCore/MosaicMotif.swift; keep the names in sync.
 
-    def P(x: float, y: float):
-        return (
-            (cx + (x - 50) * scale_t) * s,
-            (top + (y - 16) * scale_t) * s,
-        )
+MOTIF_COLS = 24
+MOTIF_SCALE = 8
+GOLD_DARK = hx("#B8832A")
 
-    d = ImageDraw.Draw(img)
-    pts = tooth_points(cx, top, height)
-    d.polygon([(x * s, y * s) for x, y in pts], fill=IVORY)
-    d.line([(x * s, y * s) for x, y in pts] + [(pts[0][0] * s, pts[0][1] * s)],
-           fill=LINE, width=max(1, int(outline_width * s)), joint="curve")
 
-    # Cheek guards (drawn first, behind the dome).
-    for gx, ang in ((23.5, 9), (76.5, -9)):
-        gw, gh = 9 * scale_t * s, 20 * scale_t * s
-        g = Image.new("RGBA", (max(2, int(gw)), max(2, int(gh))), (0, 0, 0, 0))
-        gd = ImageDraw.Draw(g)
-        gd.rounded_rectangle([0, 0, g.width - 1, g.height - 1], radius=int(gw * 0.32), fill=GOLD + (255,))
-        gd.rounded_rectangle([0, int(g.height * 0.55), g.width - 1, g.height - 1],
-                             radius=int(gw * 0.32), fill=hx("#9A6B3A") + (255,))
-        g = g.rotate(-ang, expand=True, resample=Image.BICUBIC)
-        px, py = P(gx, 37)
-        img.paste(g, (int(px - g.width / 2), int(py - g.height / 2)), g)
-    d = ImageDraw.Draw(img)
+def new_motif_canvas() -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    size = MOTIF_COLS * MOTIF_SCALE
+    img = gradient_rows(size, size, SKY_TOP, SKY_BOTTOM)
+    return img, ImageDraw.Draw(img)
 
-    # Fan-shaped red crest.
-    for angle, dx, hh, color in ((-24, -2.6, 11.0, CREST_DARK), (24, 2.6, 11.0, CREST_DARK),
-                                 (0, 0.0, 13.5, CREST)):
-        cw = 3.0 * scale_t * s
-        ch = hh * scale_t * s
-        crest_img = Image.new("RGBA", (max(2, int(cw)) + 2, max(2, int(ch)) + 2), (0, 0, 0, 0))
-        cd = ImageDraw.Draw(crest_img)
-        cd.rounded_rectangle([0, 0, cw, ch], radius=cw / 2, fill=color + (255,))
-        crest_img = crest_img.rotate(-angle, expand=True, resample=Image.BICUBIC)
-        px, py = P(50 + dx, 5.5)
-        img.paste(crest_img, (int(px - crest_img.width / 2), int(py - crest_img.height / 2)), crest_img)
-    d = ImageDraw.Draw(img)
 
-    # Gilded dome with highlight and shade.
-    dx, dy = P(50, 24)
-    dome_w, dome_h = 56 * scale_t * s, 27 * scale_t * s
-    d.ellipse([dx - dome_w / 2, dy - dome_h / 2, dx + dome_w / 2, dy + dome_h / 2], fill=GOLD)
-    d.ellipse([dx - dome_w * 0.33, dy - dome_h * 0.36, dx + dome_w * 0.18, dy - dome_h * 0.02],
-              fill=GOLD_LIGHT)
-    d.ellipse([dx - dome_w / 2, dy + dome_h * 0.20, dx + dome_w / 2, dy + dome_h / 2], fill=hx("#9A6B3A"))
-    d.ellipse([dx - dome_w / 2, dy - dome_h / 2, dx + dome_w / 2, dy + dome_h / 2],
-              outline=hx("#6E4A26"), width=max(1, int(0.6 * s)))
-
-    # Brow band with three rivets.
-    bx, by = P(50, 34)
-    band_w, band_h = 66 * scale_t * s, 6 * scale_t * s
-    d.rounded_rectangle([bx - band_w / 2, by - band_h / 2, bx + band_w / 2, by + band_h / 2],
-                        radius=band_h / 2, fill=hx("#6E4A26"))
-    for rx in (-22, 0, 22):
-        px = bx + rx * scale_t * s
-        rr = 1.9 * scale_t * s
-        d.ellipse([px - rr, by - rr, px + rr, by + rr], fill=GOLD_LIGHT)
-
-    # Eyes with a white sparkle.
-    for ex in (38.5, 61.5):
-        px, py = P(ex, 46)
-        rx, ry = 6.4 * scale_t * s, 7.6 * scale_t * s
-        d.ellipse([px - rx, py - ry, px + rx, py + ry], fill=INK)
-        sr = 2.1 * scale_t * s
-        d.ellipse([px - rx * 0.45 - sr, py - ry * 0.45 - sr, px - rx * 0.45 + sr, py - ry * 0.45 + sr],
-                  fill=(255, 255, 255))
-
-    # Cheeks.
-    for chx in (30, 70):
-        px, py = P(chx, 54)
-        rw, rh = 7.2 * scale_t * s, 5.2 * scale_t * s
-        d.ellipse([px - rw, py - rh, px + rw, py + rh], fill=PINK)
-
-    # Smile.
-    smile = bezier((38, 56), (43, 66), (57, 66), (62, 56), steps=30)
-    d.line([P(x, y) for x, y in smile], fill=INK, width=max(1, int(1.1 * s)), joint="curve")
-    for x, y in (smile[0], smile[-1]):
-        px, py = P(x, y)
-        rr = 0.6 * s
-        d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=INK)
+def finish_motif(img: Image.Image) -> Image.Image:
+    draw_border(img, MOTIF_SCALE, outer=1, inner=1)
     return img
 
 
-# ---------------------------------------------------------------------------
-# Frieze (session reveal): 160 x 40 tesserae, 4:1, 1280 x 320 px
-# ---------------------------------------------------------------------------
+def poly(d: ImageDraw.ImageDraw, points, fill) -> None:
+    d.polygon([(x * MOTIF_SCALE, y * MOTIF_SCALE) for x, y in points], fill=fill)
 
-def draw_frieze_scene() -> Image.Image:
-    cols, rows, scale = 160, 40, 4
-    w, h = cols * scale, rows * scale
-    img = gradient_rows(w, h, SKY_TOP, SKY_BOTTOM)
-    s = scale
-    d = ImageDraw.Draw(img)
 
-    # Arena floor.
-    floor_top = 34.0
-    d.rectangle([0, floor_top * s, w, h], fill=FLOOR)
-    d.rectangle([0, floor_top * s, w, (floor_top + 0.45) * s], fill=FLOOR_DARK)
-    # A few lighter sand tiles.
-    for i in range(0, cols, 9):
-        d.rectangle([(i + 3) * s, (floor_top + 1.6) * s, (i + 6) * s, (floor_top + 2.0) * s],
-                    fill=hx("#E2C292"))
+def oval(d: ImageDraw.ImageDraw, x0, y0, x1, y1, fill=None, outline=None, width=1) -> None:
+    s = MOTIF_SCALE
+    d.ellipse([x0 * s, y0 * s, x1 * s, y1 * s], fill=fill, outline=outline, width=int(width * s))
 
-    # Colosseum walls on both sides.
-    def colosseum(x0: float, x1: float):
-        d = ImageDraw.Draw(img)
-        d.rectangle([x0 * s, 15.5 * s, x1 * s, 35.5 * s], fill=TERRA)
-        d.rectangle([x0 * s, 13.8 * s, x1 * s, 15.5 * s], fill=TERRA_DARK)
-        # Gold metope dots on the attic band.
+
+def rect(d: ImageDraw.ImageDraw, x0, y0, x1, y1, fill) -> None:
+    s = MOTIF_SCALE
+    d.rectangle([x0 * s, y0 * s, x1 * s, y1 * s], fill=fill)
+
+
+def draw_motif_laurel() -> Image.Image:
+    """Laurel wreath with a red ribbon."""
+    img, d = new_motif_canvas()
+    cx, cy, radius = 12.0, 11.5, 6.6
+    for i in range(18):
+        angle = math.radians(i * 20 + 100)
+        x = cx + radius * math.cos(angle)
+        y = cy + radius * math.sin(angle)
+        color = LAUREL if i % 2 == 0 else LAUREL_DARK
+        oval(d, x - 1.9, y - 1.2, x + 1.9, y + 1.2, fill=color)
+    oval(d, cx - 4.8, cy - 4.8, cx + 4.8, cy + 4.8, outline=LAUREL_DARK, width=0.6)
+    for i in range(3):
+        angle = math.radians(300 + i * 30)
+        x = cx + radius * math.cos(angle)
+        y = cy + radius * math.sin(angle)
+        oval(d, x - 0.8, y - 0.8, x + 0.8, y + 0.8, fill=CREST)
+    poly(d, [(12, 18.2), (7.6, 21.6), (9.6, 18.0)], CREST)
+    poly(d, [(12, 18.2), (16.4, 21.6), (14.4, 18.0)], CREST)
+    oval(d, 10.9, 17.2, 13.1, 19.4, fill=CREST_DARK)
+    return finish_motif(img)
+
+
+def draw_motif_helmet() -> Image.Image:
+    """Roman legionary helmet with a red crest."""
+    img, d = new_motif_canvas()
+    poly(d, [(7.0, 10.0), (8.0, 4.6), (12.0, 3.2), (16.0, 4.6), (17.0, 10.0)], CREST)
+    d.pieslice([6 * MOTIF_SCALE, 6 * MOTIF_SCALE, 18 * MOTIF_SCALE, 20 * MOTIF_SCALE],
+               180, 360, fill=GOLD)
+    rect(d, 5.2, 12.6, 18.8, 14.8, GOLD_DARK)
+    poly(d, [(6.2, 14.8), (9.4, 14.8), (9.0, 20.4), (6.8, 20.4)], GOLD)
+    poly(d, [(17.8, 14.8), (14.6, 14.8), (15.0, 20.4), (17.2, 20.4)], GOLD)
+    rect(d, 9.4, 15.0, 14.6, 16.4, INK)
+    oval(d, 9.0, 7.0, 11.4, 9.4, fill=GOLD_LIGHT)
+    return finish_motif(img)
+
+
+def draw_motif_eagle() -> Image.Image:
+    """Golden Roman eagle (aquila) on a dark medallion."""
+    img, d = new_motif_canvas()
+    oval(d, 2.2, 2.2, 21.8, 21.8, fill=OUTER)
+    oval(d, 3.0, 3.0, 21.0, 21.0, outline=GOLD, width=0.6)
+    left = [(11.0, 9.4), (3.6, 5.6), (3.0, 9.0), (5.0, 10.2), (4.2, 13.4), (7.0, 13.6), (6.8, 16.0),
+            (10.8, 16.0)]
+    poly(d, left, GOLD_LIGHT)
+    poly(d, [(24 - x, y) for x, y in left], GOLD_LIGHT)
+    poly(d, [(10.0, 17.6), (14.0, 17.6), (12.0, 21.2)], GOLD)
+    oval(d, 9.4, 8.0, 14.6, 18.4, fill=GOLD)
+    oval(d, 10.2, 4.6, 13.8, 8.6, fill=GOLD_LIGHT)
+    poly(d, [(12.0, 6.2), (15.4, 7.0), (12.2, 8.4)], TERRA_LIGHT)
+    oval(d, 11.5, 5.5, 12.5, 6.5, fill=INK)
+    return finish_motif(img)
+
+def draw_motif_shield() -> Image.Image:
+    """Roman scutum with a gold boss, in front of a sword."""
+    img, d = new_motif_canvas()
+    rect(d, 11.1, 1.8, 12.9, 18.0, SKY_BOTTOM)
+    poly(d, [(11.1, 1.8), (12.9, 1.8), (12.0, 0.8)], INK)
+    rect(d, 11.1, 2.0, 12.9, 17.6, LINE)
+    rect(d, 8.4, 17.6, 15.6, 19.2, GOLD_DARK)
+    rect(d, 11.0, 19.2, 13.0, 22.0, INK)
+    oval(d, 6.2, 3.2, 17.8, 21.4, fill=GOLD)
+    oval(d, 7.0, 4.0, 17.0, 20.6, fill=CREST)
+    rect(d, 6.2, 8.0, 17.8, 16.8, CREST)
+    oval(d, 6.2, 3.2, 17.8, 8.4, fill=None)
+    rect(d, 11.2, 4.0, 12.8, 20.4, GOLD)
+    oval(d, 9.2, 9.4, 14.8, 15.0, fill=GOLD)
+    oval(d, 10.2, 10.4, 13.8, 14.0, fill=GOLD_LIGHT)
+    return finish_motif(img)
+
+def draw_motif_amphora() -> Image.Image:
+    """Terracotta amphora with a gold band and two handles."""
+    img, d = new_motif_canvas()
+    for sign in (-1, 1):
+        cx = 12 + sign * 5.2
+        d.arc([(cx - 2.4) * MOTIF_SCALE, 5.6 * MOTIF_SCALE, (cx + 2.4) * MOTIF_SCALE, 14.0 * MOTIF_SCALE],
+              90 if sign < 0 else 270, 270 if sign < 0 else 450,
+              fill=TERRA_DARK, width=int(1.2 * MOTIF_SCALE))
+    rect(d, 10.0, 4.6, 14.0, 9.4, TERRA)
+    oval(d, 6.8, 7.6, 17.2, 21.0, fill=TERRA)
+    oval(d, 8.8, 3.2, 15.2, 5.6, fill=TERRA_DARK)
+    poly(d, [(7.4, 11.8), (16.6, 11.8), (16.9, 13.6), (7.1, 13.6)], GOLD)
+    poly(d, [(8.4, 16.4), (15.6, 16.4), (14.6, 18.4), (9.4, 18.4)], GOLD_DARK)
+    oval(d, 8.6, 9.0, 10.2, 12.0, fill=TERRA_LIGHT)
+    rect(d, 9.0, 20.4, 15.0, 21.6, FLOOR_DARK)
+    return finish_motif(img)
+
+
+def draw_motif_colosseum() -> Image.Image:
+    """The Colosseum under a golden sun (the grand finale)."""
+    img, d = new_motif_canvas()
+    oval(d, 15.8, 2.4, 21.2, 7.8, fill=GOLD)
+    oval(d, 16.8, 3.4, 20.2, 6.8, fill=GOLD_LIGHT)
+    poly(d, [(2.2, 20.6), (3.4, 7.6), (20.6, 7.6), (21.8, 20.6)], FLOOR_DARK)
+    rect(d, 2.8, 6.2, 21.2, 8.2, TERRA_DARK)
+    for row_top, row_bottom in ((9.6, 13.2), (15.0, 20.2)):
         for i in range(4):
-            gx = x0 + 4 + i * ((x1 - x0 - 8) / 3.5)
-            d.rectangle([gx * s, 14.3 * s, (gx + 2.2) * s, 15.0 * s], fill=GOLD)
-        # Tier 1 arches.
-        draw_arches(d, x0 + 2.0, x1 - 3.0, 17.3, 24.6, 7.0, 4.0, s,
-                    fill=OPENING, body=TERRA, highlight=TERRA_LIGHT)
-        d.rectangle([x0 * s, 25.4 * s, x1 * s, 26.6 * s], fill=TERRA_DARK)
-        # Tier 2 arches.
-        draw_arches(d, x0 + 2.0, x1 - 3.0, 28.0, 35.2, 7.0, 4.0, s,
-                    fill=OPENING, body=TERRA, highlight=TERRA_LIGHT)
-        # Base.
-        d.rectangle([x0 * s, 35.2 * s, x1 * s, 36.2 * s], fill=TERRA_DARK)
+            x = 4.6 + i * 4.2
+            d.pieslice([x * MOTIF_SCALE, row_top * MOTIF_SCALE, (x + 2.8) * MOTIF_SCALE,
+                        (row_top + 2.8) * MOTIF_SCALE], 180, 360, fill=OPENING)
+            rect(d, x, row_top + 1.4, x + 2.8, row_bottom, OPENING)
+    rect(d, 2.0, 20.2, 22.0, 21.6, TERRA_DARK)
+    return finish_motif(img)
 
-    colosseum(5.0, 62.0)
-    colosseum(98.0, 155.0)
-
-    # Milo in the centre, wearing his helmet, standing in the arena.
-    img = draw_tooth(img, cx=80.0, top=10.6, height=27.5, s=s)
-
-    # Soft sun disc high above the floor? Keep the sky calm: a small gold sun
-    # on the left and a green laurel sprig on the right.
-    d = ImageDraw.Draw(img)
-    sx, sy, sr = 16.0, 7.5, 2.7
-    d.ellipse([(sx - sr) * s, (sy - sr) * s, (sx + sr) * s, (sy + sr) * s], fill=GOLD_LIGHT)
-    d.ellipse([(sx - sr * 0.55) * s, (sy - sr * 0.55) * s, (sx + sr * 0.55) * s, (sy + sr * 0.55) * s], fill=GOLD)
-    for i in range(5):
-        angle = -150 + i * 30
-        rad = math.radians(angle)
-        x0 = sx + math.cos(rad) * sr * 1.35
-        y0 = sy + math.sin(rad) * sr * 1.35
-        x1 = sx + math.cos(rad) * sr * 1.95
-        y1 = sy + math.sin(rad) * sr * 1.95
-        d.line([x0 * s, y0 * s, x1 * s, y1 * s], fill=GOLD, width=max(1, int(0.8 * s)))
-    # laurel sprig on the right
-    for i in range(5):
-        lx = 139.0 + i * 2.6
-        ly = 8.0 + i * 1.6
-        leaf = Image.new("RGBA", (int(4.2 * s), int(2.0 * s)), (0, 0, 0, 0))
-        ld = ImageDraw.Draw(leaf)
-        ld.ellipse([0, 0, 4.2 * s, 2.0 * s], fill=(LAUREL if i % 2 == 0 else LAUREL_DARK) + (255,))
-        leaf = leaf.rotate(-35, expand=True, resample=Image.BICUBIC)
-        img.paste(leaf, (int(lx * s - leaf.width / 2), int(ly * s - leaf.height / 2)), leaf)
-
-    draw_border(img, s, outer=1, inner=1)
-    return img
+MOTIFS = {
+    "laurel": draw_motif_laurel,
+    "helmet": draw_motif_helmet,
+    "eagle": draw_motif_eagle,
+    "shield": draw_motif_shield,
+    "amphora": draw_motif_amphora,
+    "colosseum": draw_motif_colosseum,
+}
 
 
 # ---------------------------------------------------------------------------
@@ -426,10 +382,10 @@ def write_imageset(name: str, filename: str, image: Image.Image) -> None:
 
 
 def main() -> None:
-    # Frieze: 160 x 40 tesserae of 8 px -> 1280 x 320 (4:1)
-    frieze_scene = draw_frieze_scene()
-    frieze = render_tesserae(frieze_scene, cols=160, rows=40, cell=8, grout=1, seed=11)
-    write_imageset("MosaicFrieze", "mosaic-frieze.png", frieze)
+    # Motif pieces: 24 x 24 tesserae of 10 px -> 240 x 240 (1:1), one per gate
+    for index, (name, draw_scene) in enumerate(MOTIFS.items()):
+        piece = render_tesserae(draw_scene(), cols=MOTIF_COLS, rows=MOTIF_COLS, cell=10, grout=1, seed=40 + index)
+        write_imageset(f"MosaicPiece-{name}", f"mosaic-piece-{name}.png", piece)
 
     # Arena: 100 x 100 tesserae of 10 px -> 1000 x 1000 (1:1)
     arena_scene = draw_arena_scene()
