@@ -130,6 +130,15 @@ not as averages):
 | UI tests | 3 tests, 63 s | 16 tests (1 skipped), 280 s |
 | Device-SDK build / analyze / Release checks | skipped | 88 / 35 / 95 s |
 
+After the device build, analyze and Release checks moved into their own parallel job
+(`ios-static-builds`, run 52641411091, `full` tier): whole run **602 s** (`ios-tests` 582 s,
+`ios-static-builds` 113 s, the latter finishing about 8 minutes before the former). Part of the drop
+from 978 s is a faster runner in that run (boot 75 s, build 183 s, UI tests 206 s against 109, 222
+and 280 s before), so the split itself is worth about 100-220 s, the time those checks used to add
+to the critical path. Individual UI tests take 8-21 s each (about 10 s of it is app launch); the
+slowest test of the earlier run, `testOnboardingAndGuidanceAreLocalized`, took 54 s there and 19 s
+here with identical code, which is runner noise, not test cost.
+
 What the fast tier does not remove: about 300 s of simulator boot and compile with coverage, which
 is the floor on this runner. The UI suite grew from 11 to 16 tests and is now about 30 % of the full
 job (it was about 18 % of the 15-minute run measured before the tiers). Re-measure after a few more
