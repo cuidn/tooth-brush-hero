@@ -139,8 +139,9 @@ session side effects:
   changes (roughly once per second); the ring reads `progressNow()` from its own `TimelineView`.
 - On pause/resume/background/zone change/finish/stop it coordinates speech, audio, haptics,
   VoiceOver announcements and active-session persistence.
-- VoiceOver start, zone and resume announcements include the current brushing surface. A restored
-  session initializes the march on resume if music is enabled.
+- The session guide pairs the current area and surface. Spoken and VoiceOver start, zone, surface
+  change and resume cues lead with that same pair. A restored session initializes the march on
+  resume if music is enabled.
 - A session-in-progress record is saved on pause, background, zone change and every 5 completely
   brushed seconds; `stop()` keeps it, `quit()`/completion clear it. Completion awards once.
 - `SpeechCoach` selects a voice for the app language (de-DE, en-US, zh-CN) and chooses quality

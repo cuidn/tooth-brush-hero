@@ -89,12 +89,28 @@ final class GuidanceUITests: UITestCase {
 
         let guide = app.otherElements["surfaceGuide"]
         XCTAssertTrue(guide.appears(timeout: 15), "The session should show the surface guide")
-        waitForLabel(guide, toEqual: "Außenflächen", timeout: 5)
+        waitForLabel(guide, toEqual: "Oben links · Außenflächen", timeout: 5)
         XCTAssertEqual(guide.value as? String, "Kleine Kreise, sanft andrücken.")
-        waitForLabel(guide, toEqual: "Innenflächen", timeout: 8)
-        waitForLabel(guide, toEqual: "Kauflächen", timeout: 8)
+        waitForLabel(guide, toEqual: "Oben links · Innenflächen", timeout: 8)
+        waitForLabel(guide, toEqual: "Oben links · Kauflächen", timeout: 8)
         // The next area starts with the outside again.
-        waitForLabel(guide, toEqual: "Außenflächen", timeout: 8)
+        waitForLabel(guide, toEqual: "Vorne oben · Außenflächen", timeout: 8)
+    }
+
+    @MainActor
+    func testBrushingCueFitsAtAccessibilityTextSize() throws {
+        let app = launchApp(
+            reset: true, zoneSeconds: "60", contentSizeCategory: "UICTContentSizeCategoryAccessibilityL")
+        XCTAssertTrue(app.buttons["startButton"].appears(timeout: 15))
+        app.buttons["startButton"].tap()
+        let guide = app.otherElements["surfaceGuide"]
+        XCTAssertTrue(guide.appears(timeout: 15))
+        XCTAssertTrue(guide.isHittable)
+        XCTAssertTrue(app.windows.firstMatch.frame.contains(guide.frame), "The full cue should fit on screen")
+        let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        image.name = "brushing-cue-accessibility"
+        image.lifetime = .keepAlways
+        add(image)
     }
 
     /// Localization smoke test of the new copy in English and Chinese.
@@ -106,17 +122,23 @@ final class GuidanceUITests: UITestCase {
         waitForLabel(enTitle, toEqual: "Ave, hero!")
         english.terminate()
 
-        let chinese = launchApp(reset: true, language: "zh-Hans", skipOnboarding: false)
+        let chinese = launchApp(reset: true, zoneSeconds: "9", language: "zh-Hans", skipOnboarding: false)
         let zhTitle = chinese.staticTexts["onboardingTitle"]
         XCTAssertTrue(zhTitle.appears(timeout: 15))
         waitForLabel(zhTitle, toEqual: "Ave，小英雄！")
+        chinese.buttons["onboardingSkip"].tap()
+        XCTAssertTrue(chinese.buttons["startButton"].appears(timeout: 15))
+        chinese.buttons["startButton"].tap()
+        let zhGuide = chinese.otherElements["surfaceGuide"]
+        XCTAssertTrue(zhGuide.appears(timeout: 15))
+        waitForLabel(zhGuide, toEqual: "左上 · 外侧", timeout: 5)
         chinese.terminate()
 
         let session = launchApp(reset: true, zoneSeconds: "9", language: "en")
         session.buttons["startButton"].tap()
         let guide = session.otherElements["surfaceGuide"]
         XCTAssertTrue(guide.appears(timeout: 15))
-        waitForLabel(guide, toEqual: "Outside", timeout: 5)
-        waitForLabel(guide, toEqual: "Inside", timeout: 8)
+        waitForLabel(guide, toEqual: "Top left · Outside", timeout: 5)
+        waitForLabel(guide, toEqual: "Top left · Inside", timeout: 8)
     }
 }

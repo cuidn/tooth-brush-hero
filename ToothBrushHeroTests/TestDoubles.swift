@@ -102,7 +102,7 @@ final class FakeSpeech: SpeechAnnouncing {
         announcedSurfaces.append(surface)
     }
 
-    func announceSurface(_ surface: BrushSurface) {
+    func announceSurface(_ surface: BrushSurface, zone: ZoneID) {
         calls.append("surface:\(surface.rawValue)")
     }
 

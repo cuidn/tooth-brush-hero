@@ -115,8 +115,12 @@ enum Strings {
         String(format: String(localized: "Now: %@. Gate %d of %d."), zone, gate, total)
     }
 
-    static func voiceOverWithSurface(_ announcement: String, surface: BrushSurface) -> String {
-        String(format: String(localized: "%@ %@"), announcement, surface.spokenCue)
+    static func voiceOverWithSurface(_ announcement: String, zone: String, surface: BrushSurface) -> String {
+        String(format: String(localized: "%@ %@"), brushingCue(zone: zone, surface: surface.displayName), announcement)
+    }
+
+    static func brushingCue(zone: String, surface: String) -> String {
+        String(format: String(localized: "%@ · %@"), zone, surface)
     }
 
     static var voiceOverPause: String {
@@ -215,15 +219,6 @@ extension BrushSurface {
         case .outer: String(localized: "Small circles, gentle pressure.")
         case .inner: String(localized: "Little circles on the inside too – don't skip it!")
         case .chewing: String(localized: "Scrub gently back and forth.")
-        }
-    }
-
-    /// Short spoken/VoiceOver cue when the step starts.
-    var spokenCue: String {
-        switch self {
-        case .outer: String(localized: "Outside first!")
-        case .inner: String(localized: "Now the inside!")
-        case .chewing: String(localized: "Now the chewing surfaces!")
         }
     }
 

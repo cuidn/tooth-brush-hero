@@ -134,7 +134,7 @@ final class SessionOrchestrator: ObservableObject {
         announce(
             Strings.voiceOverWithSurface(
                 Strings.voiceOverStart(zone: snapshot.zone.id.displayName, gateCount: schedule.count),
-                surface: snapshot.surface
+                zone: snapshot.zone.id.displayName, surface: snapshot.surface
             ))
     }
 
@@ -165,7 +165,8 @@ final class SessionOrchestrator: ObservableObject {
         persistActiveSession()
         announce(
             Strings.voiceOverWithSurface(
-                Strings.voiceOverResume(zone: snapshot.zone.id.displayName), surface: snapshot.surface
+                Strings.voiceOverResume(zone: snapshot.zone.id.displayName), zone: snapshot.zone.id.displayName,
+                surface: snapshot.surface
             ))
     }
 
@@ -256,7 +257,7 @@ final class SessionOrchestrator: ObservableObject {
         announce(
             Strings.voiceOverWithSurface(
                 Strings.voiceOverZone(zone: zone.displayName, gate: gateNumber, total: schedule.count),
-                surface: snapshot.surface
+                zone: zone.displayName, surface: snapshot.surface
             ))
         persistActiveSession()
     }
@@ -265,9 +266,9 @@ final class SessionOrchestrator: ObservableObject {
     /// surfaces, #6): a short spoken cue, a light tap and a VoiceOver message.
     private func handleSurfaceChange(_ surface: BrushSurface) {
         guard reward == nil else { return }
-        speech.announceSurface(surface)
+        speech.announceSurface(surface, zone: snapshot.zone.id)
         haptics.button()
-        announce(surface.spokenCue)
+        announce(Strings.brushingCue(zone: snapshot.zone.id.displayName, surface: surface.displayName))
     }
 
     private func handleStateChange(_ newState: SessionState) {
