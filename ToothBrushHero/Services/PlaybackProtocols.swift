@@ -18,7 +18,7 @@ protocol SpeechAnnouncing: AnyObject, Sendable {
     func announceZone(_ zone: ZoneID, surface: BrushSurface, gateNumber: Int, conqueredGate: Int?, isLast: Bool)
     func announceResume(_ zone: ZoneID, surface: BrushSurface)
     /// The next surface (inside, chewing surfaces) inside the same area (#6).
-    func announceSurface(_ surface: BrushSurface)
+    func announceSurface(_ surface: BrushSurface, zone: ZoneID)
     func announceFinish()
 }
 

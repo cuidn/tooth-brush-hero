@@ -120,6 +120,11 @@ struct SessionView: View {
                     orchestrator.pause()
                 }
                 Spacer(minLength: 0)
+                SurfaceGuideView(
+                    zoneName: orchestrator.snapshot.zone.id.displayName,
+                    surfaces: orchestrator.snapshot.zone.id.surfaces,
+                    activeIndex: orchestrator.snapshot.surfaceIndex
+                )
                 SessionRingSection(
                     state: orchestrator.snapshot.state,
                     remaining: orchestrator.snapshot.remaining,
@@ -131,10 +136,6 @@ struct SessionView: View {
                     outfit: model.wardrobe.outfit,
                     isPaused: orchestrator.snapshot.state != .running,
                     progress: { orchestrator.progressNow() }
-                )
-                SurfaceGuideView(
-                    surfaces: orchestrator.snapshot.zone.id.surfaces,
-                    activeIndex: orchestrator.snapshot.surfaceIndex
                 )
                 SessionZoneBarView(
                     zoneCount: orchestrator.schedule.count,
@@ -172,10 +173,9 @@ struct SessionView: View {
                 )
             }
         }
-        .overlay(alignment: .top) {
+        .overlay(alignment: .center) {
             if let banner = orchestrator.banner {
                 BattleBanner(text: banner.text, icon: banner.icon)
-                    .padding(.top, 64)
                     .allowsHitTesting(false)
                     .transition(
                         reduceMotion
@@ -318,11 +318,22 @@ private struct SessionRingSection: View {
 /// surfaces, with a one-line technique hint. One accessibility element: the
 /// label is the current surface, the value the technique hint.
 private struct SurfaceGuideView: View {
+    let zoneName: String
     let surfaces: [BrushSurface]
     let activeIndex: Int
 
     var body: some View {
         VStack(spacing: 6) {
+            HStack(spacing: 8) {
+                SurfaceIllustration(surface: current)
+                    .accessibilityHidden(true)
+                Text(Strings.brushingCue(zone: zoneName, surface: current.displayName))
+                    .scaledFont(19, weight: .heavy, design: .rounded, maxScale: 1.3)
+                    .foregroundStyle(Color.ink)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.75)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             HStack(spacing: 8) {
                 ForEach(Array(surfaces.enumerated()), id: \.offset) { index, surface in
                     chip(surface, state: index == activeIndex ? .active : (index < activeIndex ? .done : .todo))
@@ -336,7 +347,7 @@ private struct SurfaceGuideView: View {
                 .minimumScaleFactor(0.85)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(current.displayName)
+        .accessibilityLabel(Strings.brushingCue(zone: zoneName, surface: current.displayName))
         .accessibilityValue(current.hint)
         .accessibilityIdentifier("surfaceGuide")
     }
@@ -349,8 +360,11 @@ private struct SurfaceGuideView: View {
 
     private func chip(_ surface: BrushSurface, state: ChipState) -> some View {
         HStack(spacing: 4) {
-            Image(systemName: state == .done ? "checkmark" : surface.symbol)
-                .font(.caption.weight(.bold))
+            Image(
+                systemName: state == .done
+                    ? "checkmark" : (state == .active ? "arrowtriangle.right.fill" : surface.symbol)
+            )
+            .font(.caption.weight(.bold))
             Text(surface.displayName)
                 .scaledFont(13, weight: .bold, design: .rounded, maxScale: 1.2)
                 .lineLimit(1)
@@ -365,6 +379,33 @@ private struct SurfaceGuideView: View {
                     ? Color.terracottaDeep : (state == .done ? Color.laurel.opacity(0.35) : Color.parchment)
             )
         )
+    }
+}
+
+/// A toothbrush beside the selected side of a tooth. Text and the area map
+/// carry the same information for children who cannot distinguish the colors.
+private struct SurfaceIllustration: View {
+    let surface: BrushSurface
+
+    var body: some View {
+        ZStack {
+            ToothShape()
+                .fill(Color.ink)
+                .frame(width: 30, height: 30)
+            RoundedRectangle(cornerRadius: 2)
+                .fill(Color.terracottaDeep)
+                .frame(width: surface == .chewing ? 26 : 4, height: surface == .chewing ? 4 : 26)
+                .offset(
+                    x: surface == .outer ? -18 : (surface == .inner ? 18 : 0),
+                    y: surface == .chewing ? -18 : 0)
+            RoundedRectangle(cornerRadius: 2)
+                .fill(Color.terracottaDeep)
+                .frame(width: surface == .chewing ? 4 : 3, height: 10)
+                .offset(
+                    x: surface == .outer ? -18 : (surface == .inner ? 18 : 14),
+                    y: surface == .chewing ? -13 : 17)
+        }
+        .frame(width: 48, height: 44)
     }
 }
 

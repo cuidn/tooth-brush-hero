@@ -75,7 +75,9 @@ final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing
     // MARK: - Session announcements
 
     func announceStart(firstZone: ZoneID, surface: BrushSurface) {
-        speak("\(Strings.speechStart(zone: firstZone.spokenName)) \(surface.spokenCue)")
+        speak(
+            Strings.voiceOverWithSurface(
+                Strings.speechStart(zone: firstZone.spokenName), zone: firstZone.displayName, surface: surface))
     }
 
     /// Announces the newly reached gate and its first surface.
@@ -98,15 +100,17 @@ final class SpeechCoach: NSObject, AVSpeechSynthesizerDelegate, SpeechAnnouncing
             conqueredGate: conqueredGate,
             isLast: isLast
         )
-        speak("\(sentence) \(surface.spokenCue)")
+        speak(Strings.voiceOverWithSurface(sentence, zone: zone.displayName, surface: surface))
     }
 
     func announceResume(_ zone: ZoneID, surface: BrushSurface) {
-        speak("\(Strings.speechResume(zone: zone.spokenName)) \(surface.spokenCue)")
+        speak(
+            Strings.voiceOverWithSurface(
+                Strings.speechResume(zone: zone.spokenName), zone: zone.displayName, surface: surface))
     }
 
-    func announceSurface(_ surface: BrushSurface) {
-        speak(surface.spokenCue)
+    func announceSurface(_ surface: BrushSurface, zone: ZoneID) {
+        speak(Strings.brushingCue(zone: zone.displayName, surface: surface.displayName))
     }
 
     func announceFinish() {

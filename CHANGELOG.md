@@ -13,6 +13,7 @@ All notable changes are documented here. The format follows
   check for required docs/agent files.
 
 ### Changed
+- Brushing guidance now pairs the active area and surface and announces the action first.
 - The Home brushing summary reflects the actual schedule duration and area count.
 - Documentation restructured: index (`docs/README.md`), `docs/testing.md` (merged the former test plan), ADRs, `ROADMAP.md`, extended docs checks.
 - App, unit-test and UI-test targets build in Swift 6 language mode with complete strict concurrency.

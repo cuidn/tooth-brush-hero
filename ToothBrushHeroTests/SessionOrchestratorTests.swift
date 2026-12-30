@@ -58,6 +58,13 @@ final class SessionOrchestratorTests: XCTestCase {
         )
     }
 
+    func testActionIsFirstInSpokenAndVoiceOverCue() {
+        for surface in BrushSurface.allCases {
+            let message = Strings.voiceOverWithSurface("Test.", zone: "Top left", surface: surface)
+            XCTAssertTrue(message.hasPrefix(Strings.brushingCue(zone: "Top left", surface: surface.displayName)))
+        }
+    }
+
     // MARK: - Start
 
     func testStartActivatesAudioAndAnnouncesFirstZone() {
@@ -96,7 +103,9 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(h.orchestrator.snapshot.surface, .inner)
         XCTAssertEqual(h.speech.calls.last, "surface:inner")
         XCTAssertEqual(h.haptics.buttonCount, buttonTapsAtStart + 1)
-        XCTAssertEqual(h.announcements.messages.last, BrushSurface.inner.spokenCue)
+        XCTAssertEqual(
+            h.announcements.messages.last,
+            Strings.brushingCue(zone: h.schedule.zones[0].id.displayName, surface: BrushSurface.inner.displayName))
         XCTAssertEqual(h.haptics.zoneChangeCount, 0, "a surface change is not a zone change")
 
         h.clock.advanceUptime(3.0)
@@ -159,7 +168,7 @@ final class SessionOrchestratorTests: XCTestCase {
         h.orchestrator.start()
         XCTAssertTrue(h.announcements.messages.isEmpty)
         h.orchestrator.resume()
-        XCTAssertTrue(h.announcements.messages.last?.contains(BrushSurface.inner.spokenCue) == true)
+        XCTAssertTrue(h.announcements.messages.last?.contains(BrushSurface.inner.displayName) == true)
     }
 
     // MARK: - Timing (#14)
@@ -560,7 +569,7 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertEqual(
             h.announcements.messages.first,
             Strings.voiceOverWithSurface(
-                Strings.voiceOverStart(zone: firstZone, gateCount: h.schedule.count), surface: .outer)
+                Strings.voiceOverStart(zone: firstZone, gateCount: h.schedule.count), zone: firstZone, surface: .outer)
         )
 
         h.clock.advanceUptime(10.1)
@@ -569,7 +578,8 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertTrue(
             h.announcements.messages.contains(
                 Strings.voiceOverWithSurface(
-                    Strings.voiceOverZone(zone: secondZone, gate: 2, total: h.schedule.count), surface: .outer)
+                    Strings.voiceOverZone(zone: secondZone, gate: 2, total: h.schedule.count), zone: secondZone,
+                    surface: .outer)
             ),
             "Unexpected announcements: \(h.announcements.messages)"
         )
@@ -592,7 +602,8 @@ final class SessionOrchestratorTests: XCTestCase {
         XCTAssertTrue(
             h.announcements.messages.contains(
                 Strings.voiceOverWithSurface(
-                    Strings.voiceOverResume(zone: h.schedule.zones[0].id.displayName), surface: .outer)
+                    Strings.voiceOverResume(zone: h.schedule.zones[0].id.displayName),
+                    zone: h.schedule.zones[0].id.displayName, surface: .outer)
             )
         )
     }
