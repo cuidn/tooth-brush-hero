@@ -13,6 +13,7 @@ All notable changes are documented here. The format follows
   check for required docs/agent files.
 
 ### Changed
+- Leave room between Milo's helmet and the greeting on the home screen.
 - The brushing mosaic (#39) is now one recognizable Roman picture per gate (laurel wreath, helmet,
   eagle, shield, amphora, Colosseum) instead of slices of one wide image. The active piece uncovers
   tile by tile as its gate is brushed; upcoming pieces show their gate number, completed ones a

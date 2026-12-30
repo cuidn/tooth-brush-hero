@@ -164,7 +164,8 @@ struct HomeView: View {
     // MARK: - Mascot
 
     private var mascotSection: some View {
-        VStack(spacing: 4) {
+        // The helmet crest and idle bob extend above the mascot's frame.
+        VStack(spacing: 30) {
             SpeechBubble(text: greeting)
             ToothMascot(
                 mood: mascotMood,
