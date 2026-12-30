@@ -307,6 +307,17 @@ images used by workflow jobs, so the digest of `swift:6.2-noble` in `ci.yml` is 
 manually** (at least once per Swift release): pull the new multi-arch digest, update `ci.yml` and
 the Swift-format version note, and run the Linux job.
 
+### Nightly failure alert
+
+A failed **scheduled** run opens a GitHub issue ("[CI] Nightly full-tier run failed", labels
+`nightly-failure` and `ci`) through the `nightly-alert` job and
+`scripts/ci_report_nightly_failure.sh`; further failures comment on the open issue instead of
+opening new ones. Close it once the nightly run is green again. The job is the only one with
+`issues: write`; the rest of the workflow stays `contents: read`. GitHub also emails the user who
+last edited the `cron:` line, and disables scheduled workflows on a public repository after 60 days
+without repository activity, so a long-idle repo needs a manual run of the CI workflow to re-enable
+the nightly job.
+
 ### Pinned Xcode version
 
 The macOS jobs (CI and Screenshots) use the Xcode version in [`.xcode-version`](../.xcode-version)

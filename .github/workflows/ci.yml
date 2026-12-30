@@ -201,3 +201,26 @@ jobs:
             esac
           done
           echo "OK: all required jobs succeeded or were skipped"
+
+  # Nightly failures open (or update) one issue, so they land in the backlog and
+  # are not only an email. Scheduled runs only; needs the single extra permission
+  # `issues: write`, the rest of the workflow stays read-only.
+  nightly-alert:
+    name: Report nightly failure
+    needs: [ci-required]
+    if: ${{ !cancelled() && github.event_name == 'schedule' && needs.ci-required.result == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open or update the nightly failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/ci_report_nightly_failure.sh

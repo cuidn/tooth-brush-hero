@@ -27,7 +27,7 @@ All notable changes are documented here. The format follows
   list; pull requests, a nightly run and manual dispatches run the full suite, device build, analysis
   and Release checks (`ZP_TEST_TIER`, `scripts/ui_smoke_tests.txt`). In the full tier the device
   build, analysis and Release checks run in a second macOS job (`ios-static-builds`) in parallel with
-  the simulator tests.
+  the simulator tests. A failed nightly run opens (or updates) a `nightly-failure` issue.
 - The macOS CI jobs pin the Xcode version (`.xcode-version`, `scripts/ci_select_xcode.sh`) instead of
   relying on the runner image default.
 
