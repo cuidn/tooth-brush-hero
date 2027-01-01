@@ -19,6 +19,25 @@ final class PuzzleStateTests: XCTestCase {
         }
     }
 
+    // MARK: - Progress
+
+    func testPlacedCountTracksPlacedPieces() {
+        var puzzle = PuzzleState.shuffled(gridSize: 4)
+        XCTAssertEqual(puzzle.placedCount, 0)
+
+        puzzle.place(piece: 3, atSlot: 3)
+        puzzle.place(piece: 5, atSlot: 5)
+        XCTAssertEqual(puzzle.placedCount, 2)
+
+        // A rejected move leaves the count alone.
+        puzzle.place(piece: 3, atSlot: 3)
+        puzzle.place(piece: 7, atSlot: 8)
+        XCTAssertEqual(puzzle.placedCount, 2)
+
+        for piece in 0..<puzzle.pieceCount { puzzle.place(piece: piece, atSlot: piece) }
+        XCTAssertEqual(puzzle.placedCount, 16)
+    }
+
     // MARK: - Shuffle
 
     func testShuffledPuzzleHasAValidPermutationAndEmptyBoard() {

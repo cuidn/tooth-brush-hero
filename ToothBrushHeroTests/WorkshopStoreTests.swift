@@ -130,6 +130,24 @@ final class WorkshopStoreTests: XCTestCase {
         XCTAssertEqual(store.saveCount, savesAfterSticker + 1 + 16 + 1)
     }
 
+    func testRestartingAnInProgressPuzzleReplacesItWithTheNewGridSize() {
+        let (workshop, _, repository, store, _) = makeStore()
+        workshop.startPuzzle(gridSize: 8)
+        XCTAssertTrue(workshop.placePuzzlePiece(0, atSlot: 0))
+        XCTAssertEqual(workshop.puzzle?.placedCount, 1)
+        let saves = store.saveCount
+
+        workshop.startPuzzle(gridSize: 4)
+
+        XCTAssertEqual(workshop.puzzle?.gridSize, 4)
+        XCTAssertEqual(workshop.puzzle?.placedCount, 0)
+        XCTAssertEqual(workshop.puzzle?.tray.count, 16)
+        XCTAssertNil(workshop.puzzle?.completedAt)
+        XCTAssertEqual(repository.workshop.puzzle?.gridSize, 4)
+        XCTAssertEqual(store.stored.workshop.puzzle?.placedCount, 0)
+        XCTAssertEqual(store.saveCount, saves + 1)
+    }
+
     func testLegacyProgressLoadsWithoutPuzzle() {
         var progress = AppProgress()
         progress.workshop = WorkshopState(placements: [])

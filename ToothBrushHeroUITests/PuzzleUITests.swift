@@ -30,6 +30,29 @@ final class PuzzleUITests: UITestCase {
         XCTAssertTrue(persisted.appears(timeout: 10), "The completed puzzle should persist")
     }
 
+    func testRestartInProgressPuzzleShufflesAllTilesBackToTheTray() throws {
+        let app = launchApp(reset: true, language: "en", fast: true, seedPuzzleLast: true)
+        openPuzzle(in: app)
+
+        // The seed leaves only tile 15 in the tray; tile 0 is already on the board.
+        XCTAssertTrue(app.buttons["puzzlePiece-15"].appears(timeout: 15))
+        XCTAssertFalse(app.buttons["puzzlePiece-0"].exists)
+
+        let restart = app.buttons["restartPuzzleButton"]
+        XCTAssertTrue(restart.appears(timeout: 10), "An unfinished puzzle offers a restart")
+        waitForHittable(restart)
+        restart.tap()
+
+        // Placed tiles would be lost, so the child is asked first.
+        let confirm = app.buttons["Restart"]
+        XCTAssertTrue(confirm.appears(timeout: 10), "Restart asks for confirmation")
+        waitForHittable(confirm)
+        confirm.tap()
+
+        let firstTile = app.buttons["puzzlePiece-0"]
+        XCTAssertTrue(firstTile.appears(timeout: 10), "A restarted puzzle has every tile in the tray")
+    }
+
     private func openPuzzle(in app: XCUIApplication) {
         let rewardsButton = app.buttons["rewardsButton"]
         XCTAssertTrue(rewardsButton.appears(timeout: 15), "Rewards button should exist")

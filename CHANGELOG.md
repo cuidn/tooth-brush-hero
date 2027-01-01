@@ -10,6 +10,8 @@ All notable changes are documented here. The format follows
 - Mosaic workshop puzzle mode (#43–#47): rebuild the Arena picture from a shuffled 4×4 / 6×6 / 8×8
   tile grid with tap-to-select/tap-to-place, saved progress, parent-selectable grid size, and
   VoiceOver/localized copy.
+- Puzzle mode: "Restart puzzle" (with confirmation once tiles are placed) so a stuck puzzle can be
+  abandoned and a grid size changed in Settings takes effect.
 - Brushing guidance (#6): areas are split into outside → inside → chewing surfaces, with two steps for front areas, plus a surface indicator, hint, spoken cue, haptic and VoiceOver announcement; a three-page first-run introduction (replayable from the parent settings); an optional re-brush reminder for parents. English, German and Chinese copy is a draft pending dental review.
 - Opt-in screenshot workflow, test/coverage job summary, issue and PR templates, security policy.
 - AI agent instructions (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) and a static

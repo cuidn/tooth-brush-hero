@@ -24,6 +24,9 @@ public struct PuzzleState: Codable, Equatable, Sendable {
     /// Total number of pieces in the puzzle.
     public var pieceCount: Int { gridSize * gridSize }
 
+    /// Number of pieces already on the board.
+    public var placedCount: Int { pieceCount - tray.count }
+
     /// True when every piece sits in its correct slot and the tray is empty.
     public var isComplete: Bool {
         guard board.count == pieceCount, tray.isEmpty else { return false }

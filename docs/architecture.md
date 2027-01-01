@@ -146,7 +146,11 @@ clock on the final piece) and `resetPuzzle`; all save through `ProgressRepositor
 setting `AppSettings.puzzleGridSize` (default 8) is exposed through `SettingsStore`. The view layer
 adds `PuzzleView` (reference image, board, tray, tap-to-select/tap-to-place, completion card) and a
 Free/Puzzle segmented picker in `MosaicWorkshopView`; the free sticker canvas is unchanged. The
-existing `MosaicArena` asset is cropped into tiles, so no new image assets are needed.
+existing `MosaicArena` asset is cut once per grid size by `PuzzleTileCache` into small decoded
+bitmaps (integer pixel edges, so the tiles cover the picture exactly), so no new image assets are
+needed and placing a tile never redraws the full picture. `PuzzleView` offers "Restart puzzle" for an
+unfinished puzzle (confirmation once tiles are placed), which calls `startPuzzle` with the current
+setting.
 
 ### Session orchestration
 

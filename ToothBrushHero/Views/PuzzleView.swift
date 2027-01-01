@@ -12,6 +12,10 @@ struct PuzzleView: View {
     let onNewPuzzle: () -> Void
 
     @State private var selectedPiece: Int?
+    @State private var showRestartConfirmation = false
+
+    /// Pre-cut tiles for the current grid, shared by the board and the tray.
+    private var tiles: [UIImage] { PuzzleTileCache.shared?.tiles(gridSize: puzzle.gridSize) ?? [] }
 
     var body: some View {
         VStack(spacing: 14) {
@@ -22,7 +26,21 @@ struct PuzzleView: View {
                 completionCard
             } else {
                 tray
+                restartButton
             }
+        }
+        .confirmationDialog(
+            "Restart this puzzle?",
+            isPresented: $showRestartConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Restart", role: .destructive) {
+                haptics.button()
+                onNewPuzzle()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The tiles you placed will be shuffled back into the tray.")
         }
         .onChange(of: puzzle) { _, _ in
             selectedPiece = nil
@@ -109,7 +127,7 @@ struct PuzzleView: View {
         } label: {
             ZStack {
                 if let piece {
-                    PuzzleTileImage(piece: piece, gridSize: puzzle.gridSize, side: side)
+                    PuzzleTileImage(tile: tile(for: piece), side: side)
                 } else {
                     RoundedRectangle(cornerRadius: max(2, side * 0.08), style: .continuous)
                         .fill(Color.ink.opacity(0.05))
@@ -173,7 +191,7 @@ struct PuzzleView: View {
             haptics.button()
             selectedPiece = selected ? nil : piece
         } label: {
-            PuzzleTileImage(piece: piece, gridSize: puzzle.gridSize, side: 44)
+            PuzzleTileImage(tile: tile(for: piece), side: 44)
                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
@@ -194,6 +212,35 @@ struct PuzzleView: View {
         .accessibilityValue(selected ? String(localized: "Selected") : "")
         .accessibilityHint(String(localized: "Select this tile, then tap its spot on the picture."))
         .accessibilityIdentifier("puzzlePiece-\(piece)")
+    }
+
+    // MARK: - Restart
+
+    /// Lets the child give up on a stuck puzzle and start over, which also
+    /// picks up a grid size changed in Settings. Asks first when tiles are placed.
+    private var restartButton: some View {
+        Button {
+            if puzzle.placedCount > 0 {
+                showRestartConfirmation = true
+            } else {
+                haptics.button()
+                onNewPuzzle()
+            }
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "arrow.counterclockwise")
+                Text("Restart puzzle")
+            }
+            .scaledFont(15, weight: .bold, design: .rounded)
+            .foregroundStyle(Color.textAlert)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background(
+                Color.white.opacity(0.8),
+                in: RoundedRectangle(cornerRadius: 18, style: .continuous)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("restartPuzzleButton")
     }
 
     // MARK: - Completion
@@ -231,6 +278,11 @@ struct PuzzleView: View {
 
     // MARK: - Actions
 
+    private func tile(for piece: Int) -> UIImage? {
+        let tiles = tiles
+        return tiles.indices.contains(piece) ? tiles[piece] : nil
+    }
+
     private func place(atSlot slot: Int) {
         guard let piece = selectedPiece else { return }
         if onPlace(piece, slot) {
@@ -242,26 +294,25 @@ struct PuzzleView: View {
     }
 }
 
-// MARK: - Cropped arena tile
+// MARK: - Arena tile
 
-/// Draws one grid cell of the Arena picture. A piece id is also its correct
-/// slot: row = piece / gridSize, column = piece % gridSize.
+/// Draws one pre-cut cell of the Arena picture (see `PuzzleTileCache`). Falls
+/// back to a plain tile if the picture could not be cut.
 private struct PuzzleTileImage: View {
-    let piece: Int
-    let gridSize: Int
+    let tile: UIImage?
     let side: CGFloat
 
     var body: some View {
-        let grid = max(1, gridSize)
-        let fullSide = side * CGFloat(grid)
-        let column = piece % grid
-        let row = piece / grid
-        Image("MosaicArena")
-            .resizable()
-            .interpolation(.high)
-            .frame(width: fullSide, height: fullSide)
-            .offset(x: -CGFloat(column) * side, y: -CGFloat(row) * side)
-            .frame(width: side, height: side, alignment: .topLeading)
-            .clipped()
+        Group {
+            if let tile {
+                Image(uiImage: tile)
+                    .resizable()
+                    .interpolation(.high)
+            } else {
+                Color.gold.opacity(0.35)
+            }
+        }
+        .frame(width: side, height: side)
+        .accessibilityHidden(true)
     }
 }

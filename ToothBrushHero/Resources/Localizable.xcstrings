@@ -3027,6 +3027,57 @@
         }
       }
     },
+    "Restart": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu starten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新开始"
+          }
+        }
+      }
+    },
+    "Restart puzzle": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle neu starten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新开始拼图"
+          }
+        }
+      }
+    },
+    "Restart this puzzle?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle neu starten?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要重新开始这个拼图吗？"
+          }
+        }
+      }
+    },
     "Resume brushing?": {
       "extractionState": "manual",
       "localizations": {
@@ -3482,6 +3533,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法读取已保存的进度。已创建备份；应用将以全新进度启动。"
+          }
+        }
+      }
+    },
+    "The tiles you placed will be shuffled back into the tray.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gelegten Teile werden wieder in die Ablage gemischt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已放好的拼块会重新打乱放回托盘。"
           }
         }
       }

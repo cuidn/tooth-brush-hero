@@ -11,9 +11,9 @@ and the manual device checklist.
 
 | Layer | What it proves | Runs on |
 | --- | --- | --- |
-| `BrushCore` unit tests (181) | Schedule, rewards, persistence, parent gate, Arena puzzle model. Floor: **90 %** lines | Linux CI container, any Mac |
+| `BrushCore` unit tests (182) | Schedule, rewards, persistence, parent gate, Arena puzzle model. Floor: **90 %** lines | Linux CI container, any Mac |
 | App unit tests (142) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
-| UI tests (21; 19 regular + 2 opt-in screenshots) | End-to-end flows through the real app | iOS Simulator |
+| UI tests (22; 20 regular + 2 opt-in screenshots) | End-to-end flows through the real app | iOS Simulator |
 | Manual device checklist | Haptics, audio, signing, real hardware ([checklist below](#manual-device-checklist-iphone-12-pro-max)) | iPhone |
 
 Push logic into pure, injectable types and test it in the unit layers. UI tests cover only what
@@ -232,7 +232,7 @@ Coverage groups:
 - **Mosaic (#39)**: motif sequences for 1/4/6/8 gates, reveal counts at the edges, monotonic and
   non-finite progress, deterministic scatter order; `BattleProgress.activeGateProgress`.
 - **Arena puzzle (#43)**: shuffled permutation/determinism, correct vs wrong/occupied placement,
-  completion detection, completion date, Codable round-trip, corrupt/legacy save handling.
+  completion detection, `placedCount`, completion date, Codable round-trip, corrupt/legacy save handling.
 - **Other models**: `BattleProgress`, `WorkshopState`, `MiloOutfit`, `AppSettings`,
   `ActiveSessionRecord`, `DayKey`.
 - Coverage floor: **90 % lines** (`bash scripts/ci_coverage_core.sh`); current run is recorded in
@@ -257,9 +257,10 @@ announcement and active-session recorders):
 - `SettingsStoreTests` (8): initial service wiring and ducking, per-setting forwarding and no-op
   saves, mode clears the pending session, puzzle grid size, onboarding, parent-gate escalation,
   async voice lookup and reset-service synchronization.
-- `WorkshopStoreTests` (6): free-sticker persistence, puzzle start/place/reject/complete/reset,
-  injected completion clock and legacy saves without a puzzle; `WardrobeStoreTests` (4):
-  locked-item rejection, persisted selection, sanitised outfit; `SessionRecoveryStoreTests` (2):
+- `WorkshopStoreTests` (7): free-sticker persistence, puzzle start/place/reject/complete/reset,
+  restarting an in-progress puzzle with a new grid size, injected completion clock and legacy saves without a puzzle; `WardrobeStoreTests` (4):
+  locked-item rejection, persisted selection, sanitised outfit; `PuzzleTileCacheTests` (6): one tile
+  per piece, gap-free cuts for non-divisible sizes, tile content per cell, per-grid caching; `SessionRecoveryStoreTests` (2):
   restore-window expiry and no-save clears.
 - `ObservationIsolationTests` (3): with `withObservationTracking`, workshop reads are unaffected by
   reward/settings writes, reward reads are unaffected by workshop/voice writes, and a mode read is
@@ -279,12 +280,12 @@ announcement and active-session recorders):
   re-brush reminder setting, and surface cues (outside first, one cue per step, none while paused,
   resume mentions the current surface, a new area announces its own first surface).
 
-### UI tests (`ToothBrushHeroUITests`, 21 tests: 19 regular + 2 opt-in screenshots)
+### UI tests (`ToothBrushHeroUITests`, 22 tests: 20 regular + 2 opt-in screenshots)
 
 Split across `SessionFlowUITests` (session lifecycle, 7 tests), `HomeAndSettingsUITests`
 (5 tests), `GuidanceUITests` (6 tests: onboarding walk-through shown once, accessibility-size
 onboarding, skip/replay and the re-brush reminder, surface guide moving on, en/zh onboarding
-smoke), `PuzzleUITests` (1 test: complete a seeded puzzle and verify persistence) and
+smoke), `PuzzleUITests` (2 tests: complete a seeded puzzle and verify persistence; restart an unfinished puzzle) and
 `ScreenshotUITests` (2 opt-in screenshot tests skipped unless `ZP_SCREENSHOT_RUN=1`), on a shared
 `UITestCase` base.
 The base launches with `ZP_UI_TEST_SKIP_ONBOARDING=1` unless a test is about the intro. Strategy, timings and the flake policy are
@@ -318,6 +319,8 @@ copy, except the localization smoke test.
 - `testCompletePuzzleWithLastTile` (`PuzzleUITests`): launches a seeded 4×4 puzzle with one tile
   left, switches to Puzzle mode, selects the tile and its slot, checks the completion card and
   relaunches to verify the completed state persists (#47).
+- `testRestartInProgressPuzzleShufflesAllTilesBackToTheTray` (`PuzzleUITests`): restarts the seeded
+  unfinished puzzle through the confirmation and checks every tile is back in the tray.
 
 UI tests use the `ZP_UI_TEST_*` environment shortcuts (Debug builds only; compiled out of Release
 and checked by `scripts/ci_release_checks.sh`). `ZP_UI_TEST_FAST=1` forces Reduce Motion and
@@ -387,7 +390,9 @@ for the device SDK; the steps below are the owner acceptance pass on the iPhone.
       relaunch stays locked; correct answer unlocks.
 - [ ] Mosaic workshop puzzle: switch Free/Puzzle; start a puzzle (4×4/6×6/8×8); select a tile and
       place it; wrong slots are rejected; progress survives a relaunch; completing shows the
-      completion card and the puzzle persists; VoiceOver reads board, slots, tiles and completion.
+      completion card and the puzzle persists; "Restart puzzle" asks first once tiles are placed, shuffles
+      everything back and applies a grid size changed in Settings; on an iPhone 12 Pro Max the 8×8
+      board and tray stay smooth while placing tiles; VoiceOver reads board, slots, tiles and completion.
 - [ ] Settings toggles and reset persist after relaunch; storage warning appears for a corrupted
       save (verify backup key in UserDefaults).
 - [ ] Privacy card and `docs/privacy.md` match the data actually stored.
