@@ -60,13 +60,18 @@ public struct WorkshopState: Codable, Equatable, Sendable {
     public static let maxPlacements = 40
 
     public var placements: [MosaicPlacement]
+    /// The Arena tile puzzle in progress or completed (#43). `nil` until the
+    /// child starts one; old saves without the key decode to `nil`.
+    public var puzzle: PuzzleState?
 
-    public init(placements: [MosaicPlacement] = []) {
+    public init(placements: [MosaicPlacement] = [], puzzle: PuzzleState? = nil) {
         self.placements = Self.normalized(placements)
+        self.puzzle = puzzle
     }
 
     private enum CodingKeys: String, CodingKey {
         case placements
+        case puzzle
     }
 
     /// Lossy decoding (#13): unreadable placements are skipped, valid ones
@@ -82,6 +87,9 @@ public struct WorkshopState: Codable, Equatable, Sendable {
             raw = wrappers.compactMap(\.value)
         }
         self.placements = Self.normalized(raw)
+        // A corrupt or unsupported puzzle is dropped on its own without
+        // invalidating the mosaic placements or the rest of the save (#43).
+        self.puzzle = (try? container.decodeIfPresent(PuzzleState.self, forKey: .puzzle)) ?? nil
     }
 
     /// Clamps coordinates, removes duplicate ids and enforces the cap.
