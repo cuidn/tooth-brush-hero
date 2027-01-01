@@ -21,6 +21,7 @@ struct MosaicWorkshopView: View {
     @Environment(AppModel.self) private var model
     @State private var showClearConfirmation = false
     @State private var mode: WorkshopMode = .free
+    @State private var selectedPuzzleImage: PuzzleImage = .arena
 
     /// Deterministic spots so repeated taps never pile up on one point.
     private static let spawnSpots: [(x: Double, y: Double)] = [
@@ -101,7 +102,11 @@ struct MosaicWorkshopView: View {
                     model.workshop.placePuzzlePiece(piece, atSlot: slot)
                 },
                 onNewPuzzle: {
-                    model.workshop.startPuzzle(gridSize: model.settings.puzzleGridSize)
+                    model.workshop.startPuzzle(
+                        gridSize: model.settings.puzzleGridSize, image: puzzle.image)
+                },
+                onChangePicture: {
+                    model.workshop.resetPuzzle()
                 }
             )
         } else {
@@ -114,14 +119,22 @@ struct MosaicWorkshopView: View {
             Text("Puzzle")
                 .scaledFont(22, weight: .heavy, design: .rounded)
                 .foregroundStyle(Color.ink)
-            Text("Put the Arena mosaic back together, one tile at a time.")
+            Text("Choose a picture and put it back together, one tile at a time.")
                 .scaledFont(15, weight: .semibold, design: .rounded)
                 .foregroundStyle(Color.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            Picker(String(localized: "Puzzle picture"), selection: $selectedPuzzleImage) {
+                ForEach(PuzzleImage.allCases, id: \.self) { image in
+                    Text(image.title).tag(image)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("puzzlePicturePicker")
             Button {
                 model.haptics.button()
-                model.workshop.startPuzzle(gridSize: model.settings.puzzleGridSize)
+                model.workshop.startPuzzle(
+                    gridSize: model.settings.puzzleGridSize, image: selectedPuzzleImage)
             } label: {
                 Text("Start puzzle")
                     .scaledFont(18, weight: .heavy, design: .rounded)

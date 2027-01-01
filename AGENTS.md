@@ -16,7 +16,7 @@ before changing anything; it is the source of truth for conventions and workflow
 - Languages: **English is the source language**, with German (`de`) and Simplified Chinese
   (`zh-Hans`) translations in String Catalogs. TTS follows the app language (`de-DE`, `en-US`,
   `zh-CN`).
-- Tests at time of writing: 181 BrushCore, 142 app unit, 21 UI tests (19 regular + 2 opt-in
+- Tests at time of writing: 185 BrushCore, 151 app unit, 23 UI tests (21 regular + 2 opt-in
   screenshots). Floors: BrushCore ≥ 90 % line coverage, app logic ≥ 90 %
   (`scripts/ci_coverage_core.sh`, `scripts/ci_coverage_ios.sh`).
 - The repository is public and MIT-licensed. Everything committed is visible to everyone.

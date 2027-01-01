@@ -1,3 +1,4 @@
+import BrushCore
 import UIKit
 import XCTest
 
@@ -95,5 +96,15 @@ final class PuzzleTileCacheTests: XCTestCase {
         let cache = PuzzleTileCache(image: tiny)
         XCTAssertNotNil(cache)
         XCTAssertTrue(cache?.tiles(gridSize: 8).isEmpty ?? false, "Fewer pixels than cells")
+    }
+
+    func testBundledPicturesHaveSharedTileCaches() throws {
+        let arena = try XCTUnwrap(PuzzleTileCache.shared(for: .arena))
+        let helmet = try XCTUnwrap(PuzzleTileCache.shared(for: .legionaryHelmet))
+        XCTAssertTrue(arena !== helmet)
+        XCTAssertEqual(arena.tiles(gridSize: 4).count, 16)
+        XCTAssertEqual(helmet.tiles(gridSize: 8).count, 64)
+        XCTAssertEqual(PuzzleImage.arena.assetName, "MosaicArena")
+        XCTAssertEqual(PuzzleImage.legionaryHelmet.assetName, "MosaicPiece-helmet")
     }
 }

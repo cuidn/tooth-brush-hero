@@ -70,6 +70,7 @@ final class WorkshopStoreTests: XCTestCase {
         workshop.startPuzzle(gridSize: 6)
 
         XCTAssertEqual(workshop.puzzle?.gridSize, 6)
+        XCTAssertEqual(workshop.puzzle?.image, .arena)
         XCTAssertEqual(workshop.puzzle?.pieceCount, 36)
         XCTAssertEqual(workshop.puzzle?.tray.count, 36)
         XCTAssertEqual(repository.workshop.puzzle?.gridSize, 6)
@@ -153,5 +154,24 @@ final class WorkshopStoreTests: XCTestCase {
         progress.workshop = WorkshopState(placements: [])
         let (workshop, _, _, _, _) = makeStore(progress: progress)
         XCTAssertNil(workshop.puzzle)
+    }
+
+    func testStartPuzzleWithLegionaryHelmetPersistsItsImage() {
+        let (workshop, _, repository, store, _) = makeStore()
+        workshop.startPuzzle(gridSize: 4, image: .legionaryHelmet)
+
+        XCTAssertEqual(workshop.puzzle?.image, .legionaryHelmet)
+        XCTAssertEqual(repository.workshop.puzzle?.image, .legionaryHelmet)
+        XCTAssertEqual(store.stored.workshop.puzzle?.image, .legionaryHelmet)
+        XCTAssertEqual(store.saveCount, 1)
+
+        // A completed helmet puzzle keeps its image when a new one starts.
+        for piece in 0..<(workshop.puzzle?.pieceCount ?? 0) {
+            XCTAssertTrue(workshop.placePuzzlePiece(piece, atSlot: piece))
+        }
+        XCTAssertTrue(workshop.puzzle?.isComplete ?? false)
+        workshop.startPuzzle(gridSize: 4, image: workshop.puzzle?.image ?? .arena)
+        XCTAssertEqual(workshop.puzzle?.image, .legionaryHelmet)
+        XCTAssertFalse(workshop.puzzle?.isComplete ?? true)
     }
 }

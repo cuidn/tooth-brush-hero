@@ -1,3 +1,4 @@
+import Foundation
 import XCTest
 
 @testable import BrushCore
@@ -205,5 +206,44 @@ final class PuzzleStateTests: XCTestCase {
         let decoded = try JSONDecoder().decode(WorkshopState.self, from: data)
 
         XCTAssertEqual(decoded, state)
+    }
+
+    // MARK: - Picture (#48)
+
+    func testPuzzleDefaultsToArenaAndAcceptsTheHelmetPicture() {
+        XCTAssertEqual(PuzzleState(gridSize: 4).image, .arena)
+        XCTAssertEqual(PuzzleState.shuffled(gridSize: 4).image, .arena)
+        XCTAssertEqual(
+            PuzzleState.shuffled(gridSize: 4, image: .legionaryHelmet).image,
+            .legionaryHelmet)
+        XCTAssertEqual(PuzzleImage.allCases, [.arena, .legionaryHelmet])
+    }
+
+    func testHelmetPuzzleRoundTripsWithItsImage() throws {
+        var puzzle = PuzzleState.shuffled(gridSize: 4, image: .legionaryHelmet)
+        _ = puzzle.place(piece: 1, atSlot: 1)
+
+        let data = try JSONEncoder().encode(puzzle)
+        let decoded = try JSONDecoder().decode(PuzzleState.self, from: data)
+
+        XCTAssertEqual(decoded, puzzle)
+        XCTAssertEqual(decoded.image, .legionaryHelmet)
+        XCTAssertEqual(decoded.board[1], 1)
+    }
+
+    func testLegacyOrUnknownPuzzleImageFallsBackToArena() throws {
+        let data = try JSONEncoder().encode(PuzzleState.shuffled(gridSize: 4))
+        var object = try XCTUnwrap(
+            (try JSONSerialization.jsonObject(with: data)) as? [String: Any])
+        object.removeValue(forKey: "image")
+
+        let legacy = try JSONDecoder().decode(
+            PuzzleState.self, from: try JSONSerialization.data(withJSONObject: object))
+        XCTAssertEqual(legacy.image, .arena)
+
+        object["image"] = "unknown-picture"
+        let unknown = try JSONDecoder().decode(
+            PuzzleState.self, from: try JSONSerialization.data(withJSONObject: object))
+        XCTAssertEqual(unknown.image, .arena)
     }
 }

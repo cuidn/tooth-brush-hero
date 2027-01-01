@@ -11,9 +11,9 @@ and the manual device checklist.
 
 | Layer | What it proves | Runs on |
 | --- | --- | --- |
-| `BrushCore` unit tests (182) | Schedule, rewards, persistence, parent gate, Arena puzzle model. Floor: **90 %** lines | Linux CI container, any Mac |
-| App unit tests (142) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
-| UI tests (22; 20 regular + 2 opt-in screenshots) | End-to-end flows through the real app | iOS Simulator |
+| `BrushCore` unit tests (185) | Schedule, rewards, persistence, parent gate, puzzle model. Floor: **90 %** lines | Linux CI container, any Mac |
+| App unit tests (151) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
+| UI tests (23; 21 regular + 2 opt-in screenshots) | End-to-end flows through the real app | iOS Simulator |
 | Manual device checklist | Haptics, audio, signing, real hardware ([checklist below](#manual-device-checklist-iphone-12-pro-max)) | iPhone |
 
 Push logic into pure, injectable types and test it in the unit layers. UI tests cover only what
@@ -32,7 +32,7 @@ needs the real view hierarchy. App logic coverage (`scripts/ci_coverage_ios.sh`)
 | `full` | all app unit tests and every UI test | pull requests, nightly, manual dispatch, local default |
 | `fast` | all app unit tests and the UI tests listed in [`scripts/ui_smoke_tests.txt`](../scripts/ui_smoke_tests.txt) | every push to `main` |
 
-The smoke list covers four flows whose breakage would make the app unusable: a complete
+The smoke list covers five flows whose breakage would make the app unusable: a complete
 session with its reward, the parent gate into settings, and the first-run introduction. Everything
 else is exercised by the unit tests and by the `full` tier. `scripts/check_ui_smoke_tests.py` (part
 of the static checks) fails when a listed test is renamed or removed, so the list cannot silently
@@ -211,7 +211,7 @@ the class split keeps that a one-flag change.
 | Local pipeline | `scripts/ci_local.sh` | Linux + optional Mac over SSH | see below |
 | Manual device checks | §6 | iPhone 12 Pro Max + Xcode | Xcode Run |
 
-### Core tests (`BrushCore`, 181 tests)
+### Core tests (`BrushCore`, 185 tests)
 
 Coverage groups:
 
@@ -231,14 +231,16 @@ Coverage groups:
   persistence with progress, legacy save fallback.
 - **Mosaic (#39)**: motif sequences for 1/4/6/8 gates, reveal counts at the edges, monotonic and
   non-finite progress, deterministic scatter order; `BattleProgress.activeGateProgress`.
-- **Arena puzzle (#43)**: shuffled permutation/determinism, correct vs wrong/occupied placement,
-  completion detection, `placedCount`, completion date, Codable round-trip, corrupt/legacy save handling.
+- **Tile puzzle (#43, #48)**: shuffled permutation/determinism, correct vs wrong/occupied
+  placement, completion detection, `placedCount`, completion date, Codable round-trip,
+  corrupt/legacy save handling, and picture defaults (Arena vs Legionary helmet, legacy/unknown
+  image fallback).
 - **Other models**: `BattleProgress`, `WorkshopState`, `MiloOutfit`, `AppSettings`,
   `ActiveSessionRecord`, `DayKey`.
 - Coverage floor: **90 % lines** (`bash scripts/ci_coverage_core.sh`); current run is recorded in
   CI job summary.
 
-### App unit tests (`ToothBrushHeroTests`, 142 tests)
+### App unit tests (`ToothBrushHeroTests`, 151 tests)
 
 Using fakes (`TestDoubles.swift`: clock, store, speech, audio, haptics, audio session/events,
 announcement and active-session recorders):
@@ -257,10 +259,12 @@ announcement and active-session recorders):
 - `SettingsStoreTests` (8): initial service wiring and ducking, per-setting forwarding and no-op
   saves, mode clears the pending session, puzzle grid size, onboarding, parent-gate escalation,
   async voice lookup and reset-service synchronization.
-- `WorkshopStoreTests` (7): free-sticker persistence, puzzle start/place/reject/complete/reset,
-  restarting an in-progress puzzle with a new grid size, injected completion clock and legacy saves without a puzzle; `WardrobeStoreTests` (4):
-  locked-item rejection, persisted selection, sanitised outfit; `PuzzleTileCacheTests` (6): one tile
-  per piece, gap-free cuts for non-divisible sizes, tile content per cell, per-grid caching; `SessionRecoveryStoreTests` (2):
+- `WorkshopStoreTests` (8): free-sticker persistence, puzzle start/place/reject/complete/reset,
+  restarting an in-progress puzzle with a new grid size, helmet-picture persistence, injected
+  completion clock and legacy saves without a puzzle; `WardrobeStoreTests` (4):
+  locked-item rejection, persisted selection, sanitised outfit; `PuzzleTileCacheTests` (7): one tile
+  per piece, gap-free cuts for non-divisible sizes, tile content per cell, per-grid caching and
+  shared caches for both pictures; `SessionRecoveryStoreTests` (2):
   restore-window expiry and no-save clears.
 - `ObservationIsolationTests` (3): with `withObservationTracking`, workshop reads are unaffected by
   reward/settings writes, reward reads are unaffected by workshop/voice writes, and a mode read is
@@ -280,12 +284,13 @@ announcement and active-session recorders):
   re-brush reminder setting, and surface cues (outside first, one cue per step, none while paused,
   resume mentions the current surface, a new area announces its own first surface).
 
-### UI tests (`ToothBrushHeroUITests`, 22 tests: 20 regular + 2 opt-in screenshots)
+### UI tests (`ToothBrushHeroUITests`, 23 tests: 21 regular + 2 opt-in screenshots)
 
 Split across `SessionFlowUITests` (session lifecycle, 7 tests), `HomeAndSettingsUITests`
 (5 tests), `GuidanceUITests` (6 tests: onboarding walk-through shown once, accessibility-size
 onboarding, skip/replay and the re-brush reminder, surface guide moving on, en/zh onboarding
-smoke), `PuzzleUITests` (2 tests: complete a seeded puzzle and verify persistence; restart an unfinished puzzle) and
+smoke), `PuzzleUITests` (3 tests: complete a seeded puzzle and verify persistence; restart an
+unfinished puzzle; start a Legionary-helmet puzzle) and
 `ScreenshotUITests` (2 opt-in screenshot tests skipped unless `ZP_SCREENSHOT_RUN=1`), on a shared
 `UITestCase` base.
 The base launches with `ZP_UI_TEST_SKIP_ONBOARDING=1` unless a test is about the intro. Strategy, timings and the flake policy are
@@ -321,6 +326,8 @@ copy, except the localization smoke test.
   relaunches to verify the completed state persists (#47).
 - `testRestartInProgressPuzzleShufflesAllTilesBackToTheTray` (`PuzzleUITests`): restarts the seeded
   unfinished puzzle through the confirmation and checks every tile is back in the tray.
+- `testStartPuzzleWithLegionaryHelmetPicture` (`PuzzleUITests`): chooses the Legionary helmet on
+  the start card, starts the puzzle and checks the helmet reference picture and tiles (#48).
 
 UI tests use the `ZP_UI_TEST_*` environment shortcuts (Debug builds only; compiled out of Release
 and checked by `scripts/ci_release_checks.sh`). `ZP_UI_TEST_FAST=1` forces Reduce Motion and
@@ -340,7 +347,7 @@ shortens the celebration delay to 0.25 s.
   zh-Hans values; InfoPlist display name localizations exist; Info.plist declares en/de/zh-Hans;
   literal source keys used in Swift/SwiftUI exist in the catalog.
 - GitHub Actions: `core-tests` (Swift container + coverage), `static-checks` (static/localization),
-  `ios-tests` (build, 142 unit tests, 21 UI tests, app coverage ≥ 90 % for the selected app logic
+  `ios-tests` (build, 151 unit tests, 23 UI tests, app coverage ≥ 90 % for the selected app logic
   files) and `ios-static-builds` (device-SDK build, analyze, Release hooks/privacy checks; full
   tier, in parallel).
 - Local pipeline: `bash scripts/ci_local.sh` (core + static), optional `--core-remote HOST`
@@ -388,7 +395,8 @@ for the device SDK; the steps below are the owner acceptance pass on the iPhone.
       the streak with "New campaign! Your record: …"; no freeze consumed by a 2+ day gap.
 - [ ] Parent gate: wrong answers lock 30/60/300 s, countdown/disabled input, same question;
       relaunch stays locked; correct answer unlocks.
-- [ ] Mosaic workshop puzzle: switch Free/Puzzle; start a puzzle (4×4/6×6/8×8); select a tile and
+- [ ] Mosaic workshop puzzle: switch Free/Puzzle; choose the Arena or Legionary helmet picture and
+      start a puzzle (4×4/6×6/8×8); select a tile and
       place it; wrong slots are rejected; progress survives a relaunch; completing shows the
       completion card and the puzzle persists; "Restart puzzle" asks first once tiles are placed, shuffles
       everything back and applies a grid size changed in Settings; on an iPhone 12 Pro Max the 8×8

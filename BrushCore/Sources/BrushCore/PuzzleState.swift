@@ -1,10 +1,17 @@
 import Foundation
 
+/// The picture shown behind a mosaic puzzle (#48).
+public enum PuzzleImage: String, Codable, CaseIterable, Sendable {
+    case arena
+    case legionaryHelmet
+}
+
 /// The Arena mosaic puzzle in the "Mosaik-Werkstatt" (#43).
 ///
-/// Pure value type: it knows which pieces exist, where each placed piece sits
-/// and whether every piece has reached its correct slot. It never uses a wall
-/// clock itself; the app records the completion time with the injected clock.
+/// Pure value type: it knows which picture and pieces exist, where each placed
+/// piece sits and whether every piece has reached its correct slot. It never
+/// uses a wall clock itself; the app records the completion time with the
+/// injected clock.
 public struct PuzzleState: Codable, Equatable, Sendable {
     /// Grid sizes offered to the child. Larger grids mean more pieces.
     public static let allowedGridSizes = [4, 6, 8]
@@ -13,6 +20,8 @@ public struct PuzzleState: Codable, Equatable, Sendable {
 
     /// Number of rows and columns.
     public private(set) var gridSize: Int
+    /// Picture the tiles are cut from. `arena` is the default for old saves.
+    public private(set) var image: PuzzleImage
     /// Piece ids that still sit in the tray, in the shuffled tray order.
     /// A piece id is also its correct slot index (0..<pieceCount).
     public private(set) var tray: [Int]
@@ -36,25 +45,32 @@ public struct PuzzleState: Codable, Equatable, Sendable {
         return true
     }
 
-    /// Creates a fresh shuffled puzzle with the given grid size. Unsupported
-    /// sizes fall back to the default (8 × 8).
-    public init(gridSize: Int = PuzzleState.defaultGridSize) {
-        self = Self.makeShuffled(gridSize: gridSize)
+    /// Creates a fresh shuffled puzzle with the given grid size and picture.
+    /// Unsupported sizes fall back to the default (8 × 8).
+    public init(
+        gridSize: Int = PuzzleState.defaultGridSize,
+        image: PuzzleImage = .arena
+    ) {
+        self = Self.makeShuffled(gridSize: gridSize, image: image)
     }
 
     /// Creates a fresh shuffled puzzle using the system random generator.
-    public static func shuffled(gridSize: Int = PuzzleState.defaultGridSize) -> PuzzleState {
+    public static func shuffled(
+        gridSize: Int = PuzzleState.defaultGridSize,
+        image: PuzzleImage = .arena
+    ) -> PuzzleState {
         var generator = SystemRandomNumberGenerator()
-        return shuffled(gridSize: gridSize, using: &generator)
+        return shuffled(gridSize: gridSize, image: image, using: &generator)
     }
 
     /// Creates a fresh shuffled puzzle using an injected generator, so tests
     /// can reproduce the tray order.
     public static func shuffled<G: RandomNumberGenerator>(
         gridSize: Int = PuzzleState.defaultGridSize,
+        image: PuzzleImage = .arena,
         using generator: inout G
     ) -> PuzzleState {
-        makeShuffled(gridSize: gridSize, using: &generator)
+        makeShuffled(gridSize: gridSize, image: image, using: &generator)
     }
 
     /// Places a piece from the tray into its correct slot.
@@ -84,6 +100,7 @@ public struct PuzzleState: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case gridSize
+        case image
         case tray
         case board
         case completedAt
@@ -125,9 +142,13 @@ public struct PuzzleState: Codable, Equatable, Sendable {
                 forKey: .tray, in: container,
                 debugDescription: "Puzzle tray must hold each unplaced piece exactly once")
         }
+        // Old saves have no image key; an unknown value also falls back to
+        // the Arena picture instead of invalidating the saved progress.
+        let image = (try? container.decodeIfPresent(PuzzleImage.self, forKey: .image)) ?? .arena
         let completedAt = try container.decodeIfPresent(Date.self, forKey: .completedAt)
         let puzzle = PuzzleState(
-            validatedGridSize: gridSize, tray: tray, board: board, completedAt: completedAt)
+            validatedGridSize: gridSize, image: image, tray: tray, board: board,
+            completedAt: completedAt)
         guard completedAt == nil || puzzle.isComplete else {
             throw DecodingError.dataCorruptedError(
                 forKey: .completedAt, in: container,
@@ -140,11 +161,13 @@ public struct PuzzleState: Codable, Equatable, Sendable {
 
     private init(
         validatedGridSize gridSize: Int,
+        image: PuzzleImage,
         tray: [Int],
         board: [Int?],
         completedAt: Date?
     ) {
         self.gridSize = gridSize
+        self.image = image
         self.tray = tray
         self.board = board
         self.completedAt = completedAt
@@ -154,13 +177,14 @@ public struct PuzzleState: Codable, Equatable, Sendable {
         allowedGridSizes.contains(size) ? size : defaultGridSize
     }
 
-    private static func makeShuffled(gridSize: Int) -> PuzzleState {
+    private static func makeShuffled(gridSize: Int, image: PuzzleImage) -> PuzzleState {
         var generator = SystemRandomNumberGenerator()
-        return makeShuffled(gridSize: gridSize, using: &generator)
+        return makeShuffled(gridSize: gridSize, image: image, using: &generator)
     }
 
     private static func makeShuffled<G: RandomNumberGenerator>(
         gridSize: Int,
+        image: PuzzleImage,
         using generator: inout G
     ) -> PuzzleState {
         let size = normalizedGridSize(gridSize)
@@ -169,6 +193,7 @@ public struct PuzzleState: Codable, Equatable, Sendable {
         tray.shuffle(using: &generator)
         return PuzzleState(
             validatedGridSize: size,
+            image: image,
             tray: tray,
             board: Array(repeating: nil, count: count),
             completedAt: nil)

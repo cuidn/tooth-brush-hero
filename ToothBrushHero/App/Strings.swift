@@ -415,3 +415,37 @@ extension Strings {
         String(format: String(localized: "%@: %d%% uncovered"), name, percentUncovered)
     }
 }
+
+// MARK: - Puzzle picture display data
+
+extension PuzzleImage {
+    /// Bundled asset name for the picture; `MosaicPiece-helmet` is the same
+    /// helmet image that appears in the brushing mosaic frieze.
+    var assetName: String {
+        switch self {
+        case .arena: "MosaicArena"
+        case .legionaryHelmet: "MosaicPiece-helmet"
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .arena: String(localized: "Arena")
+        case .legionaryHelmet: String(localized: "Legionary helmet")
+        }
+    }
+
+    var completionMessage: String {
+        switch self {
+        case .arena: String(localized: "You restored the arena!")
+        case .legionaryHelmet: String(localized: "The legionary is ready to march!")
+        }
+    }
+
+    var completionAnnouncement: String {
+        switch self {
+        case .arena: String(localized: "Puzzle complete! You restored the arena.")
+        case .legionaryHelmet: String(localized: "Puzzle complete! The legionary is ready to march.")
+        }
+    }
+}

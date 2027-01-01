@@ -1,7 +1,7 @@
 import BrushCore
 import UIKit
 
-/// Cuts the Arena picture into puzzle tiles once per grid size (#44).
+/// Cuts a puzzle picture into puzzle tiles once per grid size (#44, #48).
 ///
 /// Every tile is a small, already decoded bitmap. The puzzle view used to draw
 /// the whole picture, scaled up by the grid size and clipped, once per tile
@@ -12,8 +12,18 @@ import UIKit
 /// the picture exactly even when its side is not divisible by the grid size.
 @MainActor
 final class PuzzleTileCache {
-    /// The shared cache for the bundled Arena picture.
-    static let shared = PuzzleTileCache(image: UIImage(named: "MosaicArena"))
+    private static let arenaCache = PuzzleTileCache(
+        image: UIImage(named: PuzzleImage.arena.assetName))
+    private static let legionaryHelmetCache = PuzzleTileCache(
+        image: UIImage(named: PuzzleImage.legionaryHelmet.assetName))
+
+    /// The shared cache for a bundled puzzle picture.
+    static func shared(for image: PuzzleImage) -> PuzzleTileCache? {
+        switch image {
+        case .arena: arenaCache
+        case .legionaryHelmet: legionaryHelmetCache
+        }
+    }
 
     private let source: CGImage
     private var tilesByGridSize: [Int: [UIImage]] = [:]

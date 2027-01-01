@@ -2,20 +2,23 @@ import BrushCore
 import SwiftUI
 import UIKit
 
-/// The Arena tile puzzle (#44): rebuild the `MosaicArena` picture by selecting
-/// a tray tile and then tapping its slot. `PuzzleState` owns the rules; this
-/// view only renders the board/tray and forwards placement intents.
+/// The tile puzzle (#44): rebuild the puzzle picture by selecting a tray tile
+/// and then tapping its slot. `PuzzleState` owns the rules; this view only
+/// renders the board/tray and forwards placement intents.
 struct PuzzleView: View {
     let puzzle: PuzzleState
     let haptics: HapticFeedback
     let onPlace: (Int, Int) -> Bool
     let onNewPuzzle: () -> Void
+    let onChangePicture: () -> Void
 
     @State private var selectedPiece: Int?
     @State private var showRestartConfirmation = false
 
-    /// Pre-cut tiles for the current grid, shared by the board and the tray.
-    private var tiles: [UIImage] { PuzzleTileCache.shared?.tiles(gridSize: puzzle.gridSize) ?? [] }
+    /// Pre-cut tiles for the current picture and grid, shared by the board and tray.
+    private var tiles: [UIImage] {
+        PuzzleTileCache.shared(for: puzzle.image)?.tiles(gridSize: puzzle.gridSize) ?? []
+    }
 
     var body: some View {
         VStack(spacing: 14) {
@@ -38,6 +41,10 @@ struct PuzzleView: View {
                 haptics.button()
                 onNewPuzzle()
             }
+            Button("Change picture") {
+                haptics.button()
+                onChangePicture()
+            }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("The tiles you placed will be shuffled back into the tray.")
@@ -49,7 +56,7 @@ struct PuzzleView: View {
             guard complete else { return }
             UIAccessibility.post(
                 notification: .announcement,
-                argument: String(localized: "Puzzle complete! You restored the arena."))
+                argument: puzzle.image.completionAnnouncement)
         }
     }
 
@@ -57,7 +64,7 @@ struct PuzzleView: View {
 
     private var reference: some View {
         VStack(spacing: 6) {
-            Image("MosaicArena")
+            Image(puzzle.image.assetName)
                 .resizable()
                 .aspectRatio(1, contentMode: .fit)
                 .frame(width: 76, height: 76)
@@ -66,7 +73,10 @@ struct PuzzleView: View {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .strokeBorder(Color.gold.opacity(0.85), lineWidth: 2)
                 )
-                .accessibilityLabel(String(localized: "Reference image of the arena"))
+                .accessibilityLabel(
+                    String(format: String(localized: "Reference image: %@"), puzzle.image.title)
+                )
+                .accessibilityIdentifier("puzzleReference")
             Text(String(format: String(localized: "%d × %d"), puzzle.gridSize, puzzle.gridSize))
                 .scaledFont(13, weight: .bold, design: .rounded)
                 .foregroundStyle(Color.textSecondary)
@@ -116,7 +126,7 @@ struct PuzzleView: View {
                     .strokeBorder(Color.gold.opacity(0.85), lineWidth: 3)
             )
             .accessibilityElement(children: .contain)
-            .accessibilityLabel(String(localized: "Arena puzzle board"))
+            .accessibilityLabel(String(localized: "Puzzle board"))
             .accessibilityIdentifier("puzzleBoard")
     }
 
@@ -254,7 +264,7 @@ struct PuzzleView: View {
             Text("Puzzle complete!")
                 .scaledFont(22, weight: .heavy, design: .rounded)
                 .foregroundStyle(Color.ink)
-            Text("You restored the arena!")
+            Text(puzzle.image.completionMessage)
                 .scaledFont(15, weight: .semibold, design: .rounded)
                 .foregroundStyle(Color.textSecondary)
                 .multilineTextAlignment(.center)
@@ -268,6 +278,17 @@ struct PuzzleView: View {
             }
             .buttonStyle(PrimaryButtonStyle())
             .accessibilityIdentifier("newPuzzleButton")
+            Button {
+                haptics.button()
+                onChangePicture()
+            } label: {
+                Text("Change picture")
+                    .scaledFont(15, weight: .bold, design: .rounded)
+                    .foregroundStyle(Color.terracottaDeep)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("changePuzzlePictureButton")
         }
         .padding(18)
         .frame(maxWidth: .infinity)
@@ -296,7 +317,7 @@ struct PuzzleView: View {
 
 // MARK: - Arena tile
 
-/// Draws one pre-cut cell of the Arena picture (see `PuzzleTileCache`). Falls
+/// Draws one pre-cut cell of the puzzle picture (see `PuzzleTileCache`). Falls
 /// back to a plain tile if the picture could not be cut.
 private struct PuzzleTileImage: View {
     let tile: UIImage?

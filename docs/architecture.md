@@ -121,7 +121,7 @@ observable types:
   `soundEnabled`, `musicEnabled`, `rebrushReminder`), plus onboarding completion/replay, parent-gate
   guard/lockout, voice availability lookup (off the main thread), and audio/speech side effects.
   Changing the mode also clears a pending active session.
-- `WorkshopStore`: mosaic placements and `place`/`move`/`remove`/`clear` for unlocked badges, plus `startPuzzle(gridSize:)`, `placePuzzlePiece(_:atSlot:)` and `resetPuzzle()` for the Arena puzzle.
+- `WorkshopStore`: mosaic placements and `place`/`move`/`remove`/`clear` for unlocked badges, plus `startPuzzle(gridSize:image:)`, `placePuzzlePiece(_:atSlot:)` and `resetPuzzle()` for the tile puzzle.
 - `WardrobeStore`: Milo's selection and the sanitised `outfit`; selection validates unlocks.
 - `SessionRecoveryStore`: the active-session record and the 2-hour `restorableSession` window;
   expired records are discarded and persisted at launch.
@@ -132,25 +132,28 @@ reads the brushing mode; completing a session does not invalidate the workshop. 
 `@Environment(AppModel.self)` and read `model.rewards`, `model.settings`, `model.workshop`,
 `model.wardrobe` or `model.sessionRecovery` directly.
 
-### Arena mosaic puzzle (#43–#47)
+### Mosaic puzzle (#43–#48)
 
-`PuzzleState` (BrushCore) is the pure puzzle model: a persisted grid size (4/6/8, default 8), a
-shuffled tray of piece ids, a board of placed pieces and an optional completion `Date`. A piece id
-is its correct slot index; `place(piece:atSlot:)` only accepts a tray piece on its matching empty
-slot, and `isComplete` requires every piece in place. Persistence is tolerant: corrupt or
-unsupported puzzle data is dropped from `WorkshopState.puzzle` without affecting placements or
-other progress.
+`PuzzleState` (BrushCore) is the pure puzzle model: a persisted picture (`PuzzleImage`: `arena`
+or `legionaryHelmet`; missing/invalid values default to `arena` for old saves), grid size
+(4/6/8, default 8), a shuffled tray of piece ids, a board of placed pieces and an optional
+completion `Date`. A piece id is its correct slot index; `place(piece:atSlot:)` only accepts a
+tray piece on its matching empty slot, and `isComplete` requires every piece in place.
+Persistence is tolerant: corrupt or unsupported puzzle data is dropped from
+`WorkshopState.puzzle` without affecting placements or other progress.
 
-`WorkshopStore` owns `startPuzzle`, `placePuzzlePiece` (recording `completedAt` from the injected
-clock on the final piece) and `resetPuzzle`; all save through `ProgressRepository`. The parent
-setting `AppSettings.puzzleGridSize` (default 8) is exposed through `SettingsStore`. The view layer
-adds `PuzzleView` (reference image, board, tray, tap-to-select/tap-to-place, completion card) and a
-Free/Puzzle segmented picker in `MosaicWorkshopView`; the free sticker canvas is unchanged. The
-existing `MosaicArena` asset is cut once per grid size by `PuzzleTileCache` into small decoded
-bitmaps (integer pixel edges, so the tiles cover the picture exactly), so no new image assets are
-needed and placing a tile never redraws the full picture. `PuzzleView` offers "Restart puzzle" for an
-unfinished puzzle (confirmation once tiles are placed), which calls `startPuzzle` with the current
-setting.
+`WorkshopStore` owns `startPuzzle(gridSize:image:)`, `placePuzzlePiece` (recording `completedAt`
+from the injected clock on the final piece) and `resetPuzzle`; all save through
+`ProgressRepository`. The parent setting `AppSettings.puzzleGridSize` (default 8) is exposed
+through `SettingsStore`. The view layer adds `PuzzleView` (reference picture, board, tray,
+tap-to-select/tap-to-place, completion card) and a Free/Puzzle segmented picker in
+`MosaicWorkshopView`; the start card offers the Arena and Legionary-helmet pictures, and "Change
+picture" returns to that choice. The free sticker canvas is unchanged. `PuzzleTileCache` keeps one
+shared cache per `PuzzleImage` and cuts its asset (`MosaicArena` or `MosaicPiece-helmet`) once per
+grid size into small decoded bitmaps (integer pixel edges, so the tiles cover the picture
+exactly), so no new image assets are needed and placing a tile never redraws the full picture.
+`PuzzleView` offers "Restart puzzle" for an unfinished puzzle (confirmation once tiles are
+placed), which calls `startPuzzle` with the current setting and picture.
 
 ### Session orchestration
 

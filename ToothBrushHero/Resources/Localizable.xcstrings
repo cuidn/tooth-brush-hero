@@ -749,6 +749,23 @@
         }
       }
     },
+    "Arena": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arena"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "竞技场"
+          }
+        }
+      }
+    },
     "Arena puzzle board": {
       "extractionState": "manual",
       "localizations": {
@@ -1123,6 +1140,23 @@
         }
       }
     },
+    "Change picture": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild wechseln"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更换图片"
+          }
+        }
+      }
+    },
     "Check how brushing went and help clean any missed areas. The parent area (behind a short maths question) has settings, a re-brush reminder and tips.": {
       "extractionState": "manual",
       "localizations": {
@@ -1153,6 +1187,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "咀嚼面"
+          }
+        }
+      }
+    },
+    "Choose a picture and put it back together, one tile at a time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Bild und setze es Teil für Teil wieder zusammen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一张图片，一块一块地拼回来。"
           }
         }
       }
@@ -2738,6 +2789,23 @@
         }
       }
     },
+    "Puzzle board": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzlefeld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图板"
+          }
+        }
+      }
+    },
     "Puzzle complete!": {
       "extractionState": "manual",
       "localizations": {
@@ -2751,6 +2819,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "拼图完成！"
+          }
+        }
+      }
+    },
+    "Puzzle complete! The legionary is ready to march.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle gelöst! Der Legionär ist bereit zum Marsch."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图完成！军团士兵准备好出发了。"
           }
         }
       }
@@ -2785,6 +2870,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "拼图模式"
+          }
+        }
+      }
+    },
+    "Puzzle picture": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle-Bild"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图图片"
           }
         }
       }
@@ -2921,6 +3023,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "竞技场参考图"
+          }
+        }
+      }
+    },
+    "Reference image: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Referenzbild: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参考图：%@"
           }
         }
       }
@@ -3516,6 +3635,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "野蛮人今晚还会回来！"
+          }
+        }
+      }
+    },
+    "The legionary is ready to march!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Legionär ist bereit zum Marsch!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "军团士兵准备好出发了！"
           }
         }
       }

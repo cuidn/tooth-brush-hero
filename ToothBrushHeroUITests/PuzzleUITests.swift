@@ -53,6 +53,30 @@ final class PuzzleUITests: UITestCase {
         XCTAssertTrue(firstTile.appears(timeout: 10), "A restarted puzzle has every tile in the tray")
     }
 
+    func testStartPuzzleWithLegionaryHelmetPicture() throws {
+        let app = launchApp(reset: true, language: "en", fast: true)
+        openPuzzle(in: app)
+
+        let helmetOption = app.segmentedControls.buttons["Legionary helmet"]
+        XCTAssertTrue(helmetOption.appears(timeout: 10), "The start card should offer the helmet picture")
+        waitForHittable(helmetOption)
+        helmetOption.tap()
+
+        let start = app.buttons["startPuzzleButton"]
+        XCTAssertTrue(start.appears(timeout: 5), "The start card should offer Start puzzle")
+        waitForHittable(start)
+        start.tap()
+
+        let reference = app.images["puzzleReference"]
+        XCTAssertTrue(reference.appears(timeout: 10), "The puzzle should show its reference picture")
+        XCTAssertTrue(
+            reference.label.contains("Legionary helmet"),
+            "The reference should name the helmet picture, got: \(reference.label)")
+        XCTAssertTrue(
+            app.buttons["puzzlePiece-0"].appears(timeout: 10),
+            "A new helmet puzzle should offer its tiles in the tray")
+    }
+
     private func openPuzzle(in app: XCUIApplication) {
         let rewardsButton = app.buttons["rewardsButton"]
         XCTAssertTrue(rewardsButton.appears(timeout: 15), "Rewards button should exist")

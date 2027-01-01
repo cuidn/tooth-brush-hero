@@ -63,10 +63,11 @@ final class WorkshopStore {
 
     // MARK: - Arena puzzle (#45)
 
-    /// Starts a fresh shuffled puzzle with the given grid size and persists it.
-    func startPuzzle(gridSize: Int) {
+    /// Starts a fresh shuffled puzzle with the given grid size and picture and
+    /// persists it. The image defaults to the Arena picture for older callers.
+    func startPuzzle(gridSize: Int, image: PuzzleImage = .arena) {
         repository.updateWorkshop { workshop in
-            workshop.puzzle = PuzzleState.shuffled(gridSize: gridSize)
+            workshop.puzzle = PuzzleState.shuffled(gridSize: gridSize, image: image)
         }
         repository.persist()
     }
