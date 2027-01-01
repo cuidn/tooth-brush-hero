@@ -6,7 +6,7 @@ import XCTest
 final class PuzzleUITests: UITestCase {
 
     func testCompletePuzzleWithLastTile() throws {
-        let app = launchApp(reset: true, fast: true, language: "en", seedPuzzleLast: true)
+        let app = launchApp(reset: true, language: "en", fast: true, seedPuzzleLast: true)
         openPuzzle(in: app)
 
         let piece = app.buttons["puzzlePiece-15"]
@@ -19,14 +19,14 @@ final class PuzzleUITests: UITestCase {
         waitForHittable(slot)
         slot.tap()
 
-        let complete = app.descendants(matching: .any)["puzzleComplete"]
+        let complete = app.descendants(matching: XCUIElement.ElementType.any)["puzzleComplete"]
         XCTAssertTrue(complete.appears(timeout: 10), "Completing the puzzle should show the completion card")
 
         // The completion is persisted across a relaunch without reset (#45).
         app.terminate()
-        let relaunched = launchApp(reset: false, fast: true, language: "en")
+        let relaunched = launchApp(reset: false, language: "en", fast: true)
         openPuzzle(in: relaunched)
-        let persisted = relaunched.descendants(matching: .any)["puzzleComplete"]
+        let persisted = relaunched.descendants(matching: XCUIElement.ElementType.any)["puzzleComplete"]
         XCTAssertTrue(persisted.appears(timeout: 10), "The completed puzzle should persist")
     }
 
