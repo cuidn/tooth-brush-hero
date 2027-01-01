@@ -98,6 +98,7 @@ struct PuzzleView: View {
                     .strokeBorder(Color.gold.opacity(0.85), lineWidth: 3)
             )
             .accessibilityElement(children: .contain)
+            .accessibilityLabel(String(localized: "Arena puzzle board"))
             .accessibilityIdentifier("puzzleBoard")
     }
 
@@ -134,6 +135,7 @@ struct PuzzleView: View {
         .accessibilityValue(
             piece == nil ? String(localized: "Empty") : String(localized: "Placed")
         )
+        .accessibilityHint(String(localized: "Tap to place the selected tile."))
         .accessibilityIdentifier("puzzleSlot-\(slot)")
     }
 
@@ -190,6 +192,7 @@ struct PuzzleView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(String(format: String(localized: "Tile %d"), piece + 1))
         .accessibilityValue(selected ? String(localized: "Selected") : "")
+        .accessibilityHint(String(localized: "Select this tile, then tap its spot on the picture."))
         .accessibilityIdentifier("puzzlePiece-\(piece)")
     }
 
@@ -222,6 +225,7 @@ struct PuzzleView: View {
         .padding(18)
         .frame(maxWidth: .infinity)
         .card(radius: 24)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("puzzleComplete")
     }
 

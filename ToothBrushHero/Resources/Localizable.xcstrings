@@ -749,6 +749,23 @@
         }
       }
     },
+    "Arena puzzle board": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arena-Puzzlefeld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "竞技场拼图板"
+          }
+        }
+      }
+    },
     "Ave! Both rounds complete – great!": {
       "extractionState": "manual",
       "localizations": {
@@ -3129,6 +3146,23 @@
         }
       }
     },
+    "Select this tile, then tap its spot on the picture.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle dieses Teil und tippe dann auf seinen Platz im Bild."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选中这块拼图，再点图中对应的位置。"
+          }
+        }
+      }
+    },
     "Selected": {
       "extractionState": "manual",
       "localizations": {
@@ -3363,6 +3397,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "点选一块拼图，再点图中对应的位置。"
+          }
+        }
+      }
+    },
+    "Tap to place the selected tile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe, um das ausgewählte Teil zu platzieren."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点一下放置选中的拼图块。"
           }
         }
       }
