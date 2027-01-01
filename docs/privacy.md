@@ -12,8 +12,9 @@ Only locally in `UserDefaults` (JSON) on the iPhone:
 | Coins, completed sessions, daily counters (`completedDays`, `sessionsByDay`) | Progress and rewards |
 | Morning/evening completion sets (`morningDays`, `eveningDays`), week of the last streak truce (`lastFreezeWeek`), last completion day | "Days in a row", morning/evening routine, weekly truce |
 | Unlocked trophies and best streak | Trophy album and streak record |
-| Settings (2/3 minutes, voice, tones, music) | App behaviour |
-| Mosaic stickers (`workshop`) | Mosaic workshop |
+| Settings (2/3 minutes, voice, tones, music, puzzle grid size) | App behaviour |
+| Mosaic stickers (`workshop`) | Mosaic workshop free mode |
+| Arena puzzle progress (`workshop.puzzle`: grid size, tile placements, completion time) | Mosaic workshop puzzle mode |
 | Milo's wardrobe (`outfit`) | Selected appearance |
 | Parent-gate failure counter and lockout deadline (`parentGate`) | Protect the parent area from guessing |
 | In-progress session (`activeSession`: schedule, elapsed, saved time) | Continue after app termination (2-hour window) |

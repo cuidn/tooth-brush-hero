@@ -48,6 +48,7 @@ class UITestCase: XCTestCase {
         language: String = "de",
         fast: Bool = true,
         seedWardrobe: Bool = false,
+        seedPuzzleLast: Bool = false,
         skipOnboarding: Bool = true
     ) -> XCUIApplication {
         let app = XCUIApplication()
@@ -60,6 +61,9 @@ class UITestCase: XCTestCase {
         }
         if seedWardrobe {
             app.launchEnvironment["ZP_UI_TEST_SEED_WARDROBE"] = "1"
+        }
+        if seedPuzzleLast {
+            app.launchEnvironment["ZP_UI_TEST_SEED_PUZZLE_LAST"] = "1"
         }
         if reset {
             app.launchEnvironment["ZP_UI_TEST_RESET"] = "1"

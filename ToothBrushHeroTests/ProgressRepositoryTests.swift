@@ -134,4 +134,20 @@ final class ProgressRepositoryTests: XCTestCase {
         XCTAssertEqual(store.stored.outfit.head, .laurel)
         XCTAssertEqual(store.stored.workshop.placements.count, 1)
     }
+
+    func testSeedPuzzleLastLeavesOnlyTheLastTile() {
+        var options = LaunchOptions()
+        options.seedPuzzleLast = true
+        let store = FakeStore()
+        let repository = ProgressRepository(
+            store: store, clock: FakeClock(), options: options)
+
+        let puzzle = repository.workshop.puzzle
+        XCTAssertEqual(puzzle?.gridSize, 4)
+        XCTAssertEqual(puzzle?.tray, [15])
+        XCTAssertEqual(puzzle?.board.filter { $0 != nil }.count, 15)
+        XCTAssertNil(puzzle?.board[15])
+        XCTAssertFalse(puzzle?.isComplete ?? true)
+        XCTAssertEqual(store.saveCount, 0, "The seed is not written until the child acts")
+    }
 }

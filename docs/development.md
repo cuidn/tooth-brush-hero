@@ -228,7 +228,7 @@ to the full tier; `ZP_TEST_TIER=fast` selects the smoke tier) after changing any
 | `core-tests` | ubuntu-24.04, pinned `swift:6.2-noble` container | `swift-format` strict lint, BrushCore tests + coverage floor |
 | `static-checks` | ubuntu-24.04 | Swift parse, shell syntax + ShellCheck, Python compile, Markdown links, signing isolation, privacy/DEBUG checks, localization |
 | `changes` | ubuntu-24.04 | Classifies changed files (`scripts/ci_ios_needed.sh`); decides whether `ios-tests` runs |
-| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1), Simulator build, 133 app unit tests, 15 UI tests (smoke list only in the `fast` tier), app coverage |
+| `ios-tests` | macos-15 | XcodeGen drift (pinned 2.49.1), Simulator build, 142 app unit tests, 21 UI tests (smoke list only in the `fast` tier), app coverage |
 | `ios-static-builds` | macos-15 | `full` tier only, parallel to `ios-tests`: placeholder Team ID resolution, `generic/platform=iOS` device-SDK build, `xcodebuild analyze`, Release hook/privacy checks |
 | `ci-required` | ubuntu-24.04 | Aggregate of all jobs; `skipped` counts as success, `failure`/`cancelled` do not |
 

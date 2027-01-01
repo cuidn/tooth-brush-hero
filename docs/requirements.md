@@ -87,8 +87,14 @@ roughly 7–8, with a parent area protected by a math gate.
   unrecoverable gaps. The week starts on Monday, independent of locale.
 - Badges: first brushing, 5/10/30 completions, 2 sessions in one day, 3/7/14-day best streak.
   Badges are never revoked.
-- Workshop: place/move/remove/clear unlocked sticker medals on a mosaic (max 40 placements,
-  persisted); stickers have accessibility move/remove actions and 44 pt remove target.
+- Workshop (free mode): place/move/remove/clear unlocked sticker medals on a mosaic (max 40
+  placements, persisted); stickers have accessibility move/remove actions and 44 pt remove target.
+- Workshop (puzzle mode, #43–#47): rebuild the 1000×1000 Arena picture from a shuffled grid of
+  tiles. Grid sizes 4×4, 6×6 and 8×8 (default 8×8, chosen by parents in Settings). Tap a tray tile
+  to select it, then tap its board slot; wrong or occupied slots are rejected without penalty.
+  Progress and the first completion date are persisted in `workshop.puzzle`; a completed puzzle
+  can be started again with a new shuffle. No coins, badges, timers, scores or network. The
+  puzzle is available from the same Rewards → Mosaic workshop entry and has no extra gating.
 - Wardrobe: 10 unlockable Milo items in three slots with unlock thresholds and previews; only
   unlocked items can be selected; selection is persisted.
 
@@ -114,6 +120,10 @@ roughly 7–8, with a parent area protected by a math gate.
   `xxxLarge`); contrast-checked text tokens (WCAG AA); Reduce Motion for mascot/confetti/banner/
   celebration/reduce animations; timer ring has one VoiceOver element with remaining time, zone and
   gate progress; VoiceOver announcements for start/zone/pause/resume/finish.
+- Puzzle accessibility: reference image, board, slots and tray tiles have VoiceOver labels/values
+  and hints; the puzzle is operable by tapping (no drag required); completion is announced; text
+  scales, touch targets follow the layout (44 pt where the grid allows), and Reduce Motion is
+  respected.
 - No in-app language picker; the iOS system/per-app language setting applies.
 
 ### FR-7 Audio
@@ -127,7 +137,8 @@ roughly 7–8, with a parent area protected by a math gate.
 
 - All data local in `UserDefaults`; no network, accounts, ads, tracking SDKs or data collection.
 - Saved: coins, completed sessions, streaks, completion days, sessions per day, morning/evening
-  days, weekly forgiveness week, badges, settings, mosaic placements, Milo outfit, parent-gate
+  days, weekly forgiveness week, badges, settings (including the puzzle grid size), mosaic
+  placements, Arena puzzle progress/completion (`workshop.puzzle`), Milo outfit, parent-gate
   failure/lockout state, and active session record.
 - Delete data via "Reset progress" or by deleting the app. `PrivacyInfo.xcprivacy` declares
   UserDefaults/CA92.1 and no tracking/collected data. See `docs/privacy.md`.
@@ -145,6 +156,8 @@ roughly 7–8, with a parent area protected by a math gate.
 - Android/iPad/Watch, accounts/cloud sync, ads, telemetry.
 - Parent confirmation, CoreMotion "real brushing" detection, a 4-hour minimum gap between sessions,
   or a weekly "X/7 days" headline metric (considered and deliberately not implemented).
+- Puzzle extras: timed/scored puzzle modes, leaderboards, paid puzzle packs, additional puzzle
+  images or sharing/online play (the Arena puzzle is a local free-play mode only).
 - Notifications/reminders, session history export, multi-child profiles, additional languages,
   in-app language picker, evening/dim theme, App Store listing (the repository is source-only).
 

@@ -38,6 +38,9 @@ Screenshots show the German UI; the same screens are available in English and Si
   the streak while keeping the best record and showing encouraging copy.
 - **Session recovery**: an in-progress session is saved when the app is backgrounded/terminated and
   can be continued for up to two hours as "Resume brushing?".
+- **Mosaic workshop**: place earned trophy stickers freely, or play the Arena tile puzzle — rebuild
+  the Roman arena from a shuffled 4×4, 6×6 or 8×8 grid with tap-to-select/tap-to-place and saved
+  progress.
 - **Parent area**: a multiplication gate with escalating lockouts (30/60/300 s), duration, voice,
   sound and music toggles, progress reset, privacy statement, and data-safety warnings.
 - **Audio lifecycle**: the AVAudioSession is activated for a session and released with
@@ -102,9 +105,9 @@ drift.
 swift test --package-path BrushCore
 ```
 
-155 XCTest cases cover schedules, the monotonic session state machine, restorable sessions,
+181 XCTest cases cover schedules, the monotonic session state machine, restorable sessions,
 rewards (daily cap, morning/evening slots, weekly truce, badges), persistence hardening, parent-gate
-lockout, outfits, workshop, and time-zone/DST/midnight edge cases. Coverage floor: **90 % lines**
+lockout, outfits, workshop, the Arena puzzle model, and time-zone/DST/midnight edge cases. Coverage floor: **90 % lines**
 (`bash scripts/ci_coverage_core.sh`).
 
 ### App unit tests and UI tests (iOS Simulator)
@@ -113,11 +116,12 @@ lockout, outfits, workshop, and time-zone/DST/midnight edge cases. Coverage floo
 bash scripts/ci_ios_test.sh
 ```
 
-This builds the app, runs 133 unit tests in `ToothBrushHeroTests` (AppModel/stores, SessionOrchestrator,
-audio policy/coordinator, speech language, launch options, motion policy, contrast) and 15
-XCUITests (session flow, onboarding and surface guidance, rewards caps, wardrobe persistence, session recovery, parent-gate
-lockout, accessibility size, localization smoke, normal-animation smoke). The UI tests run in a
-fast mode (see [docs/testing.md](docs/testing.md)).
+This builds the app, runs 142 unit tests in `ToothBrushHeroTests` (AppModel/stores, puzzle store,
+SessionOrchestrator, audio policy/coordinator, speech language, launch options, motion policy,
+contrast) and 21 XCUITests (19 regular tests covering session flow, onboarding and surface
+guidance, rewards caps, wardrobe persistence, session recovery, parent-gate lockout, accessibility
+size, localization smoke, normal-animation smoke and puzzle completion, plus 2 opt-in screenshot
+tests). The UI tests run in a fast mode (see [docs/testing.md](docs/testing.md)).
 
 App logic coverage is read from the xcresult by `scripts/ci_coverage_ios.sh` and must stay at
 **≥ 90 %** for `AppModel`, `ProgressRepository`, `AppDateContext`, `RewardsStore`,
@@ -146,8 +150,8 @@ GitHub Actions (`.github/workflows/ci.yml`) runs:
   compile, Markdown links, privacy manifest, DEBUG-only test hooks, and the localization catalog check.
 - `ios-tests` (macOS, two tiers): XcodeGen drift check (pinned version), simulator build, app unit
   tests, UI tests and the app logic coverage floor. Pull requests, the nightly run and manual
-  dispatches run the **full** tier (133 unit tests, 15 UI tests); pushes to `main` run the **fast**
-  tier (all unit tests, three UI smoke tests).
+  dispatches run the **full** tier (142 unit tests, 21 UI tests); pushes to `main` run the **fast**
+  tier (all unit tests, four UI smoke tests).
 - `ios-static-builds` (macOS, full tier only, in parallel with `ios-tests`): signing-configuration
   check with a placeholder Team ID, a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`
   and the Release hook/privacy checks.

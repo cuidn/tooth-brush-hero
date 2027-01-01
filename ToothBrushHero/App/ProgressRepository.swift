@@ -67,6 +67,15 @@ final class ProgressRepository {
         if options.skipOnboarding {
             effective.onboardingCompleted = true
         }
+        // Debug-only UI-test hook: seed a 4x4 puzzle with only the last tile
+        // left in the tray (#47).
+        if options.seedPuzzleLast {
+            var puzzle = PuzzleState(gridSize: 4)
+            for piece in 0..<(puzzle.pieceCount - 1) {
+                puzzle.place(piece: piece, atSlot: piece)
+            }
+            effective.workshop.puzzle = puzzle
+        }
         // Discard a stale "session in progress" record on launch (#8). The
         // cleared state is persisted so the offer does not reappear.
         let discardedStaleSession =

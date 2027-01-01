@@ -11,9 +11,9 @@ and the manual device checklist.
 
 | Layer | What it proves | Runs on |
 | --- | --- | --- |
-| `BrushCore` unit tests (168) | Schedule, rewards, persistence, parent gate. Floor: **90 %** lines | Linux CI container, any Mac |
-| App unit tests (136) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
-| UI tests (16) | End-to-end flows through the real app | iOS Simulator |
+| `BrushCore` unit tests (181) | Schedule, rewards, persistence, parent gate, Arena puzzle model. Floor: **90 %** lines | Linux CI container, any Mac |
+| App unit tests (142) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
+| UI tests (21; 19 regular + 2 opt-in screenshots) | End-to-end flows through the real app | iOS Simulator |
 | Manual device checklist | Haptics, audio, signing, real hardware ([checklist below](#manual-device-checklist-iphone-12-pro-max)) | iPhone |
 
 Push logic into pure, injectable types and test it in the unit layers. UI tests cover only what
@@ -32,7 +32,7 @@ needs the real view hierarchy. App logic coverage (`scripts/ci_coverage_ios.sh`)
 | `full` | all app unit tests and every UI test | pull requests, nightly, manual dispatch, local default |
 | `fast` | all app unit tests and the UI tests listed in [`scripts/ui_smoke_tests.txt`](../scripts/ui_smoke_tests.txt) | every push to `main` |
 
-The smoke list covers the three flows whose breakage would make the app unusable: a complete
+The smoke list covers four flows whose breakage would make the app unusable: a complete
 session with its reward, the parent gate into settings, and the first-run introduction. Everything
 else is exercised by the unit tests and by the `full` tier. `scripts/check_ui_smoke_tests.py` (part
 of the static checks) fails when a listed test is renamed or removed, so the list cannot silently
@@ -211,7 +211,7 @@ the class split keeps that a one-flag change.
 | Local pipeline | `scripts/ci_local.sh` | Linux + optional Mac over SSH | see below |
 | Manual device checks | §6 | iPhone 12 Pro Max + Xcode | Xcode Run |
 
-### Core tests (`BrushCore`, 168 tests)
+### Core tests (`BrushCore`, 181 tests)
 
 Coverage groups:
 
@@ -231,12 +231,14 @@ Coverage groups:
   persistence with progress, legacy save fallback.
 - **Mosaic (#39)**: motif sequences for 1/4/6/8 gates, reveal counts at the edges, monotonic and
   non-finite progress, deterministic scatter order; `BattleProgress.activeGateProgress`.
+- **Arena puzzle (#43)**: shuffled permutation/determinism, correct vs wrong/occupied placement,
+  completion detection, completion date, Codable round-trip, corrupt/legacy save handling.
 - **Other models**: `BattleProgress`, `WorkshopState`, `MiloOutfit`, `AppSettings`,
   `ActiveSessionRecord`, `DayKey`.
 - Coverage floor: **90 % lines** (`bash scripts/ci_coverage_core.sh`); current run is recorded in
   CI job summary.
 
-### App unit tests (`ToothBrushHeroTests`, 136 tests)
+### App unit tests (`ToothBrushHeroTests`, 142 tests)
 
 Using fakes (`TestDoubles.swift`: clock, store, speech, audio, haptics, audio session/events,
 announcement and active-session recorders):
@@ -246,39 +248,45 @@ announcement and active-session recorders):
   mutations, reset, clock-derived streak/today state, midnight/timezone notifications,
   parent-gate persistence and lockout across relaunch, active-session lifecycle/expiry, morning/
   evening slots, daily cap and weekly truce through the model.
-- `ProgressRepositoryTests` (7): load/save warnings, reset, Debug launch hooks, stale/fresh active
-  session load behavior, and that `persist()` writes every `AppProgress` slice.
+- `ProgressRepositoryTests` (8): load/save warnings, reset, Debug launch hooks (including the
+  puzzle-last-tile seed), stale/fresh active session load behavior, and that `persist()` writes
+  every `AppProgress` slice.
 - `AppDateContextTests` (3): pinned calendar, revision refresh, and calendar-day notifications.
 - `RewardsStoreTests` (6): completion/persist-once, capped sessions, day-derived values after a
   date refresh, 14-day history and badge order.
-- `SettingsStoreTests` (7): initial service wiring and ducking, per-setting forwarding and no-op
-  saves, mode clears the pending session, onboarding, parent-gate escalation, async voice lookup
-  and reset-service synchronization.
-- `WorkshopStoreTests` (2), `WardrobeStoreTests` (4), `SessionRecoveryStoreTests` (2): locked-item
-  rejection, persistence counts, sanitised outfit, restore-window expiry and no-save clears.
+- `SettingsStoreTests` (8): initial service wiring and ducking, per-setting forwarding and no-op
+  saves, mode clears the pending session, puzzle grid size, onboarding, parent-gate escalation,
+  async voice lookup and reset-service synchronization.
+- `WorkshopStoreTests` (6): free-sticker persistence, puzzle start/place/reject/complete/reset,
+  injected completion clock and legacy saves without a puzzle; `WardrobeStoreTests` (4):
+  locked-item rejection, persisted selection, sanitised outfit; `SessionRecoveryStoreTests` (2):
+  restore-window expiry and no-save clears.
 - `ObservationIsolationTests` (3): with `withObservationTracking`, workshop reads are unaffected by
   reward/settings writes, reward reads are unaffected by workshop/voice writes, and a mode read is
   unaffected by voice changes.
-- `SessionOrchestratorTests` (30): start/idempotence, monotonic timing, zone announcements and
+- `SessionOrchestratorTests` (32): start/idempotence, monotonic timing, zone announcements and
   banners, pause/resume/background audio, stop/quit, finish once, coin delay, active-session
   persistence, restored sessions, publish-only-on-visible-change, VoiceOver announcements.
-- `AudioInterruptionPolicyTests` (5) and `AudioCoordinatorTests` (8): interruption decisions,
+- `AudioInterruptionPolicyTests` (5) and `AudioCoordinatorTests` (9): interruption decisions,
   session activation/deactivation, retries, effects/music toggles, route loss.
 - `ContrastTests` (6): WCAG AA checks for text/alert/background contrast tokens.
 - `SpeechLanguageTests` (2): preferred localization → TTS language mapping and identifiers.
 - `MotionPolicyTests` (5): Reduce Motion resolution (system or UI-test fast mode) and when the
   progress ring's 30 fps timeline is paused (#20).
-- `LaunchOptionsTests` (3): `ZP_UI_TEST_*` parsing, including `ZP_UI_TEST_FAST` and
-  `ZP_UI_TEST_SKIP_ONBOARDING` (Debug only).
+- `LaunchOptionsTests` (3): `ZP_UI_TEST_*` parsing, including `ZP_UI_TEST_FAST`,
+  `ZP_UI_TEST_SKIP_ONBOARDING` and `ZP_UI_TEST_SEED_PUZZLE_LAST` (Debug only).
 - Also in `AppModelTests`/`SessionOrchestratorTests` (#6): onboarding completion/replay/skip flag,
   re-brush reminder setting, and surface cues (outside first, one cue per step, none while paused,
   resume mentions the current surface, a new area announces its own first surface).
 
-### UI tests (`ToothBrushHeroUITests`, 16 tests)
+### UI tests (`ToothBrushHeroUITests`, 21 tests: 19 regular + 2 opt-in screenshots)
 
 Split across `SessionFlowUITests` (session lifecycle, 7 tests), `HomeAndSettingsUITests`
-(5 tests) and `GuidanceUITests` (4 tests: onboarding walk-through shown once, skip/replay and the
-re-brush reminder, surface guide moving on, en/zh onboarding smoke) on a shared `UITestCase` base.
+(5 tests), `GuidanceUITests` (6 tests: onboarding walk-through shown once, accessibility-size
+onboarding, skip/replay and the re-brush reminder, surface guide moving on, en/zh onboarding
+smoke), `PuzzleUITests` (1 test: complete a seeded puzzle and verify persistence) and
+`ScreenshotUITests` (2 opt-in screenshot tests skipped unless `ZP_SCREENSHOT_RUN=1`), on a shared
+`UITestCase` base.
 The base launches with `ZP_UI_TEST_SKIP_ONBOARDING=1` unless a test is about the intro. Strategy, timings and the flake policy are
 in the sections above.
 
@@ -307,6 +315,9 @@ copy, except the localization smoke test.
   laurel wreath active, then 1 of 6 with the helmet active after the first gate (#39).
 - `testNormalAnimationsSmoke`: the only test without fast mode; real animations and the full 3 s
   celebration delay still lead from a finished session back to Home.
+- `testCompletePuzzleWithLastTile` (`PuzzleUITests`): launches a seeded 4×4 puzzle with one tile
+  left, switches to Puzzle mode, selects the tile and its slot, checks the completion card and
+  relaunches to verify the completed state persists (#47).
 
 UI tests use the `ZP_UI_TEST_*` environment shortcuts (Debug builds only; compiled out of Release
 and checked by `scripts/ci_release_checks.sh`). `ZP_UI_TEST_FAST=1` forces Reduce Motion and
@@ -326,7 +337,7 @@ shortens the celebration delay to 0.25 s.
   zh-Hans values; InfoPlist display name localizations exist; Info.plist declares en/de/zh-Hans;
   literal source keys used in Swift/SwiftUI exist in the catalog.
 - GitHub Actions: `core-tests` (Swift container + coverage), `static-checks` (static/localization),
-  `ios-tests` (build, 136 unit tests, 16 UI tests, app coverage ≥ 90 % for the selected app logic
+  `ios-tests` (build, 142 unit tests, 21 UI tests, app coverage ≥ 90 % for the selected app logic
   files) and `ios-static-builds` (device-SDK build, analyze, Release hooks/privacy checks; full
   tier, in parallel).
 - Local pipeline: `bash scripts/ci_local.sh` (core + static), optional `--core-remote HOST`
@@ -374,6 +385,9 @@ for the device SDK; the steps below are the owner acceptance pass on the iPhone.
       the streak with "New campaign! Your record: …"; no freeze consumed by a 2+ day gap.
 - [ ] Parent gate: wrong answers lock 30/60/300 s, countdown/disabled input, same question;
       relaunch stays locked; correct answer unlocks.
+- [ ] Mosaic workshop puzzle: switch Free/Puzzle; start a puzzle (4×4/6×6/8×8); select a tile and
+      place it; wrong slots are rejected; progress survives a relaunch; completing shows the
+      completion card and the puzzle persists; VoiceOver reads board, slots, tiles and completion.
 - [ ] Settings toggles and reset persist after relaunch; storage warning appears for a corrupted
       save (verify backup key in UserDefaults).
 - [ ] Privacy card and `docs/privacy.md` match the data actually stored.

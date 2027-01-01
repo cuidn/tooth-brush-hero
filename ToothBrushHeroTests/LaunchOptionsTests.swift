@@ -20,9 +20,11 @@ final class LaunchOptionsTests: XCTestCase {
                     "ZP_UI_TEST_ZONE_SECONDS": "0.3",
                     "ZP_UI_TEST_FAST": "1",
                     "ZP_UI_TEST_SKIP_ONBOARDING": "1",
+                    "ZP_UI_TEST_SEED_PUZZLE_LAST": "1",
                 ])
             )
             XCTAssertTrue(options.skipOnboarding)
+            XCTAssertTrue(options.seedPuzzleLast)
             XCTAssertTrue(options.resetProgress)
             XCTAssertTrue(options.seedWardrobe)
             XCTAssertEqual(options.zoneSecondsOverride, 0.3)
@@ -36,6 +38,7 @@ final class LaunchOptionsTests: XCTestCase {
                     "ZP_UI_TEST_SEED_WARDROBE": "0",
                     "ZP_UI_TEST_FAST": "yes",
                     "ZP_UI_TEST_SKIP_ONBOARDING": "true",
+                    "ZP_UI_TEST_SEED_PUZZLE_LAST": "true",
                     "ZP_UI_TEST_ZONE_SECONDS": "soon",
                 ])
             )
