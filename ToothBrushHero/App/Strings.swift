@@ -419,9 +419,9 @@ extension Strings {
 // MARK: - Puzzle picture display data
 
 extension PuzzleImage {
-    /// Bundled asset name for the picture. `PuzzleHelmet` is the helmet from
-    /// the brushing mosaic frieze re-rendered at 960 px (see
-    /// `scripts/generate_mosaic.py`) so the tiles stay sharp.
+    /// Bundled asset name for the picture. `PuzzleHelmet` is a dedicated
+    /// 960 px, 96 x 96-tessera picture in the arena's palette (see
+    /// `scripts/generate_mosaic.py`), busy enough that tiles are easy to tell apart.
     var assetName: String {
         switch self {
         case .arena: "MosaicArena"

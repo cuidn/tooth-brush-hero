@@ -90,8 +90,10 @@ roughly 7–8, with a parent area protected by a math gate.
 - Workshop (free mode): place/move/remove/clear unlocked sticker medals on a mosaic (max 40
   placements, persisted); stickers have accessibility move/remove actions and 44 pt remove target.
 - Workshop (puzzle mode, #43–#48): rebuild a picture from a shuffled grid of tiles. Two pictures
-  are available: the 1000×1000 Arena, and the Legionary helmet (`PuzzleHelmet`, 960×960, the
-  brushing-frieze helmet re-rendered at 40 px per tessera so tiles stay sharp). The picture is chosen on the puzzle start
+  are available: the 1000×1000 Arena, and the Legionary helmet (`PuzzleHelmet`, 960×960: a
+  dedicated 96×96-tessera picture in the same Roman palette: a centurion helmet (red crescent
+  crest on a steel holder, visor, brass band with rivets, cheek plates) on a glowing disc inside a
+  laurel wreath, on a maroon lattice with a different ornament in each corner, so the tiles are easy to tell apart). The picture is chosen on the puzzle start
   card and can be changed with "Change picture". Grid sizes 4×4, 6×6 and 8×8 (default 8×8,
   chosen by parents in Settings). Tap a tray tile to select it, then tap its board slot; wrong or
   occupied slots are rejected without penalty. Progress (including the chosen picture) and the

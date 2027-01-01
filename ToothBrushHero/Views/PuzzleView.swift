@@ -95,6 +95,7 @@ struct PuzzleView: View {
         VStack(spacing: 6) {
             Image(puzzle.image.assetName)
                 .resizable()
+                .interpolation(.high)
                 .aspectRatio(1, contentMode: .fit)
                 .frame(width: 76, height: 76)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))

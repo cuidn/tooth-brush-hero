@@ -150,7 +150,7 @@ tap-to-select/tap-to-place, completion card) and a Free/Puzzle segmented picker 
 `MosaicWorkshopView`; the start card offers the Arena and Legionary-helmet pictures, and "Change
 picture" (always available on an unfinished puzzle, with a confirmation once tiles are placed)
 returns to that choice and keeps the last picture selected. The free sticker canvas is unchanged. `PuzzleTileCache` keeps one
-shared cache per `PuzzleImage` and cuts its asset (`MosaicArena` or `PuzzleHelmet`, a 960 px render of the frieze helmet) once per
+shared cache per `PuzzleImage` and cuts its asset (`MosaicArena` or `PuzzleHelmet`, a dedicated 960 px, 96×96-tessera picture) once per
 grid size into small decoded bitmaps (integer pixel edges, so the tiles cover the picture
 exactly) and frees them on a memory warning, so placing a tile never redraws the full picture.
 `PuzzleView` offers "Restart puzzle" for an unfinished puzzle (confirmation once tiles are
