@@ -1,364 +1,172 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "Tooth Brush Hero": {
+    "%@ %@": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zahnputzheld"
+            "value": "%1$@ %2$@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "刷牙小英雄"
+            "value": "%1$@ %2$@"
           }
         }
-      }
-    },
-    "Start brushing": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zähneputzen starten"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开始刷牙"
-          }
-        }
-      }
-    },
-    "Continue": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weiter"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续"
-          }
-        }
-      }
-    },
-    "Great job!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Super gemacht!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "太棒了！"
-          }
-        }
-      }
-    },
-    "Triumph! Rome is saved!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Triumph! Rom ist gerettet!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "凯旋！罗马得救了！"
-          }
-        }
-      }
-    },
-    "Battle for Rome": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schlacht um Rom"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "罗马之战"
-          }
-        }
-      }
-    },
-    "Defend gate 1!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verteidige Tor 1!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "守住第 1 道门！"
-          }
-        }
-      }
-    },
-    "Ave! The barbarians are at the gates of Rome!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ave! Die Barbaren stehen vor den Toren Roms!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ave！野蛮人已经兵临罗马城下！"
-          }
-        }
-      }
-    },
-    "Brushing time · %d gates": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zahnputz-Zeit · %d Tore"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "刷牙时间 · %d 道城门"
-          }
-        }
-      }
-    },
-    "Gate %d of %d": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tor %d von %d"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %d 道门，共 %d 道"
-          }
-        }
-      }
-    },
-    "Gate %d liberated!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tor %d befreit!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %d 道门解放了！"
-          }
-        }
-      }
-    },
-    "1 second": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "1 Sekunde" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "1 秒" } }
-      }
-    },
-    "%d seconds": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%d Sekunden" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%d 秒" } }
-      }
-    },
-    "1 minute": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "1 Minute" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "1 分钟" } }
-      }
-    },
-    "%d minutes": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%d Minuten" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%d 分钟" } }
       }
     },
     "%@ · %@": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%1$@ · %2$@" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ · %2$@" } }
-      }
-    },
-    "%@ %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%1$@ %2$@" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ %2$@" } }
-      }
-    },
-    "%@ · 1 area": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%@ · 1 Bereich" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ · 1 个区域" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
       }
     },
     "%@ · %d areas": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%1$@ · %2$d Bereiche" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ · %2$d 个区域" } }
-      }
-    },
-    "3 minutes · 6 areas": {
-      "extractionState": "manual",
-      "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "3 Minuten · 6 Bereiche"
+            "value": "%1$@ · %2$d Bereiche"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "3 分钟 · 6 个区域"
+            "value": "%1$@ · %2$d 个区域"
           }
         }
       }
     },
-    "2 minutes · 4 areas": {
+    "%@ · 1 area": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "2 Minuten · 4 Bereiche"
+            "value": "%@ · 1 Bereich"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "2 分钟 · 4 个区域"
+            "value": "%@ · 1 个区域"
           }
         }
       }
     },
-    "Not brushed yet today": {
+    "%@%@%@": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Heute noch nicht geputzt"
+            "value": "%@%@%@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天还没刷牙"
+            "value": "%@%@%@"
           }
         }
       }
     },
-    "Already brushed %d× today": {
+    "%@, day %d: %@, %@": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Heute schon %d× geputzt"
+            "value": "%@, %d.: %@, %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天已刷牙 %d 次"
+            "value": "%@，%d 日：%@，%@"
           }
         }
       }
     },
-    "1 day in a row": {
+    "%@, gate %d: %@": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 Tag in Folge"
+            "value": "%@, Tor %d: %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连续 1 天"
+            "value": "%@，第 %d 道门：%@"
           }
         }
       }
     },
-    "%d days in a row": {
+    "%@, sticker on the mosaic": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%d Tage in Folge"
+            "value": "%@, Sticker auf dem Mosaik"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连续 %d 天"
+            "value": "%@，马赛克上的贴纸"
           }
         }
       }
     },
-    "1 coin": {
+    "%@: %@": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 Münze"
+            "value": "%@: %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 枚硬币"
+            "value": "%@：%@"
+          }
+        }
+      }
+    },
+    "%@: %d%% uncovered": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$d %% aufgedeckt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@：已揭开 %2$d%%"
           }
         }
       }
@@ -380,563 +188,104 @@
         }
       }
     },
-    "You are already a hero for today!": {
+    "%d days in a row": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Heute bist du schon Held genug!"
+            "value": "%d Tage in Folge"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天你已经是个小英雄啦！"
+            "value": "连续 %d 天"
           }
         }
       }
     },
-    "Two rounds a day are enough. You will get more coins tomorrow.": {
+    "%d minutes": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zwei Runden am Tag sind genug. Morgen gibt es wieder Münzen."
+            "value": "%d Minuten"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每天两轮就够了，明天还会有硬币。"
+            "value": "%d 分钟"
           }
         }
       }
     },
-    "Truce! Your streak stays alive.": {
+    "%d seconds": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waffenstillstand! Deine Serie bleibt."
+            "value": "%d Sekunden"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "停战！连续天数保住了。"
+            "value": "%d 秒"
           }
         }
       }
     },
-    "New campaign! Your record: %@": {
+    "%d stickers on the mosaic": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neuer Feldzug! Dein Rekord: %@"
+            "value": "%d Sticker auf dem Mosaik"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "新的征程！你的纪录：%@"
+            "value": "马赛克上有 %d 张贴纸"
           }
         }
       }
     },
-    "Here we go: %@, gate 1 of %d.": {
+    "%d × %d": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los geht's: %@, Tor 1 von %d."
+            "value": "%d × %d"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "开始啦：%@，第 1 道门，共 %d 道。"
+            "value": "%d × %d"
           }
         }
       }
     },
-    "Now: %@. Gate %d of %d.": {
+    "%d × %d = ?": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jetzt dran: %@. Tor %d von %d."
+            "value": "%d × %d = ?"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "现在刷：%@。第 %d 道门，共 %d 道。"
-          }
-        }
-      }
-    },
-    "Pause. Your toothbrush is waiting for you.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pause. Deine Bürste wartet auf dich."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂停中，牙刷在等你哦。"
-          }
-        }
-      }
-    },
-    "Continuing with %@.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weiter mit %@."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续刷 %@。"
-          }
-        }
-      }
-    },
-    "The saved progress could not be read. A backup was created; the app starts with fresh progress.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der gespeicherte Fortschritt konnte nicht gelesen werden. Eine Sicherung wurde angelegt; die App startet mit neuem Fortschritt."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法读取已保存的进度。已创建备份；应用将以全新进度启动。"
-          }
-        }
-      }
-    },
-    "Progress could not be saved.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Fortschritt konnte nicht gespeichert werden."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法保存进度。"
-          }
-        }
-      }
-    },
-    "Ave! The barbarians are attacking! Brush first %@!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ave! Die Barbaren greifen an! Putz zuerst %@!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ave！野蛮人进攻了！先刷 %@！"
-          }
-        }
-      }
-    },
-    "Gate %d liberated! Final round: %@!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tor %d befreit! Letzte Runde: %@!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %d 道门解放了！最后一轮：%@！"
-          }
-        }
-      }
-    },
-    "Final round: %@!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Letzte Runde: %@!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最后一轮：%@！"
-          }
-        }
-      }
-    },
-    "Gate %d liberated! Now gate %d: %@!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tor %d befreit! Jetzt Tor %d: %@!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %d 道门解放了！现在刷第 %d 道门：%@！"
-          }
-        }
-      }
-    },
-    "Now gate %d: %@!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jetzt Tor %d: %@!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "现在刷第 %d 道门：%@！"
-          }
-        }
-      }
-    },
-    "Continue with %@!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weiter mit %@!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续刷 %@！"
-          }
-        }
-      }
-    },
-    "Triumph! Every gate is liberated! Great job!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Triumph! Alle Tore sind befreit! Super gemacht!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "凯旋！所有城门都解放了！太棒了！"
-          }
-        }
-      }
-    },
-    "No voice was found for the currently selected language. Download one in iOS Settings → Accessibility → Spoken Content → Voices so Milo can speak.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine deutsche Stimme gefunden. Lade in den iOS-Einstellungen unter Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch eine Stimme herunter, damit Milo sprechen kann."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未找到当前语言的语音。请在 iOS 设置 → 辅助功能 → 朗读内容 → 语音 中下载语音，这样米洛才能说话。"
-          }
-        }
-      }
-    },
-    "Top left": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oben links"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "左上"
-          }
-        }
-      }
-    },
-    "Top right": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oben rechts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "右上"
-          }
-        }
-      }
-    },
-    "Bottom left": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unten links"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "左下"
-          }
-        }
-      }
-    },
-    "Bottom right": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unten rechts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "右下"
-          }
-        }
-      }
-    },
-    "Front top": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorne oben"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "前上"
-          }
-        }
-      }
-    },
-    "Front bottom": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorne unten"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "前下"
-          }
-        }
-      }
-    },
-    "Top\nleft": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oben\nlinks"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "左上"
-          }
-        }
-      }
-    },
-    "Top\nright": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oben\nrechts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "右上"
-          }
-        }
-      }
-    },
-    "Bottom\nleft": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unten\nlinks"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "左下"
-          }
-        }
-      }
-    },
-    "Bottom\nright": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unten\nrechts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "右下"
-          }
-        }
-      }
-    },
-    "Front\ntop": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorne\noben"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "前上"
-          }
-        }
-      }
-    },
-    "Front\nbottom": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorne\nunten"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "前下"
-          }
-        }
-      }
-    },
-    "Legionary": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Legionär"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "军团士兵"
-          }
-        }
-      }
-    },
-    "Centurion": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Centurio"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "百夫长"
-          }
-        }
-      }
-    },
-    "Gladiator": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gladiator"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "角斗士"
+            "value": "%d × %d = ？"
           }
         }
       }
@@ -975,189 +324,121 @@
         }
       }
     },
-    "3-Day Hero": {
+    "+%d coin": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "3-Tage-Held"
+            "value": "+%d Münze"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "三日小英雄"
+            "value": "+%d 枚硬币"
           }
         }
       }
     },
-    "Triumphator": {
+    ", equipped": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Triumphator"
+            "value": ", getragen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "凯旋者"
+            "value": "，已穿戴"
           }
         }
       }
     },
-    "Emperor": {
+    ", locked": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imperator"
+            "value": ", gesperrt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "皇帝"
+            "value": "，未解锁"
           }
         }
       }
     },
-    "Tribune": {
+    "1 coin": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tribun"
+            "value": "1 Münze"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "护民官"
+            "value": "1 枚硬币"
           }
         }
       }
     },
-    "Consul": {
+    "1 day in a row": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konsul"
+            "value": "1 Tag in Folge"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "执政官"
+            "value": "连续 1 天"
           }
         }
       }
     },
-    "1× brushed": {
+    "1 minute": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "1× Zähne geputzt"
+            "value": "1 Minute"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "刷牙 1 次"
+            "value": "1 分钟"
           }
         }
       }
     },
-    "5× brushed": {
+    "1 second": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "5× Zähne geputzt"
+            "value": "1 Sekunde"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "刷牙 5 次"
-          }
-        }
-      }
-    },
-    "Brushed twice in one day": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2× an einem Tag geputzt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一天内刷牙 2 次"
-          }
-        }
-      }
-    },
-    "3 days in a row": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 Tage in Folge"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连续 3 天"
-          }
-        }
-      }
-    },
-    "7 days in a row": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 Tage in Folge"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连续 7 天"
-          }
-        }
-      }
-    },
-    "14 days in a row": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "14 Tage in Folge"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连续 14 天"
+            "value": "1 秒"
           }
         }
       }
@@ -1179,19 +460,36 @@
         }
       }
     },
-    "30× brushed": {
+    "14 days in a row": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "30× Zähne geputzt"
+            "value": "14 Tage in Folge"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "刷牙 30 次"
+            "value": "连续 14 天"
+          }
+        }
+      }
+    },
+    "1× brushed": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1× Zähne geputzt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷牙 1 次"
           }
         }
       }
@@ -1213,36 +511,19 @@
         }
       }
     },
-    "3 minutes": {
+    "2 minutes · 4 areas": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "3 Minuten"
+            "value": "2 Minuten · 4 Bereiche"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "3 分钟"
-          }
-        }
-      }
-    },
-    "3 minutes: 6 areas × 30 seconds – top, bottom and front.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 Minuten: 6 Bereiche à 30 Sekunden – oben, unten und vorne."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 分钟：6 个区域，每个 30 秒——上面、下面和前面。"
+            "value": "2 分钟 · 4 个区域"
           }
         }
       }
@@ -1264,274 +545,206 @@
         }
       }
     },
-    "No headgear": {
+    "3 days in a row": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ohne Kopfschmuck"
+            "value": "3 Tage in Folge"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "不戴头饰"
+            "value": "连续 3 天"
           }
         }
       }
     },
-    "Legionary helmet": {
+    "3 minutes": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Legionärshelm"
+            "value": "3 Minuten"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "军团头盔"
+            "value": "3 分钟"
           }
         }
       }
     },
-    "Laurel wreath": {
+    "3 minutes · 6 areas": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lorbeerkranz"
+            "value": "3 Minuten · 6 Bereiche"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "月桂花冠"
+            "value": "3 分钟 · 6 个区域"
           }
         }
       }
     },
-    "Centurion helmet": {
+    "3 minutes: 6 areas × 30 seconds – top, bottom and front.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Centurio-Helm"
+            "value": "3 Minuten: 6 Bereiche à 30 Sekunden – oben, unten und vorne."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "百夫长头盔"
+            "value": "3 分钟：6 个区域，每个 30 秒——上面、下面和前面。"
           }
         }
       }
     },
-    "No cape": {
+    "3-Day Hero": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ohne Umhang"
+            "value": "3-Tage-Held"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "不披斗篷"
+            "value": "三日小英雄"
           }
         }
       }
     },
-    "Red sagum": {
+    "30× brushed": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rotes Sagum"
+            "value": "30× Zähne geputzt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "红色斗篷"
+            "value": "刷牙 30 次"
           }
         }
       }
     },
-    "Purple cloak": {
+    "5× brushed": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purpurmantel"
+            "value": "5× Zähne geputzt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "紫色斗篷"
+            "value": "刷牙 5 次"
           }
         }
       }
     },
-    "Nothing carried": {
+    "7 days in a row": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nichts dabei"
+            "value": "7 Tage in Folge"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "不带装备"
+            "value": "连续 7 天"
           }
         }
       }
     },
-    "Legionary shield": {
+    "Add %@ sticker": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Legionärsschild"
+            "value": "Sticker %@ hinzufügen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "军团盾牌"
+            "value": "添加 %@ 贴纸"
           }
         }
       }
     },
-    "Eagle standard": {
+    "Already brushed %d× today": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adlerstandarte"
+            "value": "Heute schon %d× geputzt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "鹰旗"
+            "value": "今天已刷牙 %d 次"
           }
         }
       }
     },
-    "SPQR": {
+    "Amphora": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "SPQR"
+            "value": "Amphore"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "SPQR"
+            "value": "双耳瓶"
           }
         }
       }
     },
-    "Coins": {
+    "Answer": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Münzen"
+            "value": "Antwort"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "硬币"
-          }
-        }
-      }
-    },
-    "Days in a row": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tage in Folge"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连续天数"
-          }
-        }
-      }
-    },
-    "Resume brushing?": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weiterputzen?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续刷牙？"
-          }
-        }
-      }
-    },
-    "You have already brushed %@ of %@ minutes.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du hast schon %@ von %@ Minuten geputzt."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你已经刷了 %@ / %@ 分钟。"
-          }
-        }
-      }
-    },
-    "Start over": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neu starten"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新开始"
+            "value": "答案"
           }
         }
       }
@@ -1570,19 +783,36 @@
         }
       }
     },
-    "The barbarians will be back tonight!": {
+    "Ave! The barbarians are at the gates of Rome!": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Barbaren kommen abends wieder!"
+            "value": "Ave! Die Barbaren stehen vor den Toren Roms!"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "野蛮人今晚还会回来！"
+            "value": "Ave！野蛮人已经兵临罗马城下！"
+          }
+        }
+      }
+    },
+    "Ave! The barbarians are attacking! Brush first %@!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ave! Die Barbaren greifen an! Putz zuerst %@!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ave！野蛮人进攻了！先刷 %@！"
           }
         }
       }
@@ -1604,308 +834,308 @@
         }
       }
     },
-    "Morning": {
+    "Ave, hero!": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morgens"
+            "value": "Ave, Held!"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "早上"
+            "value": "Ave，小英雄！"
           }
         }
       }
     },
-    "Evening": {
+    "Battle for Rome": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abends"
+            "value": "Schlacht um Rom"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "晚上"
+            "value": "罗马之战"
           }
         }
       }
     },
-    "done": {
+    "Bottom\nleft": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "erledigt"
+            "value": "Unten\nlinks"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已完成"
+            "value": "左下"
           }
         }
       }
     },
-    "open": {
+    "Bottom\nright": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "offen"
+            "value": "Unten\nrechts"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未完成"
+            "value": "右下"
           }
         }
       }
     },
-    "%@: %@": {
+    "Bottom left": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: %@"
+            "value": "Unten links"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@：%@"
+            "value": "左下"
           }
         }
       }
     },
-    "Wardrobe": {
+    "Bottom right": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garderobe"
+            "value": "Unten rechts"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "衣橱"
+            "value": "右下"
           }
         }
       }
     },
-    "Rewards": {
+    "Brush each surface": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Belohnungen"
+            "value": "Alle Zahnflächen putzen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "奖励"
+            "value": "刷净每个牙面"
           }
         }
       }
     },
-    "Parents": {
+    "Brush twice a day, including before bed. Brush together when you can and praise every round – even if it was not perfect. Milo is a motivation helper and does not replace a dental check-up.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eltern"
+            "value": "Putzt zweimal am Tag, auch vor dem Schlafengehen. Putzt am besten gemeinsam und lobt jede Runde – auch wenn sie nicht perfekt war. Milo ist ein Motivationshelfer und ersetzt keine zahnärztliche Kontrolle."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "家长"
+            "value": "每天刷牙两次，其中一次在睡前。尽量一起刷，并表扬每一次——即使不够完美。米洛只是激励小助手，不能代替牙医检查。"
           }
         }
       }
     },
-    "+%d coin": {
+    "Brushed twice in one day": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "+%d Münze"
+            "value": "2× an einem Tag geputzt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "+%d 枚硬币"
+            "value": "一天内刷牙 2 次"
           }
         }
       }
     },
-    "Your mosaic is complete!": {
+    "Brushing time": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Mosaik ist fertig!"
+            "value": "Putzdauer"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的马赛克完成了！"
+            "value": "刷牙时长"
           }
         }
       }
     },
-    "New trophy!": {
+    "Brushing time · %d gates": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neue Trophäe!"
+            "value": "Zahnputz-Zeit · %d Tore"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "新奖章！"
+            "value": "刷牙时间 · %d 道城门"
           }
         }
       }
     },
-    "Your mosaic: %d of %d pieces complete": {
+    "Brushing timer": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Mosaik: %d von %d Teilen fertig"
+            "value": "Zahnputz-Timer"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的马赛克：已完成 %d / %d 块"
+            "value": "刷牙计时器"
           }
         }
       }
     },
-    "now": {
+    "Cancel": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "jetzt dran"
+            "value": "Abbrechen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "现在刷"
+            "value": "取消"
           }
         }
       }
     },
-    "liberated": {
+    "Cape": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "befreit"
+            "value": "Umhang"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已解放"
+            "value": "披风"
           }
         }
       }
     },
-    "barbarians waiting": {
+    "Centurion": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Barbaren warten"
+            "value": "Centurio"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "野蛮人还在等着"
+            "value": "百夫长"
           }
         }
       }
     },
-    "%@, gate %d: %@": {
+    "Centurion helmet": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, Tor %d: %@"
+            "value": "Centurio-Helm"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@，第 %d 道门：%@"
+            "value": "百夫长头盔"
           }
         }
       }
     },
-    "Mosaic workshop": {
+    "Check how brushing went and help clean any missed areas. The parent area (behind a short maths question) has settings, a re-brush reminder and tips.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mosaik-Werkstatt"
+            "value": "Schaut nach dem Putzen nach und helft bei Stellen, die noch nicht sauber sind. Im Eltern-Bereich (hinter einer kurzen Rechenaufgabe) findet ihr Einstellungen, eine Nachputz-Erinnerung und Tipps."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "马赛克工坊"
+            "value": "刷牙后请检查，并帮助刷干净遗漏的地方。家长区（需回答一道简单算术题）里有设置、再刷提醒和小贴士。"
           }
         }
       }
     },
-    "Clear everything?": {
+    "Chewing surfaces": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alles abräumen?"
+            "value": "Kauflächen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "全部清空？"
+            "value": "咀嚼面"
           }
         }
       }
@@ -1927,104 +1157,257 @@
         }
       }
     },
-    "Your stickers will be taken off the mosaic.": {
+    "Clear everything?": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Sticker werden vom Mosaik genommen."
+            "value": "Alles abräumen?"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的贴纸会从马赛克上移除。"
+            "value": "全部清空？"
           }
         }
       }
     },
-    "%d stickers on the mosaic": {
+    "Coin": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%d Sticker auf dem Mosaik"
+            "value": "Münze"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "马赛克上有 %d 张贴纸"
+            "value": "硬币"
           }
         }
       }
     },
-    "Your trophies": {
+    "Coins": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Trophäen"
+            "value": "Münzen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的奖章"
+            "value": "硬币"
           }
         }
       }
     },
-    "No stickers yet. Brush your teeth once first – then you will get your first sticker!": {
+    "Coins and brushing days are only awarded when you finish the round.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noch keine Sticker. Putz zuerst einmal Zähne – dann bekommst du deinen ersten Sticker!"
+            "value": "Münzen und Putz-Tage gibt es, wenn du die Runde komplett machst."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还没有贴纸。先刷一次牙，就能得到第一张贴纸！"
+            "value": "只有完成整轮才会获得硬币和刷牙天数。"
           }
         }
       }
     },
-    "Add %@ sticker": {
+    "Coins, trophies, brushing days and settings will be deleted.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sticker %@ hinzufügen"
+            "value": "Münzen, Trophäen, Putz-Tage und Einstellungen werden gelöscht."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "添加 %@ 贴纸"
+            "value": "硬币、奖章、刷牙天数和设置都会被删除。"
           }
         }
       }
     },
-    "%@, sticker on the mosaic": {
+    "Colosseum": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, Sticker auf dem Mosaik"
+            "value": "Kolosseum"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@，马赛克上的贴纸"
+            "value": "斗兽场"
+          }
+        }
+      }
+    },
+    "Consul": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konsul"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "执政官"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        }
+      }
+    },
+    "Continue brushing": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiterputzen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续刷牙"
+          }
+        }
+      }
+    },
+    "Continue with %@!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter mit %@!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续刷 %@！"
+          }
+        }
+      }
+    },
+    "Continuing with %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter mit %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续刷 %@。"
+          }
+        }
+      }
+    },
+    "Days in a row": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tage in Folge"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续天数"
+          }
+        }
+      }
+    },
+    "Defend gate 1!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verteidige Tor 1!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "守住第 1 道门！"
+          }
+        }
+      }
+    },
+    "Design your Roman mosaic with your trophies.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestalte dein römisches Mosaik mit deinen Trophäen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用你的奖章装饰罗马马赛克。"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         }
       }
@@ -2042,6 +1425,669 @@
           "stringUnit": {
             "state": "translated",
             "value": "双击并按住可进行操作：移动或移除。"
+          }
+        }
+      }
+    },
+    "Each area takes 30 seconds. Brush the outside and inside, and the chewing surfaces where needed. Milo tells you when to switch.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Bereich dauert 30 Sekunden. Putze außen und innen sowie die Kauflächen, wo es welche gibt. Milo sagt dir, wann du wechselst."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个区域刷 30 秒。刷外侧和内侧，有咀嚼面的地方也要刷。米洛会提醒你什么时候换。"
+          }
+        }
+      }
+    },
+    "Eagle standard": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adlerstandarte"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鹰旗"
+          }
+        }
+      }
+    },
+    "Emperor": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imperator"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "皇帝"
+          }
+        }
+      }
+    },
+    "Empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空"
+          }
+        }
+      }
+    },
+    "Equipped": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getragen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已穿戴"
+          }
+        }
+      }
+    },
+    "Evening": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abends"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "晚上"
+          }
+        }
+      }
+    },
+    "Everything is like new again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles ist wieder wie neu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一切恢复如新。"
+          }
+        }
+      }
+    },
+    "Everything stays on this device. No accounts, no advertising, no tracking services, no internet connection. Only progress, settings, the mosaic and Milo's wardrobe are stored. “Reset progress” deletes all data; deleting the app also removes everything.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles bleibt auf diesem Gerät. Keine Konten, keine Werbung, keine Tracking-Dienste, keine Internetverbindung. Gespeichert werden nur Fortschritt, Einstellungen, Mosaik und Milos Garderobe. „Fortschritt zurücksetzen“ löscht alle Daten; die App zu löschen entfernt ebenfalls alles."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有数据只保存在本机。没有账号、没有广告、没有追踪服务、不联网。只保存进度、设置、马赛克和米洛的衣橱。“重置进度”会删除全部数据；删除应用也会移除所有内容。"
+          }
+        }
+      }
+    },
+    "Extra": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配件"
+          }
+        }
+      }
+    },
+    "Final round: %@!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Runde: %@!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最后一轮：%@！"
+          }
+        }
+      }
+    },
+    "For parents": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Eltern"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "家长须知"
+          }
+        }
+      }
+    },
+    "Front\nbottom": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorne\nunten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前下"
+          }
+        }
+      }
+    },
+    "Front\ntop": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorne\noben"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前上"
+          }
+        }
+      }
+    },
+    "Front bottom": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorne unten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前下"
+          }
+        }
+      }
+    },
+    "Front top": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorne oben"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前上"
+          }
+        }
+      }
+    },
+    "Gate %d liberated!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tor %d befreit!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 道门解放了！"
+          }
+        }
+      }
+    },
+    "Gate %d liberated! Final round: %@!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tor %d befreit! Letzte Runde: %@!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 道门解放了！最后一轮：%@！"
+          }
+        }
+      }
+    },
+    "Gate %d liberated! Now gate %d: %@!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tor %d befreit! Jetzt Tor %d: %@!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 道门解放了！现在刷第 %d 道门：%@！"
+          }
+        }
+      }
+    },
+    "Gate %d of %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tor %d von %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 道门，共 %d 道"
+          }
+        }
+      }
+    },
+    "Gladiator": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gladiator"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角斗士"
+          }
+        }
+      }
+    },
+    "Golden eagle": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goldener Adler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金鹰"
+          }
+        }
+      }
+    },
+    "Great job!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Super gemacht!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "太棒了！"
+          }
+        }
+      }
+    },
+    "Grown-ups: check how brushing went and help clean any missed areas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eltern: Schaut nach dem Putzen nach und helft bei Stellen, die noch nicht sauber sind."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "家长请检查刷牙情况，并帮助刷干净遗漏的地方。"
+          }
+        }
+      }
+    },
+    "Head": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopf"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "头部"
+          }
+        }
+      }
+    },
+    "Here we go: %@, gate 1 of %d.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los geht's: %@, Tor 1 von %d."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始啦：%@，第 1 道门，共 %d 道。"
+          }
+        }
+      }
+    },
+    "Inside": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innenflächen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内侧"
+          }
+        }
+      }
+    },
+    "Laurel wreath": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lorbeerkranz"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月桂花冠"
+          }
+        }
+      }
+    },
+    "Legionary": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legionär"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "军团士兵"
+          }
+        }
+      }
+    },
+    "Legionary helmet": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legionärshelm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "军团头盔"
+          }
+        }
+      }
+    },
+    "Legionary shield": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legionärsschild"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "军团盾牌"
+          }
+        }
+      }
+    },
+    "Let's go!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los geht's!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出发！"
+          }
+        }
+      }
+    },
+    "Little circles on the inside too – don't skip it!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch innen kleine Kreise – nicht vergessen!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内侧也要画小圈，别漏掉！"
+          }
+        }
+      }
+    },
+    "Locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesperrt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未解锁"
+          }
+        }
+      }
+    },
+    "Milo the tooth guards the gates against the germ barbarians. Brush every area to liberate all gates – and earn coins and trophies.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milo, der Zahn, bewacht die Tore vor den Bakterien-Barbaren. Putze jeden Bereich, befreie alle Tore – und sammle Münzen und Trophäen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "牙齿小卫士米洛守卫着城门，抵御细菌蛮族。刷干净每个区域，解放所有城门，赢取金币和奖杯。"
+          }
+        }
+      }
+    },
+    "Milo's wardrobe": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milos Garderobe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "米洛的衣橱"
+          }
+        }
+      }
+    },
+    "More brushing days and trophies unlock new items for Milo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr Putz-Tage und Trophäen schalten neue Sachen für Milo frei."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多刷牙天数和奖章可以给米洛解锁新物品。"
+          }
+        }
+      }
+    },
+    "Morning": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgens"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "早上"
+          }
+        }
+      }
+    },
+    "Mosaic workshop": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosaik-Werkstatt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "马赛克工坊"
+          }
+        }
+      }
+    },
+    "Move down": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach unten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向下移动"
           }
         }
       }
@@ -2097,19 +2143,682 @@
         }
       }
     },
-    "Move down": {
+    "Music": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nach unten"
+            "value": "Musik"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "向下移动"
+            "value": "音乐"
+          }
+        }
+      }
+    },
+    "New campaign! Your record: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Feldzug! Dein Rekord: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新的征程！你的纪录：%@"
+          }
+        }
+      }
+    },
+    "New puzzle": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Puzzle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新拼图"
+          }
+        }
+      }
+    },
+    "New trophy!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Trophäe!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新奖章！"
+          }
+        }
+      }
+    },
+    "Next": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        }
+      }
+    },
+    "No cape": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Umhang"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不披斗篷"
+          }
+        }
+      }
+    },
+    "No headgear": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Kopfschmuck"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不戴头饰"
+          }
+        }
+      }
+    },
+    "No stickers yet. Brush your teeth once first – then you will get your first sticker!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Sticker. Putz zuerst einmal Zähne – dann bekommst du deinen ersten Sticker!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有贴纸。先刷一次牙，就能得到第一张贴纸！"
+          }
+        }
+      }
+    },
+    "No voice was found for the currently selected language. Download one in iOS Settings → Accessibility → Spoken Content → Voices so Milo can speak.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine deutsche Stimme gefunden. Lade in den iOS-Einstellungen unter Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch eine Stimme herunter, damit Milo sprechen kann."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到当前语言的语音。请在 iOS 设置 → 辅助功能 → 朗读内容 → 语音 中下载语音，这样米洛才能说话。"
+          }
+        }
+      }
+    },
+    "Not brushed yet today": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute noch nicht geputzt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天还没刷牙"
+          }
+        }
+      }
+    },
+    "Nothing carried": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts dabei"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不带装备"
+          }
+        }
+      }
+    },
+    "Now gate %d: %@!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt Tor %d: %@!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在刷第 %d 道门：%@！"
+          }
+        }
+      }
+    },
+    "Now the chewing surfaces!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt die Kauflächen!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在刷咀嚼面！"
+          }
+        }
+      }
+    },
+    "Now the inside!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt innen!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在刷内侧！"
+          }
+        }
+      }
+    },
+    "Now: %@. Gate %d of %d.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt dran: %@. Tor %d von %d."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在刷：%@。第 %d 道门，共 %d 道。"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        }
+      }
+    },
+    "Outside": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Außenflächen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外侧"
+          }
+        }
+      }
+    },
+    "Outside first!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuerst außen!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先刷外侧！"
+          }
+        }
+      }
+    },
+    "Page %d of %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite %d von %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 页，共 %d 页"
+          }
+        }
+      }
+    },
+    "Parent area": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eltern-Bereich"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "家长区"
+          }
+        }
+      }
+    },
+    "Parents": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eltern"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "家长"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停"
+          }
+        }
+      }
+    },
+    "Pause. Your toothbrush is waiting for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause. Deine Bürste wartet auf dich."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停中，牙刷在等你哦。"
+          }
+        }
+      }
+    },
+    "Placed": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelegt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已放置"
+          }
+        }
+      }
+    },
+    "Plays in the background while brushing and sets the pace.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft beim Zähneputzen im Hintergrund und macht Tempo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷牙时作为背景音乐播放，带动节奏。"
+          }
+        }
+      }
+    },
+    "Please solve this task so only adults can change the settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte löse die Aufgabe, damit nur Erwachsene die Einstellungen ändern können."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请解答这道题，只有大人才能修改设置。"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutz"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私"
+          }
+        }
+      }
+    },
+    "Progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortschritt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度"
+          }
+        }
+      }
+    },
+    "Progress could not be saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Fortschritt konnte nicht gespeichert werden."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存进度。"
+          }
+        }
+      }
+    },
+    "Purple cloak": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purpurmantel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "紫色斗篷"
+          }
+        }
+      }
+    },
+    "Puzzle complete!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle gelöst!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图完成！"
+          }
+        }
+      }
+    },
+    "Puzzle complete! You restored the arena.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle gelöst! Du hast die Arena wiederhergestellt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图完成！你修复了竞技场。"
+          }
+        }
+      }
+    },
+    "Puzzle tiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzleteile"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图块"
+          }
+        }
+      }
+    },
+    "Re-brushing": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachputzen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮忙再刷"
+          }
+        }
+      }
+    },
+    "Really reset everything?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wirklich alles zurücksetzen?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定要重置全部吗？"
+          }
+        }
+      }
+    },
+    "Really stop?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wirklich beenden?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "真的要结束吗？"
+          }
+        }
+      }
+    },
+    "Record": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekord"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "纪录"
+          }
+        }
+      }
+    },
+    "Red sagum": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotes Sagum"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "红色斗篷"
+          }
+        }
+      }
+    },
+    "Reference image of the arena": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Referenzbild der Arena"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "竞技场参考图"
+          }
+        }
+      }
+    },
+    "Remind parents to re-brush": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eltern ans Nachputzen erinnern"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒家长帮忙再刷一遍"
           }
         }
       }
@@ -2148,70 +2857,410 @@
         }
       }
     },
-    "Parent area": {
+    "Reset": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eltern-Bereich"
+            "value": "Zurückgesetzt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "家长区"
+            "value": "已重置"
           }
         }
       }
     },
-    "Please solve this task so only adults can change the settings.": {
+    "Reset everything": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bitte löse die Aufgabe, damit nur Erwachsene die Einstellungen ändern können."
+            "value": "Alles zurücksetzen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请解答这道题，只有大人才能修改设置。"
+            "value": "重置全部"
           }
         }
       }
     },
-    "%d × %d = ?": {
+    "Reset progress": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%d × %d = ?"
+            "value": "Fortschritt zurücksetzen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%d × %d = ？"
+            "value": "重置进度"
           }
         }
       }
     },
-    "Too many attempts. Please wait %d seconds.": {
+    "Resume brushing?": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zu viele Versuche. Bitte warte noch %d Sekunden."
+            "value": "Weiterputzen?"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "尝试次数过多，请再等 %d 秒。"
+            "value": "继续刷牙？"
+          }
+        }
+      }
+    },
+    "Rewards": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belohnungen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "奖励"
+          }
+        }
+      }
+    },
+    "Roman March": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Römischer Marsch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "罗马进行曲"
+          }
+        }
+      }
+    },
+    "Roman shield": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Römischer Schild"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "罗马盾牌"
+          }
+        }
+      }
+    },
+    "Row %d, column %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeile %d, Spalte %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 行，第 %d 列"
+          }
+        }
+      }
+    },
+    "SPQR": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SPQR"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SPQR"
+          }
+        }
+      }
+    },
+    "Scrub gently back and forth.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sanft hin und her schrubben."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻轻来回刷。"
+          }
+        }
+      }
+    },
+    "Selected": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewählt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已选中"
+          }
+        }
+      }
+    },
+    "Short sounds when changing areas and at the end.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Töne beim Wechsel der Bereiche und am Ende."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换区域时和结束时播放的短音效。"
+          }
+        }
+      }
+    },
+    "Show the intro again": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einführung erneut zeigen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次查看介绍"
+          }
+        }
+      }
+    },
+    "Shows a note for parents after each session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt nach jedem Putzen einen Hinweis für Eltern."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次刷牙结束后显示给家长的提示。"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过"
+          }
+        }
+      }
+    },
+    "Small circles, gentle pressure.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleine Kreise, sanft andrücken."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻轻画小圈，力度柔和。"
+          }
+        }
+      }
+    },
+    "Spoken guidance": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprachführung"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音引导"
+          }
+        }
+      }
+    },
+    "Start brushing": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zähneputzen starten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始刷牙"
+          }
+        }
+      }
+    },
+    "Start over": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu starten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新开始"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束"
+          }
+        }
+      }
+    },
+    "Stop brushing": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zähneputzen beenden"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束刷牙"
+          }
+        }
+      }
+    },
+    "Tap": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击"
+          }
+        }
+      }
+    },
+    "Tap a tile, then tap its spot on the picture.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf ein Teil und dann auf seinen Platz im Bild."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点选一块拼图，再点图中对应的位置。"
+          }
+        }
+      }
+    },
+    "Tells you which area to brush.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sagt dir, welchen Bereich du putzen sollst."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "告诉你该刷哪个区域。"
           }
         }
       }
@@ -2233,104 +3282,444 @@
         }
       }
     },
-    "Done": {
+    "The barbarians will be back tonight!": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fertig"
+            "value": "Die Barbaren kommen abends wieder!"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "完成"
+            "value": "野蛮人今晚还会回来！"
           }
         }
       }
     },
-    "Answer": {
+    "The saved progress could not be read. A backup was created; the app starts with fresh progress.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Antwort"
+            "value": "Der gespeicherte Fortschritt konnte nicht gelesen werden. Eine Sicherung wurde angelegt; die App startet mit neuem Fortschritt."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "答案"
+            "value": "无法读取已保存的进度。已创建备份；应用将以全新进度启动。"
           }
         }
       }
     },
-    "Next": {
+    "Tile %d": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weiter"
+            "value": "Teil %d"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "继续"
+            "value": "第 %d 块"
           }
         }
       }
     },
-    "Coin": {
+    "Time left %@. %@. %@.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Münze"
+            "value": "Noch %@. %@. %@."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "硬币"
+            "value": "还剩 %@。%@。%@。"
           }
         }
       }
     },
-    "Record": {
+    "Tip for parents": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rekord"
+            "value": "Tipp für Eltern"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "纪录"
+            "value": "给家长的小贴士"
           }
         }
       }
     },
-    "Design your Roman mosaic with your trophies.": {
+    "Tones": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestalte dein römisches Mosaik mit deinen Trophäen."
+            "value": "Töne"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用你的奖章装饰罗马马赛克。"
+            "value": "音效"
+          }
+        }
+      }
+    },
+    "Too many attempts. Please wait %d seconds.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu viele Versuche. Bitte warte noch %d Sekunden."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尝试次数过多，请再等 %d 秒。"
+          }
+        }
+      }
+    },
+    "Tooth Brush Hero": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahnputzheld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷牙小英雄"
+          }
+        }
+      }
+    },
+    "Tooth Brush Hero %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahnputzheld %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷牙小英雄 %@"
+          }
+        }
+      }
+    },
+    "Top\nleft": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben\nlinks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左上"
+          }
+        }
+      }
+    },
+    "Top\nright": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben\nrechts"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右上"
+          }
+        }
+      }
+    },
+    "Top left": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben links"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左上"
+          }
+        }
+      }
+    },
+    "Top right": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben rechts"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右上"
+          }
+        }
+      }
+    },
+    "Transition sounds and fanfare": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wechsel-Töne und Fanfare"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换提示音和胜利号角"
+          }
+        }
+      }
+    },
+    "Tribune": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tribun"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "护民官"
+          }
+        }
+      }
+    },
+    "Triumph! Every gate is liberated! Great job!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triumph! Alle Tore sind befreit! Super gemacht!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "凯旋！所有城门都解放了！太棒了！"
+          }
+        }
+      }
+    },
+    "Triumph! Rome is saved!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triumph! Rom ist gerettet!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "凯旋！罗马得救了！"
+          }
+        }
+      }
+    },
+    "Triumphator": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triumphator"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "凯旋者"
+          }
+        }
+      }
+    },
+    "Truce! Your streak stays alive.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffenstillstand! Deine Serie bleibt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停战！连续天数保住了。"
+          }
+        }
+      }
+    },
+    "Two rounds a day are enough. You will get more coins tomorrow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwei Runden am Tag sind genug. Morgen gibt es wieder Münzen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天两轮就够了，明天还会有硬币。"
+          }
+        }
+      }
+    },
+    "Voice guidance": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deutsche Sprachhinweise"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音提示"
+          }
+        }
+      }
+    },
+    "Wardrobe": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garderobe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "衣橱"
+          }
+        }
+      }
+    },
+    "You are already a hero for today!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute bist du schon Held genug!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天你已经是个小英雄啦！"
+          }
+        }
+      }
+    },
+    "You have already brushed %@ of %@ minutes – great! Coins and brushing days are only awarded when you finish the round.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast schon %@ von %@ Minuten geputzt – stark! Münzen und Putz-Tage gibt es, wenn du die Runde komplett machst."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已经刷了 %@ / %@ 分钟，很棒！只有完成整轮才会获得硬币和刷牙天数。"
+          }
+        }
+      }
+    },
+    "You have already brushed %@ of %@ minutes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast schon %@ von %@ Minuten geputzt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已经刷了 %@ / %@ 分钟。"
+          }
+        }
+      }
+    },
+    "You restored the arena!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast die Arena wiederhergestellt!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你修复了竞技场！"
           }
         }
       }
@@ -2352,36 +3741,121 @@
         }
       }
     },
-    "mornings done": {
+    "Your mosaic is complete!": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "morgens erledigt"
+            "value": "Dein Mosaik ist fertig!"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "早上已完成"
+            "value": "你的马赛克完成了！"
           }
         }
       }
     },
-    "mornings open": {
+    "Your mosaic: %d of %d pieces complete": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "morgens offen"
+            "value": "Dein Mosaik: %d von %d Teilen fertig"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "早上未完成"
+            "value": "你的马赛克：已完成 %d / %d 块"
+          }
+        }
+      }
+    },
+    "Your stickers will be taken off the mosaic.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Sticker werden vom Mosaik genommen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的贴纸会从马赛克上移除。"
+          }
+        }
+      }
+    },
+    "Your toothbrush is waiting for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Bürste wartet auf dich."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "牙刷在等你哦。"
+          }
+        }
+      }
+    },
+    "Your trophies": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Trophäen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的奖章"
+          }
+        }
+      }
+    },
+    "barbarians waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbaren warten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "野蛮人还在等着"
+          }
+        }
+      }
+    },
+    "done": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "erledigt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成"
           }
         }
       }
@@ -2420,1260 +3894,87 @@
         }
       }
     },
-    "%@, day %d: %@, %@": {
+    "liberated": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, %d.: %@, %@"
+            "value": "befreit"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@，%d 日：%@，%@"
+            "value": "已解放"
           }
         }
       }
     },
-    "Pause": {
+    "mornings done": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pause"
+            "value": "morgens erledigt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "暂停"
+            "value": "早上已完成"
           }
         }
       }
     },
-    "Brushing timer": {
+    "mornings open": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zahnputz-Timer"
+            "value": "morgens offen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "刷牙计时器"
+            "value": "早上未完成"
           }
         }
       }
     },
-    "Time left %@. %@. %@.": {
+    "now": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noch %@. %@. %@."
+            "value": "jetzt dran"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还剩 %@。%@。%@。"
+            "value": "现在刷"
           }
         }
       }
     },
-    "Your toothbrush is waiting for you.": {
+    "open": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Bürste wartet auf dich."
+            "value": "offen"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "牙刷在等你哦。"
-          }
-        }
-      }
-    },
-    "Continue brushing": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weiterputzen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续刷牙"
-          }
-        }
-      }
-    },
-    "Stop": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beenden"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结束"
-          }
-        }
-      }
-    },
-    "Really stop?": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wirklich beenden?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "真的要结束吗？"
-          }
-        }
-      }
-    },
-    "Stop brushing": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zähneputzen beenden"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结束刷牙"
-          }
-        }
-      }
-    },
-    "Cancel": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abbrechen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消"
-          }
-        }
-      }
-    },
-    "Coins and brushing days are only awarded when you finish the round.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Münzen und Putz-Tage gibt es, wenn du die Runde komplett machst."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只有完成整轮才会获得硬币和刷牙天数。"
-          }
-        }
-      }
-    },
-    "You have already brushed %@ of %@ minutes – great! Coins and brushing days are only awarded when you finish the round.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du hast schon %@ von %@ Minuten geputzt – stark! Münzen und Putz-Tage gibt es, wenn du die Runde komplett machst."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你已经刷了 %@ / %@ 分钟，很棒！只有完成整轮才会获得硬币和刷牙天数。"
-          }
-        }
-      }
-    },
-    "Really reset everything?": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wirklich alles zurücksetzen?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "确定要重置全部吗？"
-          }
-        }
-      }
-    },
-    "Reset everything": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles zurücksetzen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置全部"
-          }
-        }
-      }
-    },
-    "Coins, trophies, brushing days and settings will be deleted.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Münzen, Trophäen, Putz-Tage und Einstellungen werden gelöscht."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "硬币、奖章、刷牙天数和设置都会被删除。"
-          }
-        }
-      }
-    },
-    "Reset": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zurückgesetzt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已重置"
-          }
-        }
-      }
-    },
-    "OK": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "好"
-          }
-        }
-      }
-    },
-    "Everything is like new again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles ist wieder wie neu."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一切恢复如新。"
-          }
-        }
-      }
-    },
-    "Brushing time": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Putzdauer"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "刷牙时长"
-          }
-        }
-      }
-    },
-    "Spoken guidance": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sprachführung"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语音引导"
-          }
-        }
-      }
-    },
-    "Voice guidance": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deutsche Sprachhinweise"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语音提示"
-          }
-        }
-      }
-    },
-    "Tells you which area to brush.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sagt dir, welchen Bereich du putzen sollst."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "告诉你该刷哪个区域。"
-          }
-        }
-      }
-    },
-    "Tones": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Töne"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "音效"
-          }
-        }
-      }
-    },
-    "Transition sounds and fanfare": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wechsel-Töne und Fanfare"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切换提示音和胜利号角"
-          }
-        }
-      }
-    },
-    "Short sounds when changing areas and at the end.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kurze Töne beim Wechsel der Bereiche und am Ende."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切换区域时和结束时播放的短音效。"
-          }
-        }
-      }
-    },
-    "Music": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Musik"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "音乐"
-          }
-        }
-      }
-    },
-    "Roman March": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Römischer Marsch"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "罗马进行曲"
-          }
-        }
-      }
-    },
-    "Plays in the background while brushing and sets the pace.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Läuft beim Zähneputzen im Hintergrund und macht Tempo."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "刷牙时作为背景音乐播放，带动节奏。"
-          }
-        }
-      }
-    },
-    "Progress": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fortschritt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "进度"
-          }
-        }
-      }
-    },
-    "Reset progress": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fortschritt zurücksetzen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置进度"
-          }
-        }
-      }
-    },
-    "Tip for parents": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tipp für Eltern"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "给家长的小贴士"
-          }
-        }
-      }
-    },
-    "Brush twice a day, including before bed. Brush together when you can and praise every round – even if it was not perfect. Milo is a motivation helper and does not replace a dental check-up.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Putzt zweimal am Tag, auch vor dem Schlafengehen. Putzt am besten gemeinsam und lobt jede Runde – auch wenn sie nicht perfekt war. Milo ist ein Motivationshelfer und ersetzt keine zahnärztliche Kontrolle."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每天刷牙两次，其中一次在睡前。尽量一起刷，并表扬每一次——即使不够完美。米洛只是激励小助手，不能代替牙医检查。"
-          }
-        }
-      }
-    },
-    "Privacy": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Datenschutz"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐私"
-          }
-        }
-      }
-    },
-    "Everything stays on this device. No accounts, no advertising, no tracking services, no internet connection. Only progress, settings, the mosaic and Milo's wardrobe are stored. “Reset progress” deletes all data; deleting the app also removes everything.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles bleibt auf diesem Gerät. Keine Konten, keine Werbung, keine Tracking-Dienste, keine Internetverbindung. Gespeichert werden nur Fortschritt, Einstellungen, Mosaik und Milos Garderobe. „Fortschritt zurücksetzen“ löscht alle Daten; die App zu löschen entfernt ebenfalls alles."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "所有数据只保存在本机。没有账号、没有广告、没有追踪服务、不联网。只保存进度、设置、马赛克和米洛的衣橱。“重置进度”会删除全部数据；删除应用也会移除所有内容。"
-          }
-        }
-      }
-    },
-    "Tooth Brush Hero %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zahnputzheld %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "刷牙小英雄 %@"
-          }
-        }
-      }
-    },
-    "Milo's wardrobe": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Milos Garderobe"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "米洛的衣橱"
-          }
-        }
-      }
-    },
-    "Head": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopf"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "头部"
-          }
-        }
-      }
-    },
-    "Cape": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Umhang"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "披风"
-          }
-        }
-      }
-    },
-    "Extra": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extra"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "配件"
-          }
-        }
-      }
-    },
-    "Locked": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gesperrt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未解锁"
-          }
-        }
-      }
-    },
-    "Equipped": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getragen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已穿戴"
-          }
-        }
-      }
-    },
-    "Tap": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tippen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点击"
-          }
-        }
-      }
-    },
-    ", locked": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ", gesperrt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "，未解锁"
-          }
-        }
-      }
-    },
-    ", equipped": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ", getragen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "，已穿戴"
-          }
-        }
-      }
-    },
-    "%@%@%@": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@%@%@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@%@%@"
-          }
-        }
-      }
-    },
-    "More brushing days and trophies unlock new items for Milo.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mehr Putz-Tage und Trophäen schalten neue Sachen für Milo frei."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更多刷牙天数和奖章可以给米洛解锁新物品。"
-          }
-        }
-      }
-    },
-    "Outside": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Außenflächen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "外侧"
-          }
-        }
-      }
-    },
-    "Inside": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Innenflächen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "内侧"
-          }
-        }
-      }
-    },
-    "Chewing surfaces": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kauflächen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "咀嚼面"
-          }
-        }
-      }
-    },
-    "Small circles, gentle pressure.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kleine Kreise, sanft andrücken."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "轻轻画小圈，力度柔和。"
-          }
-        }
-      }
-    },
-    "Little circles on the inside too – don't skip it!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auch innen kleine Kreise – nicht vergessen!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "内侧也要画小圈，别漏掉！"
-          }
-        }
-      }
-    },
-    "Scrub gently back and forth.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sanft hin und her schrubben."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "轻轻来回刷。"
-          }
-        }
-      }
-    },
-    "Outside first!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zuerst außen!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "先刷外侧！"
-          }
-        }
-      }
-    },
-    "Now the inside!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jetzt innen!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "现在刷内侧！"
-          }
-        }
-      }
-    },
-    "Now the chewing surfaces!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jetzt die Kauflächen!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "现在刷咀嚼面！"
-          }
-        }
-      }
-    },
-    "Ave, hero!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ave, Held!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ave，小英雄！"
-          }
-        }
-      }
-    },
-    "Milo the tooth guards the gates against the germ barbarians. Brush every area to liberate all gates – and earn coins and trophies.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Milo, der Zahn, bewacht die Tore vor den Bakterien-Barbaren. Putze jeden Bereich, befreie alle Tore – und sammle Münzen und Trophäen."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "牙齿小卫士米洛守卫着城门，抵御细菌蛮族。刷干净每个区域，解放所有城门，赢取金币和奖杯。"
-          }
-        }
-      }
-    },
-    "Brush each surface": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle Zahnflächen putzen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "刷净每个牙面"
-          }
-        }
-      }
-    },
-    "Each area takes 30 seconds. Brush the outside and inside, and the chewing surfaces where needed. Milo tells you when to switch.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jeder Bereich dauert 30 Sekunden. Putze außen und innen sowie die Kauflächen, wo es welche gibt. Milo sagt dir, wann du wechselst."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每个区域刷 30 秒。刷外侧和内侧，有咀嚼面的地方也要刷。米洛会提醒你什么时候换。"
-          }
-        }
-      }
-    },
-    "For parents": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Für Eltern"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "家长须知"
-          }
-        }
-      }
-    },
-    "Check how brushing went and help clean any missed areas. The parent area (behind a short maths question) has settings, a re-brush reminder and tips.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schaut nach dem Putzen nach und helft bei Stellen, die noch nicht sauber sind. Im Eltern-Bereich (hinter einer kurzen Rechenaufgabe) findet ihr Einstellungen, eine Nachputz-Erinnerung und Tipps."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "刷牙后请检查，并帮助刷干净遗漏的地方。家长区（需回答一道简单算术题）里有设置、再刷提醒和小贴士。"
-          }
-        }
-      }
-    },
-    "Skip": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Überspringen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "跳过"
-          }
-        }
-      }
-    },
-    "Let's go!": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los geht's!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "出发！"
-          }
-        }
-      }
-    },
-    "Page %d of %d": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seite %d von %d"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %d 页，共 %d 页"
-          }
-        }
-      }
-    },
-    "Grown-ups: check how brushing went and help clean any missed areas.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eltern: Schaut nach dem Putzen nach und helft bei Stellen, die noch nicht sauber sind."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "家长请检查刷牙情况，并帮助刷干净遗漏的地方。"
-          }
-        }
-      }
-    },
-    "Re-brushing": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nachputzen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "帮忙再刷"
-          }
-        }
-      }
-    },
-    "Remind parents to re-brush": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eltern ans Nachputzen erinnern"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提醒家长帮忙再刷一遍"
-          }
-        }
-      }
-    },
-    "Shows a note for parents after each session.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeigt nach jedem Putzen einen Hinweis für Eltern."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每次刷牙结束后显示给家长的提示。"
-          }
-        }
-      }
-    },
-    "Show the intro again": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einführung erneut zeigen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再次查看介绍"
-          }
-        }
-      }
-    },
-    "Golden eagle": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Goldener Adler"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "金鹰"
-          }
-        }
-      }
-    },
-    "Roman shield": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Römischer Schild"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "罗马盾牌"
-          }
-        }
-      }
-    },
-    "Amphora": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amphore"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "双耳瓶"
-          }
-        }
-      }
-    },
-    "Colosseum": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kolosseum"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "斗兽场"
-          }
-        }
-      }
-    },
-    "%@: %d%% uncovered": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@: %2$d %% aufgedeckt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@：已揭开 %2$d%%"
+            "value": "未完成"
           }
         }
       }

@@ -52,6 +52,7 @@
 		962EB4F163DD9219ECED8ED3 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F139EFD22B3094D98731E6 /* ConfettiView.swift */; };
 		9AD0A010006E8D12D240ACD9 /* TriumphArch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 431BBC5D71D6FC7B09A4A2D1 /* TriumphArch.swift */; };
 		9AF9FA4EA1DC127D695B26EA /* PlaybackProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6316210C26DAAEDD3914730E /* PlaybackProtocols.swift */; };
+		9D21C472C1F5C7265F7D6650 /* PuzzleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D6517C997739E9A84EE356 /* PuzzleView.swift */; };
 		9E615AD87EEC7EEDA0802BEE /* HomeAndSettingsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A6B52C95BF9DDE3A311D22 /* HomeAndSettingsUITests.swift */; };
 		A15A4C4958BECE1588E0C5E8 /* AppDateContextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1EDDC39047746F0D1E14E9 /* AppDateContextTests.swift */; };
 		A1F40EDCB6990983335A1BC8 /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07D022D562A2B6A1716158A5 /* AppModelTests.swift */; };
@@ -109,6 +110,7 @@
 		07D022D562A2B6A1716158A5 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
 		0E8C167D4C08433563290381 /* AppDateContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDateContext.swift; sourceTree = "<group>"; };
 		149B6AEE683949331218275B /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		16D6517C997739E9A84EE356 /* PuzzleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleView.swift; sourceTree = "<group>"; };
 		23B252831CCB90AAFCCA6601 /* BrushCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BrushCore; path = BrushCore; sourceTree = SOURCE_ROOT; };
 		28536F70ADD53B9F798BE272 /* RewardsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardsStoreTests.swift; sourceTree = "<group>"; };
 		2A088DA9D7E9463CCF68C839 /* UITestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestCase.swift; sourceTree = "<group>"; };
@@ -226,6 +228,7 @@
 				C57BB3FBB08B9A24BBFDA614 /* MosaicWorkshopView.swift */,
 				72992578AB70CC8B98CFAA4C /* OnboardingView.swift */,
 				0572BF1D573A70DA0B95F535 /* ParentGateView.swift */,
+				16D6517C997739E9A84EE356 /* PuzzleView.swift */,
 				D711B3DDDDC8642942752D69 /* RewardsView.swift */,
 				B8300C75429D1AF20F8C5223 /* RootView.swift */,
 				3F50F286F3BF96EB2BCB6127 /* SessionView.swift */,
@@ -564,6 +567,7 @@
 				9AF9FA4EA1DC127D695B26EA /* PlaybackProtocols.swift in Sources */,
 				1322B2E42CF07FD71DDFD29F /* ProgressRepository.swift in Sources */,
 				6FCBAD606FED057B4BB7217E /* ProgressRing.swift in Sources */,
+				9D21C472C1F5C7265F7D6650 /* PuzzleView.swift in Sources */,
 				E343B6C22DEB9B80740ECBF3 /* RewardsStore.swift in Sources */,
 				651DD20484D9E354068BA835 /* RewardsView.swift in Sources */,
 				D5CB792017B1F16F2078CD72 /* RomanCoin.swift in Sources */,
