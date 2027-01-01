@@ -7,12 +7,17 @@ import Observation
 @Observable
 final class WorkshopStore {
     @ObservationIgnored private let repository: ProgressRepository
+    @ObservationIgnored private let clock: AppClock
 
-    init(repository: ProgressRepository) {
+    init(repository: ProgressRepository, clock: AppClock) {
         self.repository = repository
+        self.clock = clock
     }
 
     var placements: [MosaicPlacement] { repository.workshop.placements }
+
+    /// The Arena puzzle in progress or completed, if the child has started one (#45).
+    var puzzle: PuzzleState? { repository.workshop.puzzle }
 
     /// Adds a sticker for an unlocked trophy and persists the new mosaic.
     @discardableResult
@@ -52,6 +57,44 @@ final class WorkshopStore {
     func clear() {
         repository.updateWorkshop { workshop in
             workshop.removeAll()
+        }
+        repository.persist()
+    }
+
+    // MARK: - Arena puzzle (#45)
+
+    /// Starts a fresh shuffled puzzle with the given grid size and persists it.
+    func startPuzzle(gridSize: Int) {
+        repository.updateWorkshop { workshop in
+            workshop.puzzle = PuzzleState.shuffled(gridSize: gridSize)
+        }
+        repository.persist()
+    }
+
+    /// Places a tray piece into its correct slot. Returns `false` (and saves
+    /// nothing) when the puzzle is missing or the move is not allowed. The
+    /// completion time is recorded from the injected clock on the last piece.
+    @discardableResult
+    func placePuzzlePiece(_ piece: Int, atSlot slot: Int) -> Bool {
+        guard var puzzle = repository.workshop.puzzle,
+            puzzle.place(piece: piece, atSlot: slot)
+        else { return false }
+        if puzzle.isComplete {
+            puzzle.markCompleted(at: clock.now)
+        }
+        repository.updateWorkshop { workshop in
+            workshop.puzzle = puzzle
+        }
+        repository.persist()
+        return true
+    }
+
+    /// Removes the current puzzle (used by a new puzzle or tests). The free
+    /// mosaic placements are kept.
+    func resetPuzzle() {
+        guard repository.workshop.puzzle != nil else { return }
+        repository.updateWorkshop { workshop in
+            workshop.puzzle = nil
         }
         repository.persist()
     }

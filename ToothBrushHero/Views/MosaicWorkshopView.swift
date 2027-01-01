@@ -1,11 +1,26 @@
 import BrushCore
 import SwiftUI
 
-/// Free-play "Mosaik-Werkstatt": place unlocked trophy stickers on a Roman
-/// mosaic arena. No scoring, no time limit – the layout is persisted.
+private enum WorkshopMode: String, CaseIterable, Identifiable {
+    case free
+    case puzzle
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .free: String(localized: "Free mode")
+        case .puzzle: String(localized: "Puzzle mode")
+        }
+    }
+}
+
+/// "Mosaik-Werkstatt": free-play sticker canvas or the Arena tile puzzle
+/// (#44, #45). No scoring, no timer, no time limit – both modes are persisted.
 struct MosaicWorkshopView: View {
     @Environment(AppModel.self) private var model
     @State private var showClearConfirmation = false
+    @State private var mode: WorkshopMode = .free
 
     /// Deterministic spots so repeated taps never pile up on one point.
     private static let spawnSpots: [(x: Double, y: Double)] = [
@@ -21,11 +36,12 @@ struct MosaicWorkshopView: View {
             AppBackground()
             ScrollView {
                 VStack(spacing: 16) {
-                    canvas
-                    countLabel
-                    tray
-                    if !placements.isEmpty {
-                        clearButton
+                    modePicker
+                    switch mode {
+                    case .free:
+                        freeModeContent
+                    case .puzzle:
+                        puzzleModeContent
                     }
                 }
                 .padding(.horizontal, 20)
@@ -51,6 +67,71 @@ struct MosaicWorkshopView: View {
         } message: {
             Text("Your stickers will be taken off the mosaic.")
         }
+    }
+
+    // MARK: - Mode picker (#45)
+
+    private var modePicker: some View {
+        Picker(String(localized: "Workshop mode"), selection: $mode) {
+            ForEach(WorkshopMode.allCases) { item in
+                Text(item.title).tag(item)
+            }
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("workshopModePicker")
+    }
+
+    @ViewBuilder
+    private var freeModeContent: some View {
+        canvas
+        countLabel
+        tray
+        if !placements.isEmpty {
+            clearButton
+        }
+    }
+
+    @ViewBuilder
+    private var puzzleModeContent: some View {
+        if let puzzle = model.workshop.puzzle {
+            PuzzleView(
+                puzzle: puzzle,
+                haptics: model.haptics,
+                onPlace: { piece, slot in
+                    model.workshop.placePuzzlePiece(piece, atSlot: slot)
+                },
+                onNewPuzzle: {
+                    model.workshop.startPuzzle(gridSize: model.settings.puzzleGridSize)
+                }
+            )
+        } else {
+            startPuzzleCard
+        }
+    }
+
+    private var startPuzzleCard: some View {
+        VStack(spacing: 12) {
+            Text("Puzzle")
+                .scaledFont(22, weight: .heavy, design: .rounded)
+                .foregroundStyle(Color.ink)
+            Text("Put the Arena mosaic back together, one tile at a time.")
+                .scaledFont(15, weight: .semibold, design: .rounded)
+                .foregroundStyle(Color.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Button {
+                model.haptics.button()
+                model.workshop.startPuzzle(gridSize: model.settings.puzzleGridSize)
+            } label: {
+                Text("Start puzzle")
+                    .scaledFont(18, weight: .heavy, design: .rounded)
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .accessibilityIdentifier("startPuzzleButton")
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity)
+        .card(radius: 24)
     }
 
     // MARK: - Canvas

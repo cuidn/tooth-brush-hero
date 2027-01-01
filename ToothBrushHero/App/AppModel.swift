@@ -45,7 +45,7 @@ final class AppModel {
             repository: persistence, dateContext: dateContext, clock: resolvedClock)
         let settings = SettingsStore(
             repository: persistence, speech: resolvedSpeech, audio: resolvedAudio, clock: resolvedClock)
-        let workshop = WorkshopStore(repository: persistence)
+        let workshop = WorkshopStore(repository: persistence, clock: resolvedClock)
         let wardrobe = WardrobeStore(repository: persistence)
         let sessionRecovery = SessionRecoveryStore(repository: persistence, clock: resolvedClock)
 

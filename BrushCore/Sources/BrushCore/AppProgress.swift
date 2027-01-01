@@ -12,19 +12,26 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var musicEnabled: Bool
     /// Show parents a "re-brush together" line after a session (#6). Off by default.
     public var rebrushReminder: Bool
+    /// Grid size of a newly started Arena mosaic puzzle (#45). One of
+    /// `PuzzleState.allowedGridSizes`; invalid or missing values fall back to 8.
+    public var puzzleGridSize: Int
 
     public init(
         mode: BrushMode = .threeMinutes,
         voiceEnabled: Bool = true,
         soundEnabled: Bool = true,
         musicEnabled: Bool = true,
-        rebrushReminder: Bool = false
+        rebrushReminder: Bool = false,
+        puzzleGridSize: Int = PuzzleState.defaultGridSize
     ) {
         self.mode = mode
         self.voiceEnabled = voiceEnabled
         self.soundEnabled = soundEnabled
         self.musicEnabled = musicEnabled
         self.rebrushReminder = rebrushReminder
+        self.puzzleGridSize =
+            PuzzleState.allowedGridSizes.contains(puzzleGridSize)
+            ? puzzleGridSize : PuzzleState.defaultGridSize
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -33,6 +40,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         case soundEnabled
         case musicEnabled
         case rebrushReminder
+        case puzzleGridSize
     }
 
     /// Tolerant decoding: saves from v1.0 - v1.4 have no `musicEnabled` key
@@ -46,6 +54,9 @@ public struct AppSettings: Codable, Equatable, Sendable {
         self.soundEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .soundEnabled)) ?? true
         self.musicEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .musicEnabled)) ?? true
         self.rebrushReminder = (try? container.decodeIfPresent(Bool.self, forKey: .rebrushReminder)) ?? false
+        let gridSize =
+            (try? container.decodeIfPresent(Int.self, forKey: .puzzleGridSize)) ?? PuzzleState.defaultGridSize
+        self.puzzleGridSize = PuzzleState.allowedGridSizes.contains(gridSize) ? gridSize : PuzzleState.defaultGridSize
     }
 }
 

@@ -118,4 +118,17 @@ final class AppSettingsTests: XCTestCase {
         store.reset()
         XCTAssertEqual(try store.load().settings.musicEnabled, true)
     }
+
+    func testPuzzleGridSizeDefaultsAndToleratesInvalidValues() throws {
+        XCTAssertEqual(AppSettings().puzzleGridSize, 8)
+        XCTAssertEqual(AppSettings(puzzleGridSize: 6).puzzleGridSize, 6)
+        XCTAssertEqual(AppSettings(puzzleGridSize: 5).puzzleGridSize, 8)
+
+        let legacy = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
+        XCTAssertEqual(legacy.puzzleGridSize, 8)
+
+        let invalid = try JSONDecoder().decode(
+            AppSettings.self, from: Data(#"{"puzzleGridSize":5}"#.utf8))
+        XCTAssertEqual(invalid.puzzleGridSize, 8)
+    }
 }

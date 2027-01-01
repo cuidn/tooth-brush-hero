@@ -22,6 +22,7 @@ final class ProgressRepository {
     private(set) var soundEnabled: Bool
     private(set) var musicEnabled: Bool
     private(set) var rebrushReminder: Bool
+    private(set) var puzzleGridSize: Int
     private(set) var onboardingCompleted: Bool
     private(set) var parentGate: ParentGateGuard
     private(set) var workshop: WorkshopState
@@ -82,6 +83,7 @@ final class ProgressRepository {
         self.soundEnabled = effective.settings.soundEnabled
         self.musicEnabled = effective.settings.musicEnabled
         self.rebrushReminder = effective.settings.rebrushReminder
+        self.puzzleGridSize = effective.settings.puzzleGridSize
         self.onboardingCompleted = effective.onboardingCompleted
         self.parentGate = effective.parentGate
         self.workshop = effective.workshop
@@ -129,6 +131,10 @@ final class ProgressRepository {
     func setSoundEnabled(_ enabled: Bool) { soundEnabled = enabled }
     func setMusicEnabled(_ enabled: Bool) { musicEnabled = enabled }
     func setRebrushReminder(_ enabled: Bool) { rebrushReminder = enabled }
+    func setPuzzleGridSize(_ size: Int) {
+        guard PuzzleState.allowedGridSizes.contains(size) else { return }
+        puzzleGridSize = size
+    }
     func setOnboardingCompleted(_ completed: Bool) { onboardingCompleted = completed }
 
     /// The current settings as the model value used for persistence.
@@ -138,7 +144,8 @@ final class ProgressRepository {
             voiceEnabled: voiceEnabled,
             soundEnabled: soundEnabled,
             musicEnabled: musicEnabled,
-            rebrushReminder: rebrushReminder
+            rebrushReminder: rebrushReminder,
+            puzzleGridSize: puzzleGridSize
         )
     }
 
@@ -158,6 +165,7 @@ final class ProgressRepository {
         soundEnabled = defaults.settings.soundEnabled
         musicEnabled = defaults.settings.musicEnabled
         rebrushReminder = defaults.settings.rebrushReminder
+        puzzleGridSize = defaults.settings.puzzleGridSize
         onboardingCompleted = defaults.onboardingCompleted
         parentGate = defaults.parentGate
         workshop = defaults.workshop

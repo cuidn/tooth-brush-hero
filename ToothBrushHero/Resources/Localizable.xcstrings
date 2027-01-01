@@ -1140,6 +1140,23 @@
         }
       }
     },
+    "Choose the size of the mosaic puzzle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle die Größe des Mosaik-Puzzles."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择马赛克拼图的大小。"
+          }
+        }
+      }
+    },
     "Clear all": {
       "extractionState": "manual",
       "localizations": {
@@ -1612,6 +1629,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "家长须知"
+          }
+        }
+      }
+    },
+    "Free mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freier Modus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自由模式"
           }
         }
       }
@@ -2653,6 +2687,40 @@
         }
       }
     },
+    "Put the Arena mosaic back together, one tile at a time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setze das Arena-Mosaik Teil für Teil wieder zusammen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一块一块地把竞技场马赛克拼回来。"
+          }
+        }
+      }
+    },
+    "Puzzle": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图"
+          }
+        }
+      }
+    },
     "Puzzle complete!": {
       "extractionState": "manual",
       "localizations": {
@@ -2683,6 +2751,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "拼图完成！你修复了竞技场。"
+          }
+        }
+      }
+    },
+    "Puzzle mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle-Modus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图模式"
+          }
+        }
+      }
+    },
+    "Puzzle size": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle-Größe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图尺寸"
           }
         }
       }
@@ -3180,6 +3282,23 @@
         }
       }
     },
+    "Start puzzle": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle starten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始拼图"
+          }
+        }
+      }
+    },
     "Stop": {
       "extractionState": "manual",
       "localizations": {
@@ -3652,6 +3771,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "衣橱"
+          }
+        }
+      }
+    },
+    "Workshop mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werkstatt-Modus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工坊模式"
           }
         }
       }

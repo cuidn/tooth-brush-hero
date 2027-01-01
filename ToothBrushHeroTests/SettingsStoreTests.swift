@@ -146,4 +146,22 @@ final class SettingsStoreTests: XCTestCase {
         XCTAssertTrue(audio.calls.contains("stopMarch"))
         XCTAssertTrue(speech.calls.contains("stop"))
     }
+
+    func testPuzzleGridSizePersistsAndRejectsUnsupportedSizes() {
+        let (settings, repository, _, _, store, _) = makeStore()
+        XCTAssertEqual(settings.puzzleGridSize, 8)
+
+        settings.setPuzzleGridSize(6)
+        XCTAssertEqual(settings.puzzleGridSize, 6)
+        XCTAssertEqual(repository.puzzleGridSize, 6)
+        XCTAssertEqual(store.stored.settings.puzzleGridSize, 6)
+        XCTAssertEqual(store.saveCount, 1)
+
+        settings.setPuzzleGridSize(5)
+        XCTAssertEqual(settings.puzzleGridSize, 6, "Unsupported sizes are ignored")
+        XCTAssertEqual(store.saveCount, 1)
+
+        settings.setPuzzleGridSize(6)
+        XCTAssertEqual(store.saveCount, 1, "Setting the same size is a no-op")
+    }
 }

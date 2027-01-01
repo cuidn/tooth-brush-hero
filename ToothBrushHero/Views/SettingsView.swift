@@ -60,6 +60,7 @@ struct SettingsView: View {
                     soundCard
                     musicCard
                     rebrushCard
+                    puzzleCard
                     resetCard
                     tipsCard
                     privacyCard
@@ -185,6 +186,29 @@ struct SettingsView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("replayOnboardingButton")
+        }
+    }
+
+    private var puzzleCard: some View {
+        settingsCard(title: String(localized: "Puzzle"), icon: "puzzlepiece") {
+            Picker(
+                String(localized: "Puzzle size"),
+                selection: Binding(
+                    get: { model.settings.puzzleGridSize },
+                    set: { model.settings.setPuzzleGridSize($0) }
+                )
+            ) {
+                ForEach(PuzzleState.allowedGridSizes, id: \.self) { size in
+                    Text(String(format: String(localized: "%d × %d"), size, size)).tag(size)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("puzzleSizePicker")
+
+            Text("Choose the size of the mosaic puzzle.")
+                .scaledFont(13, weight: .medium, design: .rounded)
+                .foregroundStyle(Color.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

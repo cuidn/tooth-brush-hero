@@ -44,6 +44,7 @@ final class SettingsStore {
     var soundEnabled: Bool { repository.soundEnabled }
     var musicEnabled: Bool { repository.musicEnabled }
     var rebrushReminder: Bool { repository.rebrushReminder }
+    var puzzleGridSize: Int { repository.puzzleGridSize }
     var onboardingCompleted: Bool { repository.onboardingCompleted }
 
     /// Looks the voice up **off the main thread**: the first
@@ -94,6 +95,15 @@ final class SettingsStore {
     func setRebrushReminder(_ enabled: Bool) {
         guard repository.rebrushReminder != enabled else { return }
         repository.setRebrushReminder(enabled)
+        repository.persist()
+    }
+
+    /// Grid size for newly started Arena mosaic puzzles (#45).
+    func setPuzzleGridSize(_ size: Int) {
+        guard PuzzleState.allowedGridSizes.contains(size),
+            repository.puzzleGridSize != size
+        else { return }
+        repository.setPuzzleGridSize(size)
         repository.persist()
     }
 

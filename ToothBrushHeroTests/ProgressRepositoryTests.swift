@@ -113,6 +113,7 @@ final class ProgressRepositoryTests: XCTestCase {
         repository.setSoundEnabled(false)
         repository.setMusicEnabled(false)
         repository.setRebrushReminder(true)
+        repository.setPuzzleGridSize(6)
         repository.setOnboardingCompleted(true)
         repository.updateOutfit { $0.head = .laurel }
         repository.updateWorkshop { workshop in
@@ -128,6 +129,7 @@ final class ProgressRepositoryTests: XCTestCase {
         XCTAssertEqual(store.stored.settings.mode, .twoMinutes)
         XCTAssertFalse(store.stored.settings.voiceEnabled)
         XCTAssertTrue(store.stored.settings.rebrushReminder)
+        XCTAssertEqual(store.stored.settings.puzzleGridSize, 6)
         XCTAssertTrue(store.stored.onboardingCompleted)
         XCTAssertEqual(store.stored.outfit.head, .laurel)
         XCTAssertEqual(store.stored.workshop.placements.count, 1)
