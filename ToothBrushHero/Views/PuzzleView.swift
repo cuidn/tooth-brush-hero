@@ -13,7 +13,36 @@ struct PuzzleView: View {
     let onChangePicture: () -> Void
 
     @State private var selectedPiece: Int?
-    @State private var showRestartConfirmation = false
+    @State private var pendingAction: DiscardingAction?
+
+    /// Actions that throw away the tiles already placed and so ask first.
+    private enum DiscardingAction: Identifiable {
+        case restart
+        case changePicture
+
+        var id: Self { self }
+
+        var title: String {
+            switch self {
+            case .restart: String(localized: "Restart this puzzle?")
+            case .changePicture: String(localized: "Change the picture?")
+            }
+        }
+
+        var confirmTitle: String {
+            switch self {
+            case .restart: String(localized: "Restart")
+            case .changePicture: String(localized: "Choose another picture")
+            }
+        }
+
+        var message: String {
+            switch self {
+            case .restart: String(localized: "The tiles you placed will be shuffled back into the tray.")
+            case .changePicture: String(localized: "The tiles you placed will be taken off the board.")
+            }
+        }
+    }
 
     /// Pre-cut tiles for the current picture and grid, shared by the board and tray.
     private var tiles: [UIImage] {
@@ -30,24 +59,24 @@ struct PuzzleView: View {
             } else {
                 tray
                 restartButton
+                changePictureButton
             }
         }
         .confirmationDialog(
-            "Restart this puzzle?",
-            isPresented: $showRestartConfirmation,
-            titleVisibility: .visible
-        ) {
-            Button("Restart", role: .destructive) {
+            pendingAction?.title ?? "",
+            isPresented: Binding(
+                get: { pendingAction != nil },
+                set: { if !$0 { pendingAction = nil } }),
+            titleVisibility: .visible,
+            presenting: pendingAction
+        ) { action in
+            Button(action.confirmTitle, role: .destructive) {
                 haptics.button()
-                onNewPuzzle()
-            }
-            Button("Change picture") {
-                haptics.button()
-                onChangePicture()
+                perform(action)
             }
             Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("The tiles you placed will be shuffled back into the tray.")
+        } message: { action in
+            Text(action.message)
         }
         .onChange(of: puzzle) { _, _ in
             selectedPiece = nil
@@ -230,12 +259,7 @@ struct PuzzleView: View {
     /// picks up a grid size changed in Settings. Asks first when tiles are placed.
     private var restartButton: some View {
         Button {
-            if puzzle.placedCount > 0 {
-                showRestartConfirmation = true
-            } else {
-                haptics.button()
-                onNewPuzzle()
-            }
+            request(.restart)
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: "arrow.counterclockwise")
@@ -251,6 +275,21 @@ struct PuzzleView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("restartPuzzleButton")
+    }
+
+    /// Available from the first moment, so a child who started the wrong
+    /// picture does not have to place a tile or finish the puzzle first.
+    private var changePictureButton: some View {
+        Button {
+            request(.changePicture)
+        } label: {
+            Text("Change picture")
+                .scaledFont(15, weight: .bold, design: .rounded)
+                .foregroundStyle(Color.terracottaDeep)
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("changePuzzlePictureButton")
     }
 
     // MARK: - Completion
@@ -298,6 +337,23 @@ struct PuzzleView: View {
     }
 
     // MARK: - Actions
+
+    /// Runs the action now when nothing would be lost, otherwise asks first.
+    private func request(_ action: DiscardingAction) {
+        if puzzle.placedCount > 0 {
+            pendingAction = action
+        } else {
+            haptics.button()
+            perform(action)
+        }
+    }
+
+    private func perform(_ action: DiscardingAction) {
+        switch action {
+        case .restart: onNewPuzzle()
+        case .changePicture: onChangePicture()
+        }
+    }
 
     private func tile(for piece: Int) -> UIImage? {
         let tiles = tiles

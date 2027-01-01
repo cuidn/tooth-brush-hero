@@ -17,9 +17,22 @@ final class PuzzleTileCache {
     private static let legionaryHelmetCache = PuzzleTileCache(
         image: UIImage(named: PuzzleImage.legionaryHelmet.assetName))
 
+    /// Frees the cut tiles of the shared caches when the system is short on
+    /// memory; they are rebuilt on demand (a few milliseconds per grid).
+    private static let memoryWarningObserver: NSObjectProtocol =
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main
+        ) { _ in
+            Task { @MainActor in
+                arenaCache?.purge()
+                legionaryHelmetCache?.purge()
+            }
+        }
+
     /// The shared cache for a bundled puzzle picture.
     static func shared(for image: PuzzleImage) -> PuzzleTileCache? {
-        switch image {
+        _ = memoryWarningObserver
+        return switch image {
         case .arena: arenaCache
         case .legionaryHelmet: legionaryHelmetCache
         }
@@ -47,6 +60,11 @@ final class PuzzleTileCache {
         let tiles = cut(gridSize: gridSize)
         tilesByGridSize[gridSize] = tiles
         return tiles
+    }
+
+    /// Drops every cut tile. Later `tiles(gridSize:)` calls cut them again.
+    func purge() {
+        tilesByGridSize.removeAll()
     }
 
     private func cut(gridSize: Int) -> [UIImage] {

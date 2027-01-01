@@ -13,8 +13,9 @@ All notable changes are documented here. The format follows
 - Puzzle mode: "Restart puzzle" (with confirmation once tiles are placed) so a stuck puzzle can be
   abandoned and a grid size changed in Settings takes effect.
 - Puzzle mode picture choice (#48): besides the Arena, the puzzle can use the Legionary helmet
-  (`MosaicPiece-helmet`, the helmet image from the brushing mosaic frieze). The start card lets
-  the child pick the picture and "Change picture" returns to that choice.
+  (`PuzzleHelmet`, the frieze helmet re-rendered at 960 px). The start card lets the child pick
+  the picture; "Change picture" is available on an unfinished puzzle at once (it asks first once
+  tiles are placed) and keeps the last picture selected. Cut tiles are freed on a memory warning.
 - Brushing guidance (#6): areas are split into outside → inside → chewing surfaces, with two steps for front areas, plus a surface indicator, hint, spoken cue, haptic and VoiceOver announcement; a three-page first-run introduction (replayable from the parent settings); an optional re-brush reminder for parents. English, German and Chinese copy is a draft pending dental review.
 - Opt-in screenshot workflow, test/coverage job summary, issue and PR templates, security policy.
 - AI agent instructions (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) and a static

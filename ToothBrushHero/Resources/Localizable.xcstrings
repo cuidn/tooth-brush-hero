@@ -1157,6 +1157,23 @@
         }
       }
     },
+    "Change the picture?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild wechseln?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要更换图片吗？"
+          }
+        }
+      }
+    },
     "Check how brushing went and help clean any missed areas. The parent area (behind a short maths question) has settings, a re-brush reminder and tips.": {
       "extractionState": "manual",
       "localizations": {
@@ -1204,6 +1221,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择一张图片，一块一块地拼回来。"
+          }
+        }
+      }
+    },
+    "Choose another picture": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderes Bild wählen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择其他图片"
           }
         }
       }
@@ -3686,6 +3720,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "已放好的拼块会重新打乱放回托盘。"
+          }
+        }
+      }
+    },
+    "The tiles you placed will be taken off the board.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gelegten Teile werden vom Brett genommen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已放好的拼块会从拼板上取下。"
           }
         }
       }

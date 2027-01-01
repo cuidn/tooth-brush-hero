@@ -419,12 +419,13 @@ extension Strings {
 // MARK: - Puzzle picture display data
 
 extension PuzzleImage {
-    /// Bundled asset name for the picture; `MosaicPiece-helmet` is the same
-    /// helmet image that appears in the brushing mosaic frieze.
+    /// Bundled asset name for the picture. `PuzzleHelmet` is the helmet from
+    /// the brushing mosaic frieze re-rendered at 960 px (see
+    /// `scripts/generate_mosaic.py`) so the tiles stay sharp.
     var assetName: String {
         switch self {
         case .arena: "MosaicArena"
-        case .legionaryHelmet: "MosaicPiece-helmet"
+        case .legionaryHelmet: "PuzzleHelmet"
         }
     }
 

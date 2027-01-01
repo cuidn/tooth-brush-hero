@@ -116,9 +116,9 @@ lockout, outfits, workshop, the puzzle model (Arena and helmet pictures), and ti
 bash scripts/ci_ios_test.sh
 ```
 
-This builds the app, runs 151 unit tests in `ToothBrushHeroTests` (AppModel/stores, puzzle store,
+This builds the app, runs 154 unit tests in `ToothBrushHeroTests` (AppModel/stores, puzzle store,
 SessionOrchestrator, audio policy/coordinator, speech language, launch options, motion policy,
-contrast) and 23 XCUITests (21 regular tests covering session flow, onboarding and surface
+contrast) and 23 XCUITests (23 regular tests covering session flow, onboarding and surface
 guidance, rewards caps, wardrobe persistence, session recovery, parent-gate lockout, accessibility
 size, localization smoke, normal-animation smoke and puzzle completion/restart/picture choice,
 plus 2 opt-in screenshot tests). The UI tests run in a fast mode (see
@@ -151,7 +151,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs:
   compile, Markdown links, privacy manifest, DEBUG-only test hooks, and the localization catalog check.
 - `ios-tests` (macOS, two tiers): XcodeGen drift check (pinned version), simulator build, app unit
   tests, UI tests and the app logic coverage floor. Pull requests, the nightly run and manual
-  dispatches run the **full** tier (151 unit tests, 23 UI tests); pushes to `main` run the **fast**
+  dispatches run the **full** tier (154 unit tests, 25 UI tests); pushes to `main` run the **fast**
   tier (all unit tests, five UI smoke tests).
 - `ios-static-builds` (macOS, full tier only, in parallel with `ios-tests`): signing-configuration
   check with a placeholder Team ID, a `generic/platform=iOS` device-SDK build, `xcodebuild analyze`

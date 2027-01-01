@@ -106,6 +106,8 @@ struct MosaicWorkshopView: View {
                         gridSize: model.settings.puzzleGridSize, image: puzzle.image)
                 },
                 onChangePicture: {
+                    // Keep the current picture preselected on the start card.
+                    selectedPuzzleImage = puzzle.image
                     model.workshop.resetPuzzle()
                 }
             )

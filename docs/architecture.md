@@ -148,10 +148,11 @@ from the injected clock on the final piece) and `resetPuzzle`; all save through
 through `SettingsStore`. The view layer adds `PuzzleView` (reference picture, board, tray,
 tap-to-select/tap-to-place, completion card) and a Free/Puzzle segmented picker in
 `MosaicWorkshopView`; the start card offers the Arena and Legionary-helmet pictures, and "Change
-picture" returns to that choice. The free sticker canvas is unchanged. `PuzzleTileCache` keeps one
-shared cache per `PuzzleImage` and cuts its asset (`MosaicArena` or `MosaicPiece-helmet`) once per
+picture" (always available on an unfinished puzzle, with a confirmation once tiles are placed)
+returns to that choice and keeps the last picture selected. The free sticker canvas is unchanged. `PuzzleTileCache` keeps one
+shared cache per `PuzzleImage` and cuts its asset (`MosaicArena` or `PuzzleHelmet`, a 960 px render of the frieze helmet) once per
 grid size into small decoded bitmaps (integer pixel edges, so the tiles cover the picture
-exactly), so no new image assets are needed and placing a tile never redraws the full picture.
+exactly) and frees them on a memory warning, so placing a tile never redraws the full picture.
 `PuzzleView` offers "Restart puzzle" for an unfinished puzzle (confirmation once tiles are
 placed), which calls `startPuzzle` with the current setting and picture.
 

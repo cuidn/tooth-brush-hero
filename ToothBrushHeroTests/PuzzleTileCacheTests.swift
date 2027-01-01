@@ -105,6 +105,41 @@ final class PuzzleTileCacheTests: XCTestCase {
         XCTAssertEqual(arena.tiles(gridSize: 4).count, 16)
         XCTAssertEqual(helmet.tiles(gridSize: 8).count, 64)
         XCTAssertEqual(PuzzleImage.arena.assetName, "MosaicArena")
-        XCTAssertEqual(PuzzleImage.legionaryHelmet.assetName, "MosaicPiece-helmet")
+        XCTAssertEqual(PuzzleImage.legionaryHelmet.assetName, "PuzzleHelmet")
+    }
+
+    func testHelmetPuzzleAssetIsSharpEnoughForTheLargestGrid() throws {
+        let image = try XCTUnwrap(UIImage(named: PuzzleImage.legionaryHelmet.assetName))
+        let pixels = try XCTUnwrap(image.cgImage)
+        XCTAssertEqual(pixels.width, pixels.height, "Puzzle pictures must be square")
+        // 8 x 8 tiles drawn at about 41 pt need roughly 120 px each on a 3x screen.
+        XCTAssertGreaterThanOrEqual(pixels.width / 8, 120)
+        for gridSize in PuzzleState.allowedGridSizes {
+            XCTAssertEqual(pixels.width % gridSize, 0, "Tiles should cut evenly at \(gridSize) x \(gridSize)")
+        }
+    }
+
+    func testPurgeDropsBuiltTilesAndTheyAreRebuiltOnDemand() throws {
+        let cache = try XCTUnwrap(PuzzleTileCache(image: quadrantImage(side: 64)))
+        _ = cache.tiles(gridSize: 4)
+        _ = cache.tiles(gridSize: 8)
+        XCTAssertEqual(cache.builtGridSizes, [4, 8])
+
+        cache.purge()
+        XCTAssertTrue(cache.builtGridSizes.isEmpty)
+        XCTAssertEqual(cache.tiles(gridSize: 4).count, 16, "Tiles come back after a purge")
+    }
+
+    func testMemoryWarningPurgesTheSharedCaches() async throws {
+        let arena = try XCTUnwrap(PuzzleTileCache.shared(for: .arena))
+        _ = arena.tiles(gridSize: 4)
+        XCTAssertFalse(arena.builtGridSizes.isEmpty)
+
+        NotificationCenter.default.post(
+            name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+        for _ in 0..<50 where !arena.builtGridSizes.isEmpty {
+            try await Task.sleep(nanoseconds: 20_000_000)
+        }
+        XCTAssertTrue(arena.builtGridSizes.isEmpty, "A memory warning frees the cut tiles")
     }
 }

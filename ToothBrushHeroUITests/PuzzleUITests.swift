@@ -77,6 +77,56 @@ final class PuzzleUITests: UITestCase {
             "A new helmet puzzle should offer its tiles in the tray")
     }
 
+    func testChangePictureIsAvailableBeforeAnyTileIsPlaced() throws {
+        let app = launchApp(reset: true, language: "en", fast: true)
+        openPuzzle(in: app)
+
+        let helmetOption = app.segmentedControls.buttons["Legionary helmet"]
+        XCTAssertTrue(helmetOption.appears(timeout: 10))
+        waitForHittable(helmetOption)
+        helmetOption.tap()
+        let start = app.buttons["startPuzzleButton"]
+        waitForHittable(start)
+        start.tap()
+
+        // Nothing is placed yet, so changing the picture needs no confirmation.
+        let change = app.buttons["changePuzzlePictureButton"]
+        XCTAssertTrue(change.appears(timeout: 10), "An unfinished puzzle offers Change picture")
+        scrollTo(change, in: app)
+        change.tap()
+
+        XCTAssertTrue(app.buttons["startPuzzleButton"].appears(timeout: 10), "Back on the start card")
+        XCTAssertTrue(
+            app.segmentedControls.buttons["Legionary helmet"].isSelected,
+            "The picture just used stays selected")
+    }
+
+    func testChangePictureAsksBeforeDiscardingPlacedTiles() throws {
+        let app = launchApp(reset: true, language: "en", fast: true, seedPuzzleLast: true)
+        openPuzzle(in: app)
+
+        let change = app.buttons["changePuzzlePictureButton"]
+        XCTAssertTrue(change.appears(timeout: 15))
+        scrollTo(change, in: app)
+        change.tap()
+
+        let confirm = app.buttons["Choose another picture"]
+        XCTAssertTrue(confirm.appears(timeout: 10), "Placed tiles would be lost, so the child is asked")
+        XCTAssertFalse(app.buttons["startPuzzleButton"].exists)
+        waitForHittable(confirm)
+        confirm.tap()
+
+        XCTAssertTrue(app.buttons["startPuzzleButton"].appears(timeout: 10), "Back on the start card")
+    }
+
+    /// The workshop is a scroll view; the buttons under the tray can sit below the fold.
+    private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
+        for _ in 0..<5 where !(element.exists && element.isHittable) {
+            app.swipeUp()
+        }
+        waitForHittable(element)
+    }
+
     private func openPuzzle(in app: XCUIApplication) {
         let rewardsButton = app.buttons["rewardsButton"]
         XCTAssertTrue(rewardsButton.appears(timeout: 15), "Rewards button should exist")

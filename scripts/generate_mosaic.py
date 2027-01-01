@@ -5,6 +5,9 @@
                   session (24 x 24 tesserae -> 240 x 240 px each; see MosaicMotif)
   - MosaicArena:  square arena backdrop for the "Mosaik-Werkstatt"
                   (100 x 100 tesserae -> 1000 x 1000 px)
+  - PuzzleHelmet: the helmet motif again for the tile puzzle, at 40 px per
+                  tessera (24 x 24 tesserae -> 960 x 960 px) so the 4/6/8 grids
+                  stay sharp (the 240 px frieze piece would be upscaled 4x)
 
 Everything is drawn procedurally with Pillow and then rendered as tesserae
 (small squares with grout gaps and deterministic colour jitter), so the
@@ -391,6 +394,11 @@ def main() -> None:
     arena_scene = draw_arena_scene()
     arena = render_tesserae(arena_scene, cols=100, rows=100, cell=10, grout=1, seed=23)
     write_imageset("MosaicArena", "mosaic-arena.png", arena)
+
+    # Puzzle helmet: same scene and colour seed as MosaicPiece-helmet (index 1
+    # -> seed 41), 40 px tesserae -> 960 x 960; 960 divides by 4, 6 and 8.
+    helmet = render_tesserae(draw_motif_helmet(), cols=MOTIF_COLS, rows=MOTIF_COLS, cell=40, grout=5, seed=41)
+    write_imageset("PuzzleHelmet", "puzzle-helmet.png", helmet)
 
 
 if __name__ == "__main__":
