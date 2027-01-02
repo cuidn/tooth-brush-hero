@@ -11,9 +11,9 @@ and the manual device checklist.
 
 | Layer | What it proves | Runs on |
 | --- | --- | --- |
-| `BrushCore` unit tests (185) | Schedule, rewards, persistence, parent gate, puzzle model. Floor: **90 %** lines | Linux CI container, any Mac |
+| `BrushCore` unit tests (194) | Schedule, rewards, persistence, parent gate, puzzle model. Floor: **90 %** lines | Linux CI container, any Mac |
 | App unit tests (154) | `AppModel` composition root, observable stores, persistence/date context, `SessionOrchestrator`, audio policy, `SpeechLanguage`, `LaunchOptions`, `MotionPolicy` with fakes | iOS Simulator |
-| UI tests (25; 23 regular + 2 opt-in screenshots) | End-to-end flows through the real app | iOS Simulator |
+| UI tests (26; 24 regular + 2 opt-in screenshots) | End-to-end flows through the real app | iOS Simulator |
 | Manual device checklist | Haptics, audio, signing, real hardware ([checklist below](#manual-device-checklist-iphone-12-pro-max)) | iPhone |
 
 Push logic into pure, injectable types and test it in the unit layers. UI tests cover only what
@@ -211,7 +211,7 @@ the class split keeps that a one-flag change.
 | Local pipeline | `scripts/ci_local.sh` | Linux + optional Mac over SSH | see below |
 | Manual device checks | §6 | iPhone 12 Pro Max + Xcode | Xcode Run |
 
-### Core tests (`BrushCore`, 185 tests)
+### Core tests (`BrushCore`, 194 tests)
 
 Coverage groups:
 
@@ -235,6 +235,8 @@ Coverage groups:
   placement, completion detection, `placedCount`, completion date, Codable round-trip,
   corrupt/legacy save handling, and picture defaults (Arena vs Legionary helmet, legacy/unknown
   image fallback).
+- **Zoom/pan (`ZoomPan`)**: scale clamped to 1×–5×, offset clamped to the zoomed picture's edges,
+  double-tap toggle, reset, and non-finite/non-positive input ignored.
 - **Other models**: `BattleProgress`, `WorkshopState`, `MiloOutfit`, `AppSettings`,
   `ActiveSessionRecord`, `DayKey`.
 - Coverage floor: **90 % lines** (`bash scripts/ci_coverage_core.sh`); current run is recorded in
@@ -284,13 +286,13 @@ announcement and active-session recorders):
   re-brush reminder setting, and surface cues (outside first, one cue per step, none while paused,
   resume mentions the current surface, a new area announces its own first surface).
 
-### UI tests (`ToothBrushHeroUITests`, 25 tests: 23 regular + 2 opt-in screenshots)
+### UI tests (`ToothBrushHeroUITests`, 26 tests: 24 regular + 2 opt-in screenshots)
 
 Split across `SessionFlowUITests` (session lifecycle, 7 tests), `HomeAndSettingsUITests`
 (5 tests), `GuidanceUITests` (6 tests: onboarding walk-through shown once, accessibility-size
 onboarding, skip/replay and the re-brush reminder, surface guide moving on, en/zh onboarding
-smoke), `PuzzleUITests` (5 tests: complete a seeded puzzle and verify persistence; restart an
-unfinished puzzle; start a Legionary-helmet puzzle; change the picture with and without placed tiles) and
+smoke), `PuzzleUITests` (6 tests: complete a seeded puzzle and verify persistence; restart an
+unfinished puzzle; start a Legionary-helmet puzzle; change the picture with and without placed tiles; open the zoomable reference picture) and
 `ScreenshotUITests` (2 opt-in screenshot tests skipped unless `ZP_SCREENSHOT_RUN=1`), on a shared
 `UITestCase` base.
 The base launches with `ZP_UI_TEST_SKIP_ONBOARDING=1` unless a test is about the intro. Strategy, timings and the flake policy are
@@ -331,6 +333,8 @@ copy, except the localization smoke test.
 - `testChangePictureIsAvailableBeforeAnyTileIsPlaced` and `testChangePictureAsksBeforeDiscardingPlacedTiles`
   (`PuzzleUITests`): "Change picture" works at once on an empty board, keeps the last picture
   selected, and asks first when tiles are placed.
+- `testReferencePictureOpensZoomableViewer` (`PuzzleUITests`): opens the reference picture full
+  screen, checks 100 % with zoom-out disabled, zoom-in to 150 %, double-tap back to 100 %, and Close.
 
 UI tests use the `ZP_UI_TEST_*` environment shortcuts (Debug builds only; compiled out of Release
 and checked by `scripts/ci_release_checks.sh`). `ZP_UI_TEST_FAST=1` forces Reduce Motion and
@@ -350,7 +354,7 @@ shortens the celebration delay to 0.25 s.
   zh-Hans values; InfoPlist display name localizations exist; Info.plist declares en/de/zh-Hans;
   literal source keys used in Swift/SwiftUI exist in the catalog.
 - GitHub Actions: `core-tests` (Swift container + coverage), `static-checks` (static/localization),
-  `ios-tests` (build, 154 unit tests, 25 UI tests, app coverage ≥ 90 % for the selected app logic
+  `ios-tests` (build, 154 unit tests, 26 UI tests, app coverage ≥ 90 % for the selected app logic
   files) and `ios-static-builds` (device-SDK build, analyze, Release hooks/privacy checks; full
   tier, in parallel).
 - Local pipeline: `bash scripts/ci_local.sh` (core + static), optional `--core-remote HOST`
@@ -404,6 +408,8 @@ for the device SDK; the steps below are the owner acceptance pass on the iPhone.
       completion card and the puzzle persists; "Restart puzzle" and "Change picture" ask first once tiles are placed (Change picture is always on screen), shuffles
       everything back and applies a grid size changed in Settings; on an iPhone 12 Pro Max the 8×8
       board and tray stay smooth while placing tiles; VoiceOver reads board, slots, tiles and completion.
+- [ ] Puzzle reference picture: tap it to open the full-screen viewer; pinch to zoom (up to 5×), drag
+      to pan without leaving the picture, double-tap to zoom in/out, use the − / + buttons and Close.
 - [ ] Settings toggles and reset persist after relaunch; storage warning appears for a corrupted
       save (verify backup key in UserDefaults).
 - [ ] Privacy card and `docs/privacy.md` match the data actually stored.

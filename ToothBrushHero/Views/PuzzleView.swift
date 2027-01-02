@@ -14,6 +14,7 @@ struct PuzzleView: View {
 
     @State private var selectedPiece: Int?
     @State private var pendingAction: DiscardingAction?
+    @State private var showReference = false
 
     /// Actions that throw away the tiles already placed and so ask first.
     private enum DiscardingAction: Identifiable {
@@ -91,25 +92,47 @@ struct PuzzleView: View {
 
     // MARK: - Reference and instructions
 
+    /// The small reference picture; tapping it opens a zoomable full-screen view.
     private var reference: some View {
         VStack(spacing: 6) {
-            Image(puzzle.image.assetName)
-                .resizable()
-                .interpolation(.high)
-                .aspectRatio(1, contentMode: .fit)
-                .frame(width: 76, height: 76)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(Color.gold.opacity(0.85), lineWidth: 2)
-                )
-                .accessibilityLabel(
-                    String(format: String(localized: "Reference image: %@"), puzzle.image.title)
-                )
-                .accessibilityIdentifier("puzzleReference")
+            Button {
+                haptics.button()
+                showReference = true
+            } label: {
+                Image(puzzle.image.assetName)
+                    .resizable()
+                    .interpolation(.high)
+                    .aspectRatio(1, contentMode: .fit)
+                    .frame(width: 76, height: 76)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(Color.gold.opacity(0.85), lineWidth: 2)
+                    )
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "plus.magnifyingglass")
+                            .font(Typography.fixed(size: 13, weight: .bold))
+                            .foregroundStyle(Color.ink)
+                            .frame(width: 26, height: 26)
+                            .background(Color.gold, in: Circle())
+                            .offset(x: 6, y: 6)
+                            .accessibilityHidden(true)
+                    }
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(
+                String(format: String(localized: "Reference image: %@"), puzzle.image.title)
+            )
+            .accessibilityHint(String(localized: "Tap to enlarge the picture."))
+            .accessibilityIdentifier("puzzleReference")
             Text(String(format: String(localized: "%d × %d"), puzzle.gridSize, puzzle.gridSize))
                 .scaledFont(13, weight: .bold, design: .rounded)
                 .foregroundStyle(Color.textSecondary)
+        }
+        .fullScreenCover(isPresented: $showReference) {
+            PuzzleReferenceView(image: puzzle.image, haptics: haptics)
         }
     }
 

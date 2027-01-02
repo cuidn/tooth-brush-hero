@@ -154,7 +154,9 @@ shared cache per `PuzzleImage` and cuts its asset (`MosaicArena` or `PuzzleHelme
 grid size into small decoded bitmaps (integer pixel edges, so the tiles cover the picture
 exactly) and frees them on a memory warning, so placing a tile never redraws the full picture.
 `PuzzleView` offers "Restart puzzle" for an unfinished puzzle (confirmation once tiles are
-placed), which calls `startPuzzle` with the current setting and picture.
+placed), which calls `startPuzzle` with the current setting and picture. Tapping the reference
+picture opens `PuzzleReferenceView`, a full-screen viewer (pinch, drag, double-tap, − / + buttons)
+whose pure zoom/pan state lives in `BrushCore.ZoomPan` (scale 1×–5×, offset clamped to the picture).
 
 ### Session orchestration
 

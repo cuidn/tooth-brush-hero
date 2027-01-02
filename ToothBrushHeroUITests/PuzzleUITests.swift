@@ -67,7 +67,7 @@ final class PuzzleUITests: UITestCase {
         waitForHittable(start)
         start.tap()
 
-        let reference = app.images["puzzleReference"]
+        let reference = app.buttons["puzzleReference"]
         XCTAssertTrue(reference.appears(timeout: 10), "The puzzle should show its reference picture")
         XCTAssertTrue(
             reference.label.contains("Legionary helmet"),
@@ -117,6 +117,35 @@ final class PuzzleUITests: UITestCase {
         confirm.tap()
 
         XCTAssertTrue(app.buttons["startPuzzleButton"].appears(timeout: 10), "Back on the start card")
+    }
+
+    func testReferencePictureOpensZoomableViewer() throws {
+        let app = launchApp(reset: true, language: "en", fast: true, seedPuzzleLast: true)
+        openPuzzle(in: app)
+
+        let reference = app.buttons["puzzleReference"]
+        XCTAssertTrue(reference.appears(timeout: 15), "The reference picture is a button")
+        waitForHittable(reference)
+        reference.tap()
+
+        let image = app.images["puzzleReferenceImage"]
+        XCTAssertTrue(image.appears(timeout: 10), "Tapping the reference opens the large picture")
+        XCTAssertTrue(image.value as? String == "100%", "It opens fitted, got: \(String(describing: image.value))")
+        XCTAssertFalse(app.buttons["puzzleZoomOut"].isEnabled, "Nothing to zoom out of yet")
+
+        let zoomIn = app.buttons["puzzleZoomIn"]
+        waitForHittable(zoomIn)
+        zoomIn.tap()
+        XCTAssertEqual(image.value as? String, "150%")
+        XCTAssertTrue(app.buttons["puzzleZoomOut"].isEnabled)
+
+        image.doubleTap()
+        XCTAssertEqual(image.value as? String, "100%", "Double-tap on a zoomed picture returns to fitted")
+
+        let close = app.buttons["puzzleReferenceClose"]
+        waitForHittable(close)
+        close.tap()
+        XCTAssertTrue(app.buttons["puzzleReference"].appears(timeout: 10), "Closing returns to the puzzle")
     }
 
     /// The workshop is a scroll view; the buttons under the tray can sit below the fold.

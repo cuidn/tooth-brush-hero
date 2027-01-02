@@ -18,6 +18,9 @@ All notable changes are documented here. The format follows
   detail so the tiles are easy to tell apart). The start card lets the child pick
   the picture; "Change picture" is available on an unfinished puzzle at once (it asks first once
   tiles are placed) and keeps the last picture selected. Cut tiles are freed on a memory warning.
+- Puzzle mode: tap the reference picture to open a full-screen viewer with pinch-to-zoom (up to 5×),
+  drag, double-tap and − / + buttons (`ZoomPan` in `BrushCore`), so the picture's details are easy to
+  compare with the tiles. English, German and Chinese copy.
 - Brushing guidance (#6): areas are split into outside → inside → chewing surfaces, with two steps for front areas, plus a surface indicator, hint, spoken cue, haptic and VoiceOver announcement; a three-page first-run introduction (replayable from the parent settings); an optional re-brush reminder for parents. English, German and Chinese copy is a draft pending dental review.
 - Opt-in screenshot workflow, test/coverage job summary, issue and PR templates, security policy.
 - AI agent instructions (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) and a static

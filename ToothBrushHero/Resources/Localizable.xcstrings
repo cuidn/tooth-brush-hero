@@ -1293,6 +1293,23 @@
         }
       }
     },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
     "Coin": {
       "extractionState": "manual",
       "localizations": {
@@ -2670,6 +2687,23 @@
         }
       }
     },
+    "Pinch to zoom, drag to move, double-tap to zoom in or out.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit zwei Fingern zoomen, ziehen zum Verschieben, doppelt tippen zum Vergrößern oder Verkleinern."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双指缩放，拖动移动，双击放大或缩小。"
+          }
+        }
+      }
+    },
     "Placed": {
       "extractionState": "manual",
       "localizations": {
@@ -3605,6 +3639,23 @@
         }
       }
     },
+    "Tap to enlarge the picture.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen, um das Bild zu vergrößern."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按可放大图片。"
+          }
+        }
+      }
+    },
     "Tap to place the selected tile.": {
       "extractionState": "manual",
       "localizations": {
@@ -4264,6 +4315,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的奖章"
+          }
+        }
+      }
+    },
+    "Zoom in": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergrößern"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放大"
+          }
+        }
+      }
+    },
+    "Zoom out": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkleinern"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩小"
           }
         }
       }
